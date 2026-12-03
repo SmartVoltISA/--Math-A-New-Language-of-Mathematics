@@ -132,6 +132,8 @@ This is a mathematical construction, not a derivation of physical space.
 
 ## Mathematical extensions
 
+- `extensions/RELATIONAL_GEOMETRY_POLARITY_PROJECTION_v1.0.md` — formal bridge for polarity, sinusoid/circle/helix projections, cycle vs spiral, multiscale mappings, relational geometry, feedback and the provisional tuple `G=(R,B,S,T,M,P,V)`; conceptual status, no core changes.
+
 The v0.9 core is closed for its declared minimal typed-language domain. New mathematical results from Ω-Lab are integrated as **extensions**, not silently promoted into primitives.
 
 Canonical extension register:
