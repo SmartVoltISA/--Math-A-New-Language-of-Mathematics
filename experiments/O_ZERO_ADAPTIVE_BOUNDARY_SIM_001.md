@@ -75,8 +75,8 @@ The graph edge count is conserved by each successful rewiring. The degree sequen
 | Global consensus rate | 0.40 | 0.00 | 0.00 |
 
 Additional observed ranges:
-- Boundary-conditioned rewires: 168–?; minimum observed 168. (The upper range is not used in the conclusion.)
-- Random-target rewires: minimum observed 309.
+- Boundary-conditioned rewires: 168–223.
+- Random-target rewires: 309–477.
 - Boundary-conditioned final discordant-edge fraction: zero in all 50 runs.
 - Random-target final discordant-edge fraction: maximum 0.003 in the observed runs.
 - Fixed-graph consensus: 20 of 50 runs.
