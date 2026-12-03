@@ -1,7 +1,8 @@
 # Whole–Part, Endogenous Boundary and Functional Memory — Protocol 002
 
-**Status:** PREREGISTERED BEFORE EXECUTION  
+**Status:** PREREGISTERED BEFORE CONFIRMATORY EXECUTION — amended before any full run  
 **Date:** 2026-12-03  
+**Amendment:** 002-A — primary endpoint correction, 2026-12-03  
 **Evidence class:** Computational toy-model experiment  
 **Purpose:** Follow-up to `WHOLE_PART_MEMORY_EXPLORATORY_001.md`. This protocol tests whether graph-derived boundary information and functional relational memory add measurable value beyond current-state and topology-only controls.
 
@@ -15,10 +16,11 @@ This is a finite toy-model question, not a claim about physical systems, conscio
 
 ## 2. Hypotheses
 
-- **H1 (functional memory):** a memory trace aligned to the actual pair history improves held-out prediction of subsequent edge retention/rewiring relative to a shuffled-memory control.
-- **H2 (recovery):** functional memory improves post-perturbation recovery, measured by return toward each run's pre-perturbation macro-order baseline, relative to no-memory and shuffled-memory controls.
-- **H3 (endogenous macro feedback):** feedback from a graph-derived partition/order statistic changes system trajectories beyond a local-only baseline.
+- **H1 (functional effect on recovery):** functional pair-history memory changes post-perturbation recovery relative to no-memory and shuffled-memory controls.
+- **H2 (endogenous macro feedback):** feedback from a graph-derived partition/order statistic changes system trajectories beyond a local-only baseline.
 - **H0:** observed differences are absent, unstable across seeds, or explained by current state/topology alone.
+
+The earlier held-out edge-change prediction endpoint is withdrawn from confirmatory status. The initial runner's Brier calculation compared a score with a synthetic random label generated from that same score; it was not an independent prediction test. No Brier result from that implementation may be interpreted as evidence. A separate held-out prediction protocol would require an outcome stream independent of the prediction score.
 
 ## 3. Initial conditions and replication
 
@@ -61,16 +63,13 @@ All parameters are fixed in the runner and written to raw output. Any change req
 
 ## 7. Outcomes
 
-### Primary H1 endpoint — held-out relation-change prediction
-
-For each update block, fit no model parameters: use the preregistered deterministic score from current agreement and (where applicable) memory to predict which sampled edges will be removed at the next update. Score with Brier loss. Compare B vs A and B vs C at seed level. The scoring implementation must be unit-tested before the confirmatory run.
-
-### Primary H2 endpoint — perturbation recovery
+### Primary endpoint — perturbation recovery
 
 For each run, compute the absolute deviation of the post-perturbation global order parameter from its pre-perturbation mean. Primary recovery score is the area under this deviation curve over steps 180–299; lower is better. Also report the time to return within a fixed tolerance of the pre-perturbation band. If it never returns, report right-censored at the run horizon.
 
 ### Secondary outcomes
 
+- Relation-change counts by condition (descriptive only; no predictive claim).
 - Partition persistence (ARI between consecutive inferred partitions).
 - Cut-edge fraction, normalized cut and conductance.
 - Number of connected components and largest-component fraction.
@@ -83,15 +82,14 @@ For each run, compute the absolute deviation of the post-perturbation global ord
 
 - Unit of inference: seed-level paired differences.
 - Report mean paired difference, median, standard deviation, bootstrap 95% interval and paired sign-flip permutation p-value.
-- Correct the two primary H1 contrasts (B−A and B−C) and two primary H2 contrasts (B−A and B−C) using Holm correction within each endpoint family.
+- Correct the two primary recovery contrasts (B−A and B−C) using Holm correction.
 - Report all seed-level results and invalid runs; no silent replacement.
 - A result is considered supportive only if the effect direction is consistent with the hypothesis, the adjusted interval excludes zero, and it is not accompanied by unacceptable fragmentation or loss of edge count.
 - Null or mixed outcomes remain reportable and do not trigger parameter tuning within this protocol.
 
 ## 9. Falsification and interpretation
 
-- H1 is not supported if functional memory does not outperform both no-memory and shuffled-memory controls.
-- H2 is not supported if functional memory does not improve recovery relative to both controls.
+- H1 is not supported if functional memory does not improve recovery relative to both no-memory and shuffled-memory controls.
 - If B and C perform similarly, temporal alignment of memory has not been shown to matter.
 - If feedback-on and feedback-off trajectories do not differ robustly, H3 is not supported.
 - A successful result supports only this model class and these operational definitions; it does not establish universal memory, emergent space, or a new physical law.
@@ -107,3 +105,8 @@ Before execution, freeze:
 - analysis script and thresholds.
 
 The first full run is confirmatory only if executed from the frozen source without parameter changes. A development smoke test is explicitly non-confirmatory and must be labeled separately.
+
+
+## 11. Amendment rationale and audit trail
+
+Amendment 002-A was made before any full confirmatory execution. Code inspection found that the original Brier diagnostic compared the predicted removal probability with a synthetic Bernoulli label sampled from that same probability. This is self-generated calibration, not independent held-out prediction. The Brier endpoint and its inferential claims are therefore withdrawn. The corrected confirmatory endpoint is perturbation recovery only; relation-change counts remain descriptive. A future independent prediction test must preregister a held-out outcome-generation/evaluation design whose labels are not sampled from the predictor being evaluated.
