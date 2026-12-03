@@ -15,7 +15,7 @@ The experiment does **not** test whether a hand-imposed partition can be maintai
 
 ### Primary hypothesis H1
 
-A graph-derived partition measured at the start of an update block predicts the location of subsequent structural change better than a shuffled partition and a degree-preserving random control, under matched successful-rewire budgets.
+Under matched successful-rewire budgets, a graph-derived partition used for boundary-conditioned updates yields greater next-block partition persistence (ARI) than a size-matched shuffled partition and degree-preserving random rewiring.
 
 ### Secondary hypothesis H2
 
