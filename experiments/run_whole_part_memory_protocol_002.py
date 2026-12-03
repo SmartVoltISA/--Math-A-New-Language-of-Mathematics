@@ -17,6 +17,16 @@ def graph(n,rng):
         if i!=j and not A[i,j]: A[i,j]=A[j,i]=1; added+=1
     return A
 
+def connected(A):
+    seen={0}; stack=[0]
+    while stack:
+        u=stack.pop()
+        for v in np.flatnonzero(A[u]):
+            v=int(v)
+            if v not in seen:
+                seen.add(v); stack.append(v)
+    return len(seen)==len(A)
+
 def partition(A):
     d=A.sum(1).astype(float)
     if np.any(d==0): return None
@@ -73,6 +83,8 @@ def run(seed,mem_mode,feedback,steps=300,n=48,smoke=False):
                         if mem_mode in (1,2): logits+=.7*M[a,candidates]
                         logits-=logits.max(); wts=np.exp(logits); wts/=wts.sum()
                         b2=int(rng.choice(candidates,p=wts)); A[a,b2]=A[b2,a]=1
+                        if not connected(A):
+                            A[a,b2]=A[b2,a]=0; A[a,b]=A[b,a]=1
                     else: A[a,b]=A[b,a]=1
         x=xn; macro.append(abs(x.mean())); parts.append(lab.copy())
         e=np.argwhere(np.triu(A,1))
