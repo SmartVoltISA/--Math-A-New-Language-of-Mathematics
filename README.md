@@ -176,6 +176,19 @@ These are mathematical selection and structural results within restricted classe
 
 Every arrow is conditional on explicitly declared mathematical assumptions. No extension is a claim that physical laws have been derived.
 
+## Ω-0 research trail
+
+The current dimension-aware Ω-0 research sequence is:
+
+1. `extensions/O_ZERO_BOUNDARY_REFERENCE_PRINCIPLE_v1.2.md` — scoped reference, relational cuts and boundary feedback.
+2. `extensions/O_ZERO_REFERENCE_SPACE_AND_DIMENSION_v1.0.md` — declare the space, dimension, structure, reference, object and observable before interpreting zero.
+3. `extensions/O_ZERO_INVARIANTS_AND_DIMENSION_v1.0.md` — determine which properties survive admissible transformations and which are representation-dependent.
+4. `experiments/O_ZERO_INVARIANCE_CHECK_001.md` — executed exact finite checks for origin translation, cancellation, scaling, reflection and projection.
+
+Check 001 passed all six preregistered mathematical consistency checks. These are standard mathematical consequences in declared examples, not evidence of a new physical law.
+
+Next open gate: construct and test an explicit bridge among relational graph cycles, partition-induced graph cuts, chain-complex cycles and dynamical feedback loops. Do not identify them by vocabulary alone.
+
 ## Method
 
 `define → derive → implement → execute → verify → compare → falsify → record`
