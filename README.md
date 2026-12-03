@@ -139,6 +139,7 @@ Canonical extension register:
 - `extensions/O_ZERO_BOUNDARY_REFERENCE_PRINCIPLE_v1.2.md` — scoped reference, relational boundary cuts, zero resultant, boundary feedback and organizational levels; formalization template, not a new primitive.
 - `extensions/O_ZERO_REFERENCE_SPACE_AND_DIMENSION_v1.0.md` — dimension-aware zero claims; distinguishes scalar/vector cancellation, displacement/path, geometric measure, chain cycles, projection and reference-space structure; research framework, not a new primitive or physical law.
 - `extensions/O_ZERO_INVARIANTS_AND_DIMENSION_v1.0.md` — preservation and loss of zero, displacement, length, measure, closure and cycles under origin changes, coordinate maps, embeddings and projections; conditional invariance protocol.
+- `experiments/O_ZERO_BRIDGE_INVESTIGATION_001.md` — explicit comparison of graph cycles, partition cuts, chain-complex cycles and dynamic feedback; finite checks, counterexamples and conditions for boundary-driven structural change.
 
 - `extensions/CONSERVATION_AND_OPERATOR_SELECTION.md` — positive quadratic conservation and metric-skew operator selection.
 - `extensions/SPECTRAL_RELATIONAL_DYNAMICS.md` — spectral classes and dynamical mode taxonomy.
@@ -184,10 +185,11 @@ The current dimension-aware Ω-0 research sequence is:
 2. `extensions/O_ZERO_REFERENCE_SPACE_AND_DIMENSION_v1.0.md` — declare the space, dimension, structure, reference, object and observable before interpreting zero.
 3. `extensions/O_ZERO_INVARIANTS_AND_DIMENSION_v1.0.md` — determine which properties survive admissible transformations and which are representation-dependent.
 4. `experiments/O_ZERO_INVARIANCE_CHECK_001.md` — executed exact finite checks for origin translation, cancellation, scaling, reflection and projection.
+5. `experiments/O_ZERO_BRIDGE_INVESTIGATION_001.md` — executed finite structural comparison of graph cycles, partition cuts, chain cycles and feedback, including counterexamples and a conditional state/graph co-evolution model.
 
-Check 001 passed all six preregistered mathematical consistency checks. These are standard mathematical consequences in declared examples, not evidence of a new physical law.
+Check 001 passed all six preregistered mathematical consistency checks. Bridge Investigation 001 confirmed the explicit triangle graph-to-chain mapping, counterexamples separating cuts from cycles, and scalar feedback cases with decay, oscillation and divergence. These are standard mathematical consequences in declared examples, not evidence of a new physical law.
 
-Next open gate: construct and test an explicit bridge among relational graph cycles, partition-induced graph cuts, chain-complex cycles and dynamical feedback loops. Do not identify them by vocabulary alone.
+Next open gate: implement a preregistered adaptive relational graph experiment with matched null controls to test whether boundary-conditioned rewiring adds explanatory power beyond ordinary adaptive rewiring.
 
 ## Method
 
