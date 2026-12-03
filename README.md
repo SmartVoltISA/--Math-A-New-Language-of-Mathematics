@@ -137,6 +137,7 @@ The v0.9 core is closed for its declared minimal typed-language domain. New math
 Canonical extension register:
 
 - `extensions/O_ZERO_BOUNDARY_REFERENCE_PRINCIPLE_v1.2.md` — scoped reference, relational boundary cuts, zero resultant, boundary feedback and organizational levels; formalization template, not a new primitive.
+- `extensions/O_ZERO_REFERENCE_SPACE_AND_DIMENSION_v1.0.md` — dimension-aware zero claims; distinguishes scalar/vector cancellation, displacement/path, geometric measure, chain cycles, projection and reference-space structure; research framework, not a new primitive or physical law.
 
 - `extensions/CONSERVATION_AND_OPERATOR_SELECTION.md` — positive quadratic conservation and metric-skew operator selection.
 - `extensions/SPECTRAL_RELATIONAL_DYNAMICS.md` — spectral classes and dynamical mode taxonomy.
