@@ -197,6 +197,7 @@ The current dimension-aware Ω-0 research sequence is:
 4. `experiments/O_ZERO_INVARIANCE_CHECK_001.md` — executed exact finite checks for origin translation, cancellation, scaling, reflection and projection.
 5. `experiments/O_ZERO_BRIDGE_INVESTIGATION_001.md` — executed finite structural comparison of graph cycles, partition cuts, chain cycles and feedback, including counterexamples and a conditional state/graph co-evolution model.
 6. `experiments/O_ZERO_TYPED_ZERO_AUDIT_001.md` and `experiments/typed_zero_audit_001.py` — executed 10-check typed-zero audit distinguishing additive identity, cancellation, absent relations, zero observables, operator kernels, chain cycles, projection collapse and empty vs closed paths.
+7. `experiments/O_ZERO_POTENTIAL_DISTINCTION_001.md` and `experiments/o_zero_potential_distinction_001.py` — finite model distinguishing zero current activity from a nonempty set of admissible future transitions (latent possibility) and from a terminal state.
 6. `experiments/O_ZERO_ENDOGENOUS_BOUNDARY_MEMORY_001.md` — exploratory 100-seed × 3-arm test of interaction-history-based rewiring against no-memory and shuffled-memory controls; no reliable aligned-memory advantage or stable endogenous-boundary effect was demonstrated.
 
 Check 001 passed all six preregistered mathematical consistency checks. Bridge Investigation 001 confirmed the explicit triangle graph-to-chain mapping, counterexamples separating cuts from cycles, and scalar feedback cases with decay, oscillation and divergence. These are standard mathematical consequences in declared examples, not evidence of a new physical law.
@@ -209,6 +210,8 @@ The full preregistered Ω-0 design has now been executed across all four graph s
 Endogenous Boundary Memory 001 is a completed exploratory negative/inconclusive result: the inferred spectral partition was measured after the fact, not supplied to the update rule; aligned memory was statistically indistinguishable from shuffled memory on the reported structural measures. The initial ring-backbone graph already contained structure, so this is not a test from a structureless substrate. Do not promote this mechanism into SPACE as validated self-organization.
 
 Typed Zero Audit 001 passed all 10 finite checks. It reinforces the Ω-0 rule that every zero claim must declare its typed object, domain/codomain, operation or map, reference and scope. A zero output does not by itself imply an absent or zero input structure. This is a consistency audit, not a new primitive or universal law.
+
+Potential is tracked as a separate research line: zero current activity can coexist with admissible future transitions, but this depends on the declared state space, transition rule and constraints. It is not inferred from the numeral zero alone and is not identified with physical energy.
 
 ## Method
 
