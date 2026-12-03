@@ -100,9 +100,9 @@ Assign balanced binary labels independently of the graph, then use a standard ad
 
 ### Primary endpoint
 
-Out-of-block predictive value of the frozen partition: compare the observed fraction of subsequent accepted edge changes that involve nodes/edges incident to the frozen cut against the expectation from the shuffled-boundary control, with paired seed-level differences.
+Partition persistence across one subsequent block, measured by adjusted Rand index (ARI) between the partition frozen at the start of the block and the partition independently re-estimated from the graph at the end of that block. Compare C against D and E using paired seed-level differences at matched successful-swap counts.
 
-The exact scoring rule must be implemented and unit-tested before the confirmatory run. It must count eligible candidate changes, not only accepted changes, to avoid acceptance-rule circularity.
+This endpoint measures the control value of acting on a graph-derived boundary relative to acting on a size-matched shuffled partition or measuring the boundary without using it. It does **not** establish spontaneous boundary emergence: the update rule is explicitly boundary-conditioned. The inference is limited to whether the graph-derived partition is a more useful control variable than the declared null alternatives.
 
 ### Secondary endpoints
 
