@@ -138,6 +138,7 @@ Canonical extension register:
 
 - `extensions/O_ZERO_BOUNDARY_REFERENCE_PRINCIPLE_v1.2.md` — scoped reference, relational boundary cuts, zero resultant, boundary feedback and organizational levels; formalization template, not a new primitive.
 - `extensions/O_ZERO_REFERENCE_SPACE_AND_DIMENSION_v1.0.md` — dimension-aware zero claims; distinguishes scalar/vector cancellation, displacement/path, geometric measure, chain cycles, projection and reference-space structure; research framework, not a new primitive or physical law.
+- `extensions/O_ZERO_INVARIANTS_AND_DIMENSION_v1.0.md` — preservation and loss of zero, displacement, length, measure, closure and cycles under origin changes, coordinate maps, embeddings and projections; conditional invariance protocol.
 
 - `extensions/CONSERVATION_AND_OPERATOR_SELECTION.md` — positive quadratic conservation and metric-skew operator selection.
 - `extensions/SPECTRAL_RELATIONAL_DYNAMICS.md` — spectral classes and dynamical mode taxonomy.
