@@ -1,6 +1,6 @@
 # Ω-0 Confirmatory Protocol 001 — Endogenous Relational Boundary
 
-**Status:** PREREGISTERED PROTOCOL — execution not yet started  
+**Status:** Executed design; full run documented in `OMEGA_ZERO_WHOLE_PART_FULL_RUN_001.md`; exact stored-runner clean-checkout execution remains unverified  
 **Protocol date:** 2026-12-03  
 **Evidence class:** Planned computational experiment  
 **Related:** `O_ZERO_BOUNDARY_REFERENCE_PRINCIPLE_v1.2.md`, `O_ZERO_BRIDGE_INVESTIGATION_001.md`, `O_ZERO_ADAPTIVE_BOUNDARY_SIM_001.md`, `BOUNDARY_HYPOTHESIS.md`
@@ -173,3 +173,13 @@ The exploratory adaptive-voter simulation remains a baseline only. It cannot be 
 The initial implementation covers conditions A–E. Condition F is deferred until its exact update semantics and matched-budget rule are specified in a separate secondary protocol; it is not silently represented as executed.
 
 The next action is implementation and validation of this protocol, followed by a separate confirmatory execution record.
+
+## 10. Execution record and source-fidelity boundary
+
+The declared A–E design was executed across four graph settings, 100 seeds per setting, 20 blocks and five conditions (40,000 condition-block rows; 0 invalid runs). The complete results and seed eligibility are recorded in `OMEGA_ZERO_WHOLE_PART_FULL_RUN_001.md`.
+
+The full run used a faithful local reimplementation of the fetched runner logic with two documented performance changes: a symmetric partial eigensolver for the required low Laplacian eigenpairs, and caching of the candidate edge pool while the graph remained unchanged. This is not a claim that the exact GitHub-stored runner was executed as a clean-checkout command. Its self-test was reported as passing, but exact clean-checkout execution remains a separate reproducibility gate.
+
+The result supports only the bounded control value of an explicitly graph-derived partition under the boundary-directed update rule in three adequately informative graph settings. It does not demonstrate spontaneous boundary emergence, a universal Ω-0 law, or a new primitive. The N=128, k=8 cell had only four eligible seeds and is not inferentially adequate.
+
+**Execution status:** COMPUTATIONAL DESIGN RUN COMPLETED; SOURCE-FIDELITY GATE OPEN.
