@@ -141,6 +141,7 @@ Canonical extension register:
 - `extensions/O_ZERO_INVARIANTS_AND_DIMENSION_v1.0.md` — preservation and loss of zero, displacement, length, measure, closure and cycles under origin changes, coordinate maps, embeddings and projections; conditional invariance protocol.
 - `experiments/O_ZERO_BRIDGE_INVESTIGATION_001.md` — explicit comparison of graph cycles, partition cuts, chain-complex cycles and dynamic feedback; finite checks, counterexamples and conditions for boundary-driven structural change.
 - `experiments/O_ZERO_ADAPTIVE_BOUNDARY_SIM_001.md` — exploratory adaptive-voter simulation comparing fixed topology, random-target rewiring and boundary-conditioned rewiring; includes limitations and confirmatory controls.
+- `experiments/O_ZERO_CONFIRMATORY_PROTOCOL_001.md` — preregistered design for an endogenous graph-derived boundary test with matched degree-preserving controls, shuffled-boundary controls, predictive endpoints and explicit falsification gates; execution has not started.
 
 - `extensions/CONSERVATION_AND_OPERATOR_SELECTION.md` — positive quadratic conservation and metric-skew operator selection.
 - `extensions/SPECTRAL_RELATIONAL_DYNAMICS.md` — spectral classes and dynamical mode taxonomy.
@@ -192,7 +193,7 @@ Check 001 passed all six preregistered mathematical consistency checks. Bridge I
 
 Adaptive Boundary Simulation 001 is an exploratory 50-seed toy-model comparison. Boundary-conditioned rewiring eliminated discordant edges and fragmented the graph; the random-target control also nearly eliminated discordance but required more successful rewires on average. This is consistent with state-homophilic adaptive rewiring and is not evidence of a new Ω-0 mechanism. The comparison is not preregistered and does not use an independently measured boundary.
 
-Next open gate: implement a preregistered adaptive relational graph experiment with matched null controls to test whether boundary-conditioned rewiring adds explanatory power beyond ordinary adaptive rewiring.
+Next open gate: implement and validate `O_ZERO_CONFIRMATORY_PROTOCOL_001.md`, freeze code/seeds/environment, then execute the preregistered endogenous-boundary experiment. No confirmatory result is available yet.
 
 ## Method
 
