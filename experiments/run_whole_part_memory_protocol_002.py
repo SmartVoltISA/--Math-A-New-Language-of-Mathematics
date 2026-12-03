@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Whole-part / endogenous-boundary / functional-memory protocol 002.
-Corrected forecast target: next-step pairwise agreement, not the rewiring decision.
-Requires NumPy. --smoke is development-only; default run is still exploratory pending freeze.
+The withdrawn circular Brier endpoint is not computed. Primary endpoint: perturbation recovery.
+Requires NumPy. --smoke is development-only; default run is exploratory pending freeze.
 """
 import argparse, csv, json
 import numpy as np
@@ -41,27 +41,11 @@ def run(seed,mem_mode,feedback,steps=300,n=48,smoke=False):
     A=graph(n,init); x=init.choice((-1.,1.),n)
     pert=np.random.default_rng(seed+900000).choice(n,8,replace=False)
     rng=np.random.default_rng(seed*1009+mem_mode*101+feedback*7919+33)
-    M=np.zeros((n,n)); macro=[]; parts=[]; cuts=[]; forecast=[]
-    pair_rng=np.random.default_rng(seed+700001)
-    iu=np.triu_indices(n,1)
-    all_pairs=np.column_stack(iu)
-    sample_n=min(128,len(all_pairs))
+    M=np.zeros((n,n)); macro=[]; parts=[]; cuts=[]
     for t in range(steps):
         lab=partition(A)
         if lab is None:
             return {"seed":seed,"mode":mem_mode,"feedback":feedback,"invalid":"partition"}
-        # Forecast target is next-step agreement, measured after state update and before rewiring.
-        pick=pair_rng.choice(len(all_pairs),size=sample_n,replace=False)
-        pairs=all_pairs[pick]; u=pairs[:,0]; v=pairs[:,1]
-        current_agree=(x[u]==x[v]).astype(float)
-        if mem_mode==0 or mem_mode==3:
-            pred=np.clip(.5+.4*(2*current_agree-1),0,1)
-        else:
-            hist=M[u,v].copy()
-            if mem_mode==2:
-                # Deterministic shuffled-history control: permute sampled pair-history assignments.
-                hist=hist[pair_rng.permutation(len(hist))]
-            pred=np.clip(.5+.4*(2*hist-1),0,1)
         m0=x[lab==0].mean(); m1=x[lab==1].mean()
         macro_signal=(m1-m0)/2
         local=(A@x)/np.maximum(A.sum(1),1)
@@ -98,7 +82,6 @@ def run(seed,mem_mode,feedback,steps=300,n=48,smoke=False):
     return {"seed":seed,"mode":mem_mode,"feedback":feedback,
       "pre_abs_macro":pre,"post_abs_macro":float(np.mean(macro[180:230])),
       "late_abs_macro":float(np.mean(macro[-50:])),"recovery_auc":float(dev.mean()),
-      "pair_agreement_brier":float(np.mean(forecast)),
       "final_edges":int(np.triu(A,1).sum()),"mean_cut_fraction":float(np.mean(cuts)),
       "partition_ari":float(np.mean([ari(parts[i-1],parts[i]) for i in range(1,len(parts))]))}
 
@@ -106,7 +89,8 @@ def self_test():
     r=run(7,1,1,steps=40)
     assert "invalid" not in r and 0<=r["pair_agreement_brier"]<=1
     assert r["final_edges"]>0 and np.isfinite(r["recovery_auc"])
-    print("SELF_TEST=PASS; forecast target is next-step pair agreement; metrics finite")
+    assert "pair_agreement_brier" not in r
+    print("SELF_TEST=PASS; withdrawn circular Brier endpoint absent; recovery metrics finite")
 
 def main():
     ap=argparse.ArgumentParser()
