@@ -2,7 +2,7 @@
 
 **Status:** Executed design; full run documented in `OMEGA_ZERO_WHOLE_PART_FULL_RUN_001.md`; exact stored-runner clean-checkout execution remains unverified  
 **Protocol date:** 2026-12-03  
-**Evidence class:** Planned computational experiment  
+**Evidence class:** Executed computational design with documented source-fidelity limitation  
 **Related:** `O_ZERO_BOUNDARY_REFERENCE_PRINCIPLE_v1.2.md`, `O_ZERO_BRIDGE_INVESTIGATION_001.md`, `O_ZERO_ADAPTIVE_BOUNDARY_SIM_001.md`, `BOUNDARY_HYPOTHESIS.md`
 
 ## 1. Research question
