@@ -110,3 +110,22 @@ The first full run is confirmatory only if executed from the frozen source witho
 ## 11. Amendment rationale and audit trail
 
 Amendment 002-A was made before any full confirmatory execution. Code inspection found that the original Brier diagnostic compared the predicted removal probability with a synthetic Bernoulli label sampled from that same probability. This is self-generated calibration, not independent held-out prediction. The Brier endpoint and its inferential claims are therefore withdrawn. The corrected confirmatory endpoint is perturbation recovery only; relation-change counts remain descriptive. A future independent prediction test must preregister a held-out outcome-generation/evaluation design whose labels are not sampled from the predictor being evaluated.
+
+
+## 11. Pre-execution implementation amendments 002-A and 002-B
+
+**Date:** 2026-12-03. Both amendments were made before any full confirmatory execution.
+
+### 002-A — withdraw circular Brier endpoint
+
+Code inspection found that the earlier Brier calculation compared a rewiring score with a synthetic random label generated from that same score. This is circular and is not an independent prediction test. The relation-change prediction claim and its Brier endpoint are withdrawn from this protocol. No result from that calculation may be interpreted as evidence for H1.
+
+The corrected runner no longer calculates or reports that Brier metric. H1 is limited to functional-memory effects on the preregistered perturbation-recovery outcome; a separate held-out prediction study would require a new protocol.
+
+### 002-B — connectedness guard for the endogenous partition estimator
+
+A local three-seed smoke probe showed that graph fragmentation can make the normalized-Laplacian Fiedler eigenspace degenerate, invalidating the two-way partition estimator in most adaptive runs. The runner now rejects a candidate edge replacement if the resulting graph is disconnected. Such a rejected candidate restores the original edge and does not count as a successful replacement.
+
+This is an explicit constraint on the adaptive update rule, not a post-hoc repair: the graph is never silently reconnected. The constraint preserves edge count and ensures the graph remains in the connected domain required by the primary partition estimator. It changes the model class and must be retained in all conditions using adaptive rewiring.
+
+The smoke probe after this guard covered 3 seeds × 4 memory modes × 2 feedback settings = 24 runs, 300 steps each. All 24 completed without invalid partition results; final edge count remained 120 in every run; recovery metrics were finite. This is development evidence only, not confirmatory evidence. The exact GitHub-stored runner still requires a clean-checkout execution audit before the full 100-seed-per-cell run.
