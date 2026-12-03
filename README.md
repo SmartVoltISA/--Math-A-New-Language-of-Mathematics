@@ -134,6 +134,7 @@ This is a mathematical construction, not a derivation of physical space.
 
 - `extensions/RELATIONAL_GEOMETRY_POLARITY_PROJECTION_v1.0.md` — formal bridge for polarity, sinusoid/circle/helix projections, cycle vs spiral, multiscale mappings, relational geometry, feedback and the provisional tuple `G=(R,B,S,T,M,P,V)`; conceptual status, no core changes.
 - `experiments/run_whole_part_memory_exploratory_001.py` and `experiments/WHOLE_PART_MEMORY_EXPLORATORY_001.md` — 2×2 exploratory model comparing macro feedback and retained relational memory; 100 seeds per condition, 400 records; memory benefit not demonstrated, no confirmatory claim.
+- `experiments/WHOLE_PART_MEMORY_PROTOCOL_002.md` and `experiments/run_whole_part_memory_protocol_002.py` — preregistered follow-up with graph-derived partitions, functional/shuffled/no-memory controls, macro feedback and perturbation-recovery outcomes; runner committed, execution/audit pending.
 
 The v0.9 core is closed for its declared minimal typed-language domain. New mathematical results from Ω-Lab are integrated as **extensions**, not silently promoted into primitives.
 
