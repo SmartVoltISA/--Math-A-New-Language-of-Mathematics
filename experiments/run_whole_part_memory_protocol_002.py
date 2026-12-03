@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Whole-part / endogenous-boundary / functional-memory protocol 002.
-Exploratory smoke mode only until source/environment freeze and audit.
+"""Whole-part / endogenous-boundary / functional-memory protocol 002-A.
+Recovery is the sole confirmatory endpoint; no Brier/prediction claim is computed.
 Requires numpy.
 """
 import argparse,csv,json
@@ -40,7 +40,7 @@ def run(seed,mem_mode,feedback,steps=300,n=48):
     init=np.random.default_rng(seed); A=graph(n,init); x=init.choice((-1.,1.),n)
     pert=np.random.default_rng(seed+900000).choice(n,8,replace=False)
     rng=np.random.default_rng(seed*1009+mem_mode*101+feedback*7919+33)
-    M=np.zeros((n,n)); macro=[]; parts=[]; cuts=[]; brier=[]
+    M=np.zeros((n,n)); macro=[]; parts=[]; cuts=[]; rewires=0
     M_use=M.copy()
     for t in range(steps):
         lab=partition(A)
@@ -66,8 +66,9 @@ def run(seed,mem_mode,feedback,steps=300,n=48):
                 u,v=map(int,edges[ix])
                 cur=agree[u,v]; hist=M_use[u,v] if mem_mode in (1,2) else cur
                 score=.65*cur+.35*hist
-                y=int(rng.random()>score); brier.append(((1-score)-y)**2)
+                y=int(rng.random()>score)
                 if y and A[u,v]:
+                    rewires+=1
                     A[u,v]=A[v,u]=0
                     candidates=np.flatnonzero((A[u]==0)&(np.arange(n)!=u))
                     if len(candidates):
@@ -83,7 +84,7 @@ def run(seed,mem_mode,feedback,steps=300,n=48):
     return {"seed":seed,"mode":mem_mode,"feedback":feedback,
       "pre_abs_macro":pre,"post_abs_macro":float(np.mean(macro[180:230])),
       "late_abs_macro":float(np.mean(macro[-50:])),"recovery_auc":float(dev.mean()),
-      "mean_brier":float(np.mean(brier)) if brier else None,
+      "successful_rewires":int(rewires),
       "final_edges":int(np.triu(A,1).sum()),"mean_cut_fraction":float(np.mean(cuts)),
       "partition_ari":float(np.mean([ari(parts[i-1],parts[i]) for i in range(1,len(parts))]))}
 
