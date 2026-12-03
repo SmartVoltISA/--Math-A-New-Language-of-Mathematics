@@ -50,7 +50,7 @@ At the start of each measurement block, infer a two-way partition from the curre
 
 1. Compute the normalized graph Laplacian.
 2. Obtain the eigenvector associated with the second-smallest eigenvalue.
-3. Split nodes by the sign of that vector around its median; resolve exact ties by ascending node index.
+3. Sort nodes by (Fiedler-vector value, node index) and split at the median rank; node index resolves exact ties deterministically. This fixes group sizes to floor(N/2) and ceil(N/2).
 4. If the eigenspace is numerically degenerate or the partition is not reproducible under the declared numerical tolerance, mark that run/block as estimator-invalid and report it; do not substitute a hand-selected partition.
 5. The candidate boundary is the set of existing edges crossing the inferred partition.
 
@@ -60,7 +60,7 @@ This is an operational estimator, not a claim that the partition is a unique or 
 
 ## 5. Conditions
 
-All conditions receive the same number of update attempts and the same **realized successful-rewire count** within each seed/block comparison. If a condition cannot complete the matched count, the block is marked incomplete and analyzed separately; it is not padded with fake rewires.
+All adaptive conditions B–E receive the same proposal-attempt limit and the same **realized successful-rewire count** within each seed/block comparison. The matched count is the minimum number of valid proposals found among B–E for that seed/block. A zero-matched block is recorded but contributes no information to the primary paired comparison; it is never padded with fake rewires.
 
 ### A — Static topology
 
@@ -88,7 +88,9 @@ Assign balanced binary labels independently of the graph, then use a standard ad
 
 ## 6. Update schedule and matching
 
-- One measurement block consists of 500 valid edge-update attempts, subject to a maximum of 100 successful swaps.
+- One measurement block allows up to 5,000 swap proposals per adaptive condition, subject to a maximum of 10 successful degree-preserving swaps.
+- Boundary-informed and shuffled-boundary proposal generators sample from the frozen cut-edge set directly; random controls sample from the full edge set. All candidate swaps are validated against the current graph before acceptance.
+- A seed is primary-analysis eligible only if at least 10 of its 20 blocks have a positive matched successful-swap count in all B–E conditions. Otherwise retain and report the seed as low-information; do not replace it silently.
 - Run 20 blocks per seed, unless a preregistered validity condition terminates the run.
 - For primary paired comparisons, compare conditions at the same successful-swap count and same block index.
 - Record attempted, accepted, rejected and successful updates separately.
@@ -122,7 +124,8 @@ Modularity may be reported descriptively but cannot be the sole evidence for a b
 ## 8. Statistical plan
 
 - Unit of replication: independent initial graph seed.
-- Primary analysis: paired per-seed difference between C and D, and between C and E, at matched successful-swap counts.
+- For each seed, average block-level ARI over informative blocks (positive matched swap count) separately by condition; the seed is the unit of replication.
+- Primary analysis: paired per-seed difference between C and D, and between C and E, using only seeds meeting the preregistered informative-block threshold. Report low-information seeds separately.
 - Report effect sizes, 95% confidence intervals and the full seed-level distribution.
 - Use a paired permutation test for the primary contrasts; report the exact procedure and p-value.
 - Correct secondary endpoint tests for multiple comparisons using Holm's method.
@@ -164,5 +167,9 @@ No confirmatory result may be claimed until these gates are completed.
 **Current decision:** protocol defined; experiment not yet executed.
 
 The exploratory adaptive-voter simulation remains a baseline only. It cannot be retrospectively relabeled as confirmatory evidence.
+
+**Implementation clarification:** the boundary-reducing double-edge-swap search has a finite feasible move set and may exhaust it before the nominal cap. Therefore the realized matched budget is data-dependent and must be logged. The informative-block threshold above prevents a run with mostly zero-intervention blocks from being treated as a valid primary comparison.
+
+The initial implementation covers conditions A–E. Condition F is deferred until its exact update semantics and matched-budget rule are specified in a separate secondary protocol; it is not silently represented as executed.
 
 The next action is implementation and validation of this protocol, followed by a separate confirmatory execution record.
