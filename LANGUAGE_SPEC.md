@@ -31,7 +31,7 @@ Therefore the following remain distinct:
 - `path` ≠ automatically `struggle`
 - temporal ordering ≠ physical duration
 
-See `extensions/O_ZERO_BOUNDARY_REFERENCE_PRINCIPLE_v1.0.md` for the canonical research formulation.
+See `extensions/O_ZERO_BOUNDARY_REFERENCE_PRINCIPLE_v1.2.md` for the current formalization, including scoped relational cuts, zero resultant, organizational levels and boundary feedback. The earlier v1.1 formulation is retained as history.
 
 ## 1.2 Entity–relation constitution principle
 
@@ -149,7 +149,7 @@ Entity state ≠ relation state; absence ≠ relation value; `0 as boundary/refe
 
 A new primitive requires a demonstrated need, declared type/semantics, comparison with existing mathematics, counterexample/failure analysis and tests before promotion.
 
-The Ω-0 boundary/reference principle is recorded as a foundational research interpretation, not as a new primitive type or relation value.
+The Ω-0 boundary/reference principle is recorded as a foundational research interpretation and model-level formalization, not as a new primitive type, relation value, operator or surface-syntax construct.
 
 ## 11. Completeness boundary
 
