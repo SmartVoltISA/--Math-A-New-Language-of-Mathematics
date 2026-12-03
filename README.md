@@ -143,6 +143,7 @@ Canonical extension register:
 - `experiments/O_ZERO_ADAPTIVE_BOUNDARY_SIM_001.md` — exploratory adaptive-voter simulation comparing fixed topology, random-target rewiring and boundary-conditioned rewiring; includes limitations and confirmatory controls.
 - `experiments/O_ZERO_CONFIRMATORY_PROTOCOL_001.md` — preregistered design for an endogenous graph-derived boundary test with matched degree-preserving controls, shuffled-boundary controls, predictive endpoints and explicit falsification gates; execution has not started.
 - `experiments/run_o_zero_confirmatory_001.py` — NumPy-based A–E implementation for graph-derived Fiedler partitions and matched degree-preserving edge-swap controls; includes self-test and non-confirmatory smoke modes.
+- `experiments/analyze_o_zero_confirmatory_001.py` — seed-level paired analysis of informative blocks, bootstrap confidence intervals, sign-flip permutation tests and Holm correction for the two primary contrasts.
 - `experiments/O_ZERO_CONFIRMATORY_RUNNER_SMOKE_AUDIT_001.md` — development smoke audit and implementation limits; no confirmatory data or scientific conclusion.
 
 - `extensions/CONSERVATION_AND_OPERATOR_SELECTION.md` — positive quadratic conservation and metric-skew operator selection.
