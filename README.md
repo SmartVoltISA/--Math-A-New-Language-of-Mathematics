@@ -196,12 +196,16 @@ The current dimension-aware Ω-0 research sequence is:
 3. `extensions/O_ZERO_INVARIANTS_AND_DIMENSION_v1.0.md` — determine which properties survive admissible transformations and which are representation-dependent.
 4. `experiments/O_ZERO_INVARIANCE_CHECK_001.md` — executed exact finite checks for origin translation, cancellation, scaling, reflection and projection.
 5. `experiments/O_ZERO_BRIDGE_INVESTIGATION_001.md` — executed finite structural comparison of graph cycles, partition cuts, chain cycles and feedback, including counterexamples and a conditional state/graph co-evolution model.
+6. `experiments/O_ZERO_ENDOGENOUS_BOUNDARY_MEMORY_001.md` — exploratory 100-seed × 3-arm test of interaction-history-based rewiring against no-memory and shuffled-memory controls; no reliable aligned-memory advantage or stable endogenous-boundary effect was demonstrated.
 
 Check 001 passed all six preregistered mathematical consistency checks. Bridge Investigation 001 confirmed the explicit triangle graph-to-chain mapping, counterexamples separating cuts from cycles, and scalar feedback cases with decay, oscillation and divergence. These are standard mathematical consequences in declared examples, not evidence of a new physical law.
 
 Adaptive Boundary Simulation 001 is an exploratory 50-seed toy-model comparison. Boundary-conditioned rewiring eliminated discordant edges and fragmented the graph; the random-target control also nearly eliminated discordance but required more successful rewires on average. This is consistent with state-homophilic adaptive rewiring and is not evidence of a new Ω-0 mechanism. The comparison is not preregistered and does not use an independently measured boundary.
 
 The full preregistered Ω-0 design has now been executed across all four graph settings and 100 seeds per setting; see `experiments/OMEGA_ZERO_WHOLE_PART_FULL_RUN_001.md`. Three settings met the informative-seed threshold; N=128, k=8 did not (4/100 eligible). The result supports the control utility of an explicitly graph-derived boundary under boundary-directed rewiring, not spontaneous boundary emergence. The combined whole–part experiment found a strong boundary-feedback effect on its declared recovery metric, but no incremental aligned-memory benefit over boundary-only. The stored Whole–Part Protocol 002 runner remains defective and its historical protocol has not been executed. A clean-checkout execution of the exact Ω-0 runner remains a separate reproducibility gate.
+
+
+Endogenous Boundary Memory 001 is a completed exploratory negative/inconclusive result: the inferred spectral partition was measured after the fact, not supplied to the update rule; aligned memory was statistically indistinguishable from shuffled memory on the reported structural measures. The initial ring-backbone graph already contained structure, so this is not a test from a structureless substrate. Do not promote this mechanism into SPACE as validated self-organization.
 
 ## Method
 
