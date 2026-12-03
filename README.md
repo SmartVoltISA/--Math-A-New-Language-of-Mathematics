@@ -140,6 +140,7 @@ Canonical extension register:
 - `extensions/O_ZERO_REFERENCE_SPACE_AND_DIMENSION_v1.0.md` — dimension-aware zero claims; distinguishes scalar/vector cancellation, displacement/path, geometric measure, chain cycles, projection and reference-space structure; research framework, not a new primitive or physical law.
 - `extensions/O_ZERO_INVARIANTS_AND_DIMENSION_v1.0.md` — preservation and loss of zero, displacement, length, measure, closure and cycles under origin changes, coordinate maps, embeddings and projections; conditional invariance protocol.
 - `experiments/O_ZERO_BRIDGE_INVESTIGATION_001.md` — explicit comparison of graph cycles, partition cuts, chain-complex cycles and dynamic feedback; finite checks, counterexamples and conditions for boundary-driven structural change.
+- `experiments/O_ZERO_ADAPTIVE_BOUNDARY_SIM_001.md` — exploratory adaptive-voter simulation comparing fixed topology, random-target rewiring and boundary-conditioned rewiring; includes limitations and confirmatory controls.
 
 - `extensions/CONSERVATION_AND_OPERATOR_SELECTION.md` — positive quadratic conservation and metric-skew operator selection.
 - `extensions/SPECTRAL_RELATIONAL_DYNAMICS.md` — spectral classes and dynamical mode taxonomy.
@@ -188,6 +189,8 @@ The current dimension-aware Ω-0 research sequence is:
 5. `experiments/O_ZERO_BRIDGE_INVESTIGATION_001.md` — executed finite structural comparison of graph cycles, partition cuts, chain cycles and feedback, including counterexamples and a conditional state/graph co-evolution model.
 
 Check 001 passed all six preregistered mathematical consistency checks. Bridge Investigation 001 confirmed the explicit triangle graph-to-chain mapping, counterexamples separating cuts from cycles, and scalar feedback cases with decay, oscillation and divergence. These are standard mathematical consequences in declared examples, not evidence of a new physical law.
+
+Adaptive Boundary Simulation 001 is an exploratory 50-seed toy-model comparison. Boundary-conditioned rewiring eliminated discordant edges and fragmented the graph; the random-target control also nearly eliminated discordance but required more successful rewires on average. This is consistent with state-homophilic adaptive rewiring and is not evidence of a new Ω-0 mechanism. The comparison is not preregistered and does not use an independently measured boundary.
 
 Next open gate: implement a preregistered adaptive relational graph experiment with matched null controls to test whether boundary-conditioned rewiring adds explanatory power beyond ordinary adaptive rewiring.
 
