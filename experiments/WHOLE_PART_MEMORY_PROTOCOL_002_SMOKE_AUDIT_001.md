@@ -33,7 +33,7 @@ All 24 development runs completed. This is a small smoke probe, not a confirmato
 
 ## 4. Verification boundary
 
-The corrected runner and protocol amendments have been committed to GitHub and read-back verification is pending in this audit record. The smoke probe was executed against a local reconstruction of the amended algorithmic logic. It does **not** establish that the exact GitHub-stored file has been executed from a clean checkout.
+The corrected runner, protocol amendments, and this audit have been committed to GitHub and read back successfully. The exact stored runner has not yet been executed from a clean checkout. The smoke probe was executed against a local reconstruction of the amended algorithmic logic. It does **not** establish that the exact GitHub-stored file has been executed from a clean checkout.
 
 Before the full run:
 1. Read back and verify the final runner and protocol from GitHub.
