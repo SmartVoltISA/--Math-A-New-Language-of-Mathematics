@@ -291,3 +291,8 @@ See the canonical documents, mathematical extensions and experiment records in t
 **Ω-Math v0.9 — formally complete as a minimal typed relational language for its declared domain, with a registered and audited mathematical extension layer v1.3, a fixed reference surface syntax v1.0, an implemented language-runtime bridge v1.1, and an independent offline conformance runner.**
 
 This is not a claim of universal mathematical completeness or a completed physical theory.
+
+
+## Structural role recovery audit
+
+A third finite audit tests whether entity/relation roles can be recovered from unlabeled incidence structure, and whether a flat binary payload identifies semantic role. The report is [STRUCTURAL_ROLE_RECOVERY_AUDIT_003.md](experiments/STRUCTURAL_ROLE_RECOVERY_AUDIT_003.md), with a standard-library runner at [structural_role_recovery_audit_003.py](experiments/structural_role_recovery_audit_003.py). It demonstrates a four-cycle incidence counterexample where the two role classes are interchangeable until one role is anchored. This is a formal identifiability result; canonical v0.9 remains unchanged.
