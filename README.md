@@ -21,6 +21,10 @@ These are disjoint typed domains. Relation absence is a domain condition, not a 
 
 An exhaustive finite audit of an equivalent typed-binary encoding is recorded in [`experiments/BINARY_RELATION_ENCODING_AUDIT_001.md`](experiments/BINARY_RELATION_ENCODING_AUDIT_001.md), with a standard-library runner at [`experiments/binary_relation_encoding_audit_001.py`](experiments/binary_relation_encoding_audit_001.py). The audit preserves relation polarity as a typed bit and keeps absence outside the relation-value domain; it does not replace the canonical v0.9 signed notation.
 
+## Unified binary carrier audit
+
+A second exhaustive finite audit tests one shared binary carrier `B={0,1}` with role-typed interpretation for entity and relation fields. The report is [`experiments/UNIFIED_BINARY_CARRIER_AUDIT_002.md`](experiments/UNIFIED_BINARY_CARRIER_AUDIT_002.md), and the standard-library runner is [`experiments/unified_binary_carrier_audit_002.py`](experiments/unified_binary_carrier_audit_002.py). The audit preserves semantic role/type and keeps relation absence outside the relation-value domain. It is an equivalent-encoding result for the tested finite semantics, not a physical ontology claim; canonical v0.9 remains unchanged.
+
 ## Minimal object
 
 An elementary Ω-relation is:
