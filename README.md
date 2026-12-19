@@ -336,3 +336,8 @@ A 50-seed finite simulation compares rigid, fully open, and adaptive candidate-m
 ## Ω-011 evidence-weighted knowledge revision audit
 
 A 100-seed comparison tests fixed, naive immediate-revision, and evidence-weighted candidate policies under a sustained A→B→A environmental change and a 30-observation transient B burst. The candidate policy requires 40 net supporting observations and a likelihood-ratio threshold of 100 before revising accepted knowledge. Executed results and limitations are in [OMEGA_EVIDENCE_WEIGHTED_REVISION_AUDIT_011.md](experiments/OMEGA_EVIDENCE_WEIGHTED_REVISION_AUDIT_011.md), with a NumPy runner at [omega_evidence_weighted_revision_audit_011.py](experiments/omega_evidence_weighted_revision_audit_011.py). This is a finite synthetic result, not a universal truth-detection method. Canonical v0.9 remains unchanged.
+
+
+## Ω Evidence Revision v1.0 and Ω-012 provenance audit
+
+Registered [OMEGA_EVIDENCE_REVISION_v1.0.md](specs/OMEGA_EVIDENCE_REVISION_v1.0.md) as a candidate mechanism (not canonical v0.9). Ω-012 tests whether ten reports from one shared causal root are incorrectly counted as ten independent confirmations. The report is [OMEGA_PROVENANCE_INDEPENDENCE_AUDIT_012.md](experiments/OMEGA_PROVENANCE_INDEPENDENCE_AUDIT_012.md), with a NumPy runner at [omega_provenance_independence_audit_012.py](experiments/omega_provenance_independence_audit_012.py). In 5,000 seeds, naive duplicate counting falsely promoted a one-batch shared-root burst in 19.78% of trials; provenance-aware scoring did so in 0%. This is a finite synthetic result, not a general truth detector.
