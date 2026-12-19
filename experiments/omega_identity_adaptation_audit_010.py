@@ -26,6 +26,7 @@ def run(seed, mode, noise_only=False):
     streak = 0
     promotions = 0
     rejected = 0
+    phase_alignments = []
 
     for t in range(STEPS):
         if noise_only:
@@ -69,8 +70,15 @@ def run(seed, mode, noise_only=False):
         else:
             raise ValueError(mode)
 
+        if t in (999, 1999, 2999):
+            reference = p1 if t == 1999 else p0
+            phase_alignments.append(float(core @ reference / (np.linalg.norm(core) * np.linalg.norm(reference))))
+
     alignment = float(core @ p0 / (np.linalg.norm(core) * np.linalg.norm(p0)))
     return {
+        "alignment_phase_1_p0": phase_alignments[0],
+        "alignment_phase_2_p1": phase_alignments[1],
+        "alignment_phase_3_p0": phase_alignments[2],
         "final_alignment_to_original": alignment,
         "promotions": promotions,
         "rejected_fraction": rejected / STEPS,
