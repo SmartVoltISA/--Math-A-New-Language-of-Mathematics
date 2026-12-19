@@ -316,3 +316,8 @@ A sixth simulation starts from independent random binary node states and a rando
 ## Ω-007 adaptive binary community audit
 
 A seventh finite simulation tests the balance between state copying and adaptive edge rewiring in an initially connected random graph with independent random binary node states. It compares consensus-dominant and rewiring-dominant regimes, plus mutation controls. The report is [OMEGA_ADAPTIVE_BINARY_COMMUNITY_AUDIT_007.md](experiments/OMEGA_ADAPTIVE_BINARY_COMMUNITY_AUDIT_007.md), and the NumPy runner is [omega_adaptive_binary_community_audit_007.py](experiments/omega_adaptive_binary_community_audit_007.py). Results support plural internally coherent components in the tested adaptive-voter setup; this is not a universal-law or novelty claim. Canonical v0.9 remains unchanged.
+
+
+## Ω-008 boundary integrity and recovery audit
+
+A finite 30-seed experiment compares interface-only information exchange with direct cross-boundary core-state coupling between two initially organized modules. It also tests post-damage reconnection using current binary-state similarity, without hidden module labels or the deleted-edge list. The executed results and limitations are recorded in [OMEGA_BOUNDARY_INTEGRITY_RECOVERY_AUDIT_008.md](experiments/OMEGA_BOUNDARY_INTEGRITY_RECOVERY_AUDIT_008.md), with a NumPy runner at [omega_boundary_integrity_recovery_audit_008.py](experiments/omega_boundary_integrity_recovery_audit_008.py). The result supports a limited interface/core separation hypothesis in this synthetic setup; it is not a universal law. Canonical v0.9 remains unchanged.
