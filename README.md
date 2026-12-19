@@ -321,3 +321,8 @@ A seventh finite simulation tests the balance between state copying and adaptive
 ## Ω-008 boundary integrity and recovery audit
 
 A finite 30-seed experiment compares interface-only information exchange with direct cross-boundary core-state coupling between two initially organized modules. It also tests post-damage reconnection using current binary-state similarity, without hidden module labels or the deleted-edge list. The executed results and limitations are recorded in [OMEGA_BOUNDARY_INTEGRITY_RECOVERY_AUDIT_008.md](experiments/OMEGA_BOUNDARY_INTEGRITY_RECOVERY_AUDIT_008.md), with a NumPy runner at [omega_boundary_integrity_recovery_audit_008.py](experiments/omega_boundary_integrity_recovery_audit_008.py). The result supports a limited interface/core separation hypothesis in this synthetic setup; it is not a universal law. Canonical v0.9 remains unchanged.
+
+
+## Ω-009 adaptive boundary gate audit
+
+A 30-seed finite experiment compares adaptive versus fixed information permeability around an explicitly supplied coherent internal anchor, with an unstructured-anchor control. The adaptive gate becomes selective based on similarity between incoming signals and internal memory. The report is [OMEGA_ADAPTIVE_BOUNDARY_GATE_AUDIT_009.md](experiments/OMEGA_ADAPTIVE_BOUNDARY_GATE_AUDIT_009.md), with a NumPy runner at [omega_adaptive_boundary_gate_audit_009.py](experiments/omega_adaptive_boundary_gate_audit_009.py). The result supports adaptive gating in this synthetic setup, but does not demonstrate spontaneous emergence of the core or boundary. Canonical v0.9 remains unchanged.
