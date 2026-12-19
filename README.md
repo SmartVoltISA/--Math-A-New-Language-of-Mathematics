@@ -351,3 +351,8 @@ Registered [OMEGA_EVIDENCE_REVISION_v1.0.md](specs/OMEGA_EVIDENCE_REVISION_v1.0.
 ## Shared binary carrier candidate
 
 The exhaustive finite audit [OMEGA_BINARY_FOUNDATION_EQUIVALENCE_AUDIT_003.md](experiments/OMEGA_BINARY_FOUNDATION_EQUIVALENCE_AUDIT_003.md) tests a shared carrier `B={0,1}` for entity and relation fields, preserving role typing, relation-domain absence, ordered paths, incidence, cycles, concatenation and path polarity summaries. The runner is [omega_binary_foundation_equivalence_audit_003.py](experiments/omega_binary_foundation_equivalence_audit_003.py). The candidate syntax and promotion gate are recorded in [OMEGA_SHARED_BINARY_CARRIER_CANDIDATE_v0.1.md](specs/OMEGA_SHARED_BINARY_CARRIER_CANDIDATE_v0.1.md). This is an equivalent-encoding candidate only: canonical Ω-Math v0.9 and its signed parser remain unchanged pending full runtime/parser/cross-repository differential conformance.
+
+
+## Binary runtime adapter
+
+A first binary-surface adapter now lowers typed relation bits into the existing signed parser/IR and executes them through the canonical runtime (no parallel evaluator). It accepts relation bits `0/1`, readable path arrows, and `concat Q P R`; invalid/absent relation values remain rejected. See [OMEGA_BINARY_RUNTIME_ADAPTER_001.md](experiments/OMEGA_BINARY_RUNTIME_ADAPTER_001.md), [binary_adapter.py](omega_math/binary_adapter.py), and [test_binary_adapter.py](tests/test_binary_adapter.py). Repository tests have been authored but have not yet been executed in this environment; canonical promotion remains blocked pending local/CI test execution and full conformance.
