@@ -311,3 +311,8 @@ A fifth simulation tests whether local similarity-guided rewiring can organize a
 ## Ω-006 endogenous correlation audit
 
 A sixth simulation starts from independent random binary node states and a random graph, with no supplied prototypes, group labels, or correlated input signals. It compares adaptive state-dependent edge memory, fixed local interaction, and an uncoupled random-state null. Across 40 seeds, adaptive memory generated strong edge agreement and near-global collective order. The result supports endogenous correlation in this finite model, not emergence of semantic roles or a universal law. See [OMEGA_ENDOGENOUS_CORRELATION_AUDIT_006.md](experiments/OMEGA_ENDOGENOUS_CORRELATION_AUDIT_006.md) and [omega_endogenous_correlation_audit_006.py](experiments/omega_endogenous_correlation_audit_006.py).
+
+
+## Ω-007 adaptive binary community audit
+
+A seventh finite simulation tests the balance between state copying and adaptive edge rewiring in an initially connected random graph with independent random binary node states. It compares consensus-dominant and rewiring-dominant regimes, plus mutation controls. The report is [OMEGA_ADAPTIVE_BINARY_COMMUNITY_AUDIT_007.md](experiments/OMEGA_ADAPTIVE_BINARY_COMMUNITY_AUDIT_007.md), and the NumPy runner is [omega_adaptive_binary_community_audit_007.py](experiments/omega_adaptive_binary_community_audit_007.py). Results support plural internally coherent components in the tested adaptive-voter setup; this is not a universal-law or novelty claim. Canonical v0.9 remains unchanged.
