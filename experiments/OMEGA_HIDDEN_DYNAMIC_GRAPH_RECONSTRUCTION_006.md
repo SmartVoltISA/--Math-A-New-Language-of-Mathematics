@@ -48,7 +48,7 @@ This is a deliberately constrained inverse problem: candidate range is specified
 - Intervention trials: **20**.
 - Intervention rollout exact at every evaluated time point: **100%**.
 - Mean prediction error during intervention rollout: **0 differing nodes**.
-- Mean number of nodes differing from paired baseline after intervention: **not a graph metric; calculated over post-intervention states and printed by script**.
+- Mean number of nodes differing from paired baseline after intervention: **11.169 of 24** (range **1–19** across 1,100 post-intervention time points).
 
 The two graph-regime changes alter 37 and 40 edges respectively (symmetric difference). Jaccard similarity between consecutive hidden graphs is approximately **0.196** and **0.216**.
 
