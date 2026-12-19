@@ -331,3 +331,8 @@ A 30-seed finite experiment compares adaptive versus fixed information permeabil
 ## Ω-010 identity adaptation audit
 
 A 50-seed finite simulation compares rigid, fully open, and adaptive candidate-memory policies under an environment schedule p0 → p1 → p0, plus an unstructured random-noise control. The adaptive policy keeps novel coherent inputs in candidate memory until eight mutually coherent observations justify promotion. Results and limitations are in [OMEGA_IDENTITY_ADAPTATION_AUDIT_010.md](experiments/OMEGA_IDENTITY_ADAPTATION_AUDIT_010.md), with a NumPy runner at [omega_identity_adaptation_audit_010.py](experiments/omega_identity_adaptation_audit_010.py). This is a tested candidate mechanism, not a universal law. Canonical v0.9 remains unchanged.
+
+
+## Ω-011 evidence-weighted knowledge revision audit
+
+A 100-seed comparison tests fixed, naive immediate-revision, and evidence-weighted candidate policies under a sustained A→B→A environmental change and a 30-observation transient B burst. The candidate policy requires 40 net supporting observations and a likelihood-ratio threshold of 100 before revising accepted knowledge. Executed results and limitations are in [OMEGA_EVIDENCE_WEIGHTED_REVISION_AUDIT_011.md](experiments/OMEGA_EVIDENCE_WEIGHTED_REVISION_AUDIT_011.md), with a NumPy runner at [omega_evidence_weighted_revision_audit_011.py](experiments/omega_evidence_weighted_revision_audit_011.py). This is a finite synthetic result, not a universal truth-detection method. Canonical v0.9 remains unchanged.
