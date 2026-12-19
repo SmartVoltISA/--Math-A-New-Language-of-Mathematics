@@ -326,3 +326,8 @@ A finite 30-seed experiment compares interface-only information exchange with di
 ## Ω-009 adaptive boundary gate audit
 
 A 30-seed finite experiment compares adaptive versus fixed information permeability around an explicitly supplied coherent internal anchor, with an unstructured-anchor control. The adaptive gate becomes selective based on similarity between incoming signals and internal memory. The report is [OMEGA_ADAPTIVE_BOUNDARY_GATE_AUDIT_009.md](experiments/OMEGA_ADAPTIVE_BOUNDARY_GATE_AUDIT_009.md), with a NumPy runner at [omega_adaptive_boundary_gate_audit_009.py](experiments/omega_adaptive_boundary_gate_audit_009.py). The result supports adaptive gating in this synthetic setup, but does not demonstrate spontaneous emergence of the core or boundary. Canonical v0.9 remains unchanged.
+
+
+## Ω-010 identity adaptation audit
+
+A 50-seed finite simulation compares rigid, fully open, and adaptive candidate-memory policies under an environment schedule p0 → p1 → p0, plus an unstructured random-noise control. The adaptive policy keeps novel coherent inputs in candidate memory until eight mutually coherent observations justify promotion. Results and limitations are in [OMEGA_IDENTITY_ADAPTATION_AUDIT_010.md](experiments/OMEGA_IDENTITY_ADAPTATION_AUDIT_010.md), with a NumPy runner at [omega_identity_adaptation_audit_010.py](experiments/omega_identity_adaptation_audit_010.py). This is a tested candidate mechanism, not a universal law. Canonical v0.9 remains unchanged.
