@@ -17,20 +17,21 @@ def cosine(a, b):
     den = np.linalg.norm(a) * np.linalg.norm(b)
     return float(a @ b / den) if den else 0.0
 
-def make_activity(seed, structured=True, noise=0.55):
+def make_activity(seed, structured=True, flip_probability=0.18):
     rng = np.random.default_rng(seed)
     hidden_groups = np.array([0] * (N // 2) + [1] * (N - N // 2))
+    p0 = np.zeros(DIM, dtype=np.uint8)
+    p0[:DIM // 2] = 1
+    p1 = 1 - p0
     if structured:
-        p0 = np.zeros(DIM); p1 = np.zeros(DIM)
-        p0[:DIM // 2] = 1.0
-        p1[DIM // 2:] = 1.0
+        prototypes = [p0 if group == 0 else p1 for group in hidden_groups]
         activity = np.array([
-            (p0 if group == 0 else p1) + rng.normal(0, noise, DIM)
-            for group in hidden_groups
-        ])
+            np.where(rng.random(DIM) < flip_probability, 1 - prototype, prototype)
+            for prototype in prototypes
+        ], dtype=np.uint8)
     else:
-        # Negative control: activity patterns are independent of hidden groups.
-        activity = rng.normal(0, 1, (N, DIM))
+        # Negative control: independent random binary signatures.
+        activity = rng.integers(0, 2, (N, DIM), dtype=np.uint8)
     return hidden_groups, activity
 
 def random_graph(seed, p=0.12):
@@ -160,13 +161,13 @@ def main():
     result = {
         "audit": "OMEGA_SELF_ORGANIZATION_AUDIT_005",
         "parameters": {
-            "nodes": N, "binary_activity_dimensions": DIM,
+            "nodes": N, "binary_activity_dimensions": DIM,\n            "bit_flip_probability": 0.18,
             "rewiring_steps": STEPS, "independent_seeds": SEEDS,
             "initial_edge_probability": 0.12,
             "damage_fraction": 0.10,
         },
         "mechanism": (
-            "Each node carries a binary-like activity signature represented "
+            "Each node carries an actual binary activity signature. The rewiring rule sees only pairwise cosine "
             "as a numeric vector. The rewiring rule sees only pairwise cosine "
             "similarity and current graph edges; hidden group labels are used "
             "only after simulation for evaluation."
