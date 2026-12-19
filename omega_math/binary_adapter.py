@@ -26,7 +26,20 @@ def lower_binary_source(source):
     lowered = []
     for line_no, raw in enumerate(source.splitlines(), 1):
         stripped = raw.strip()
-        if not stripped or stripped.startswith("#") or not stripped.startswith("relation "):
+        if not stripped or stripped.startswith("#"):
+            lowered.append(raw)
+            continue
+        # Binary-native concatenation avoids overloading '+' in the candidate surface.
+        concat_match = re.fullmatch(r"(\\s*concat\\s+)(\\S+)\\s+(\\S+)\\s+(\\S+)\\s*", raw)
+        if concat_match:
+            lead, name, left, right = concat_match.groups()
+            lowered.append(f"{lead}{name} = {left} + {right}")
+            continue
+        # Permit readable arrows while lowering to the strict v1 reference grammar.
+        if stripped.startswith("path "):
+            raw = re.sub(r"\\s*->\\s*", "->", raw)
+            stripped = raw.strip()
+        if not stripped.startswith("relation "):
             lowered.append(raw)
             continue
         match = _RELATION.fullmatch(raw)
