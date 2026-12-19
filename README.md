@@ -306,3 +306,8 @@ A fourth finite audit tests whether unlabeled incidence patterns can be partitio
 ## Ω-005 self-organization audit
 
 A fifth simulation tests whether local similarity-guided rewiring can organize a random network into detectable communities from 16-bit activity signatures, without supplying semantic role labels or hidden group labels to the rewiring rule. It includes random-rewiring and no-group-signal controls, spectral partition evaluation, and a 10% edge-deletion/recovery test. The executed protocol and results are in [OMEGA_SELF_ORGANIZATION_AUDIT_005.md](experiments/OMEGA_SELF_ORGANIZATION_AUDIT_005.md), with the runner at [omega_self_organization_audit_005.py](experiments/omega_self_organization_audit_005.py). The result supports this mechanism only in the tested synthetic setup; it does not establish emergence from information-free bits or a universal Ω law.
+
+
+## Ω-006 endogenous correlation audit
+
+A sixth simulation starts from independent random binary node states and a random graph, with no supplied prototypes, group labels, or correlated input signals. It compares adaptive state-dependent edge memory, fixed local interaction, and an uncoupled random-state null. Across 40 seeds, adaptive memory generated strong edge agreement and near-global collective order. The result supports endogenous correlation in this finite model, not emergence of semantic roles or a universal law. See [OMEGA_ENDOGENOUS_CORRELATION_AUDIT_006.md](experiments/OMEGA_ENDOGENOUS_CORRELATION_AUDIT_006.md) and [omega_endogenous_correlation_audit_006.py](experiments/omega_endogenous_correlation_audit_006.py).
