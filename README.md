@@ -301,3 +301,8 @@ A third finite audit tests whether entity/relation roles can be recovered from u
 ## Structural class discovery audit
 
 A fourth finite audit tests whether unlabeled incidence patterns can be partitioned into stable structural classes using iterative color refinement and bipartite decomposition. The report is [STRUCTURAL_CLASS_DISCOVERY_AUDIT_004.md](experiments/STRUCTURAL_CLASS_DISCOVERY_AUDIT_004.md), with a standard-library runner at [structural_class_discovery_audit_004.py](experiments/structural_class_discovery_audit_004.py). It finds structural classes in an irregular incidence graph, preserves the two-way semantic ambiguity without an anchor, retains the symmetric four-cycle as a limitation control, and rejects a triangle as non-bipartite. Canonical v0.9 remains unchanged.
+
+
+## Ω-005 self-organization audit
+
+A fifth simulation tests whether local similarity-guided rewiring can organize a random network into detectable communities from 16-bit activity signatures, without supplying semantic role labels or hidden group labels to the rewiring rule. It includes random-rewiring and no-group-signal controls, spectral partition evaluation, and a 10% edge-deletion/recovery test. The executed protocol and results are in [OMEGA_SELF_ORGANIZATION_AUDIT_005.md](experiments/OMEGA_SELF_ORGANIZATION_AUDIT_005.md), with the runner at [omega_self_organization_audit_005.py](experiments/omega_self_organization_audit_005.py). The result supports this mechanism only in the tested synthetic setup; it does not establish emergence from information-free bits or a universal Ω law.
