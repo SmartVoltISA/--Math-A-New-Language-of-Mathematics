@@ -296,3 +296,8 @@ This is not a claim of universal mathematical completeness or a completed physic
 ## Structural role recovery audit
 
 A third finite audit tests whether entity/relation roles can be recovered from unlabeled incidence structure, and whether a flat binary payload identifies semantic role. The report is [STRUCTURAL_ROLE_RECOVERY_AUDIT_003.md](experiments/STRUCTURAL_ROLE_RECOVERY_AUDIT_003.md), with a standard-library runner at [structural_role_recovery_audit_003.py](experiments/structural_role_recovery_audit_003.py). It demonstrates a four-cycle incidence counterexample where the two role classes are interchangeable until one role is anchored. This is a formal identifiability result; canonical v0.9 remains unchanged.
+
+
+## Structural class discovery audit
+
+A fourth finite audit tests whether unlabeled incidence patterns can be partitioned into stable structural classes using iterative color refinement and bipartite decomposition. The report is [STRUCTURAL_CLASS_DISCOVERY_AUDIT_004.md](experiments/STRUCTURAL_CLASS_DISCOVERY_AUDIT_004.md), with a standard-library runner at [structural_class_discovery_audit_004.py](experiments/structural_class_discovery_audit_004.py). It finds structural classes in an irregular incidence graph, preserves the two-way semantic ambiguity without an anchor, retains the symmetric four-cycle as a limitation control, and rejects a triangle as non-bipartite. Canonical v0.9 remains unchanged.
