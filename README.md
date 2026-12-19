@@ -17,6 +17,10 @@ This repository is a formal research program. It does not assume that nature is 
 
 These are disjoint typed domains. Relation absence is a domain condition, not a third relation value.
 
+## Binary relation encoding audit
+
+An exhaustive finite audit of an equivalent typed-binary encoding is recorded in [`experiments/BINARY_RELATION_ENCODING_AUDIT_001.md`](experiments/BINARY_RELATION_ENCODING_AUDIT_001.md), with a standard-library runner at [`experiments/binary_relation_encoding_audit_001.py`](experiments/binary_relation_encoding_audit_001.py). The audit preserves relation polarity as a typed bit and keeps absence outside the relation-value domain; it does not replace the canonical v0.9 signed notation.
+
 ## Minimal object
 
 An elementary Ω-relation is:
