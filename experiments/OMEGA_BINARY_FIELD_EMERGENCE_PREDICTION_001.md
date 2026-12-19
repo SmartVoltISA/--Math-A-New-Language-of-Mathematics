@@ -43,12 +43,12 @@ The script uses only Python's standard library and fixed seeds.
 - All 8 possible local neighborhoods were observed.
 - Learned transition table: `[0, 1, 1, 1, 0, 1, 1, 0]`.
 - Learned-rule accuracy: **1.0000 (100%)**.
-- Persistence accuracy: **0.58474 (58.47%)**.
-- Random baseline accuracy: **0.50052 (50.05%)**.
-- Mean derived interfaces, first 20 steps: **102.32**.
-- Mean derived interfaces, last 20 steps: **107.699**.
-- Mean binary density, first 20 steps: **0.54322**.
-- Mean binary density, last 20 steps: **0.56854**.
+- Persistence accuracy: **0.58459 (58.46%)**.
+- Random baseline accuracy: **0.49972 (49.97%)**.
+- Mean derived interfaces, first 20 steps: **102.667**.
+- Mean derived interfaces, last 20 steps: **107.828**.
+- Mean binary density, first 20 steps: **0.54484**.
+- Mean binary density, last 20 steps: **0.56976**.
 
 ## Interpretation
 
