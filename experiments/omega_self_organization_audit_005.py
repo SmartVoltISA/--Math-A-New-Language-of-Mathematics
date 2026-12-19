@@ -168,7 +168,6 @@ def main():
         },
         "mechanism": (
             "Each node carries an actual binary activity signature. The rewiring rule sees only pairwise cosine "
-            "as a numeric vector. The rewiring rule sees only pairwise cosine "
             "similarity and current graph edges; hidden group labels are used "
             "only after simulation for evaluation."
         ),
