@@ -42,7 +42,7 @@ def infer(A,B):
         centers=[sig[(i*N)//k] for i in range(k)]
         for _ in range(12):
             labels=[min(range(k),key=lambda c:d(sig[i],centers[c])) for i in range(N)]
-            centers=[[sum(sig[i][z] for i in range(N) if labels[i]==c)/max(1,labels.count(c)) for z in range(N-1)] for c in range(k)]
+            centers=[[sum(sig[i][z] for i in range(N) if labels[i]==c)/labels.count(c) for z in range(N-1)] if labels.count(c) else centers[c] for c in range(k)]
         within=sum(d(sig[i],centers[labels[i]]) for i in range(N))
         between=sum(min(d(sig[i],centers[c]) for c in range(k) if c!=labels[i]) for i in range(N))
         score=between/(within+.05)-.035*k
