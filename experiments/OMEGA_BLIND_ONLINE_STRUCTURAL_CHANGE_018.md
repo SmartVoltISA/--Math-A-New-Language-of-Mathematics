@@ -32,7 +32,7 @@ Can a system receive a continuous stream without being told the transition time,
 | Hidden-state dynamics change | 155/200 (77.5%) | 2 | 43 | 188.4 steps |
 | Hidden influence link moves | 160/200 (80.0%) | 8 | 32 | 387.7 steps |
 | Visible rule changes | 200/200 (100%) | 0 | 0 | 101.4 steps |
-| Stable | 0/200 false alarms? | — | — | — |
+| Stable | 5/200 false alarms (2.5%) | — | — | — |
 
 Stable-stream test produced 5 false alarms in 200 streams (2.5%). The table's first row for stable is therefore **5/200 false alarms**, not zero.
 
