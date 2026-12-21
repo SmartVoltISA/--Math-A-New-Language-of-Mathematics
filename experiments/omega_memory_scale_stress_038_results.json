@@ -1,0 +1,201 @@
+{
+  "experiment": "OMEGA-038",
+  "runs": 2400,
+  "seeds_per_cell": 20,
+  "cells": 120,
+  "topologies": [
+    "disjoint",
+    "hierarchical",
+    "overlap"
+  ],
+  "target_regimes": [
+    "whole",
+    "module",
+    "edge",
+    "mixed"
+  ],
+  "coverages": [
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.7
+  ],
+  "noise_levels": [
+    0.02,
+    0.1
+  ],
+  "elapsed_seconds": 5.16,
+  "summary": {
+    "disjoint/whole": {
+      "accuracy": {
+        "whole": 0.9348,
+        "local": 0.9057,
+        "cluster": 0.9135,
+        "adaptive": 0.9346
+      },
+      "mean_partition_f1": 0.4584
+    },
+    "disjoint/module": {
+      "accuracy": {
+        "whole": 0.807,
+        "local": 0.8184,
+        "cluster": 0.8094,
+        "adaptive": 0.814
+      },
+      "mean_partition_f1": 0.479
+    },
+    "disjoint/edge": {
+      "accuracy": {
+        "whole": 0.79,
+        "local": 0.7894,
+        "cluster": 0.797,
+        "adaptive": 0.7909
+      },
+      "mean_partition_f1": 0.4895
+    },
+    "disjoint/mixed": {
+      "accuracy": {
+        "whole": 0.7936,
+        "local": 0.8027,
+        "cluster": 0.7957,
+        "adaptive": 0.8005
+      },
+      "mean_partition_f1": 0.4678
+    },
+    "hierarchical/whole": {
+      "accuracy": {
+        "whole": 0.9414,
+        "local": 0.9251,
+        "cluster": 0.9304,
+        "adaptive": 0.941
+      },
+      "mean_partition_f1": 0.5098
+    },
+    "hierarchical/module": {
+      "accuracy": {
+        "whole": 0.7999,
+        "local": 0.7697,
+        "cluster": 0.7999,
+        "adaptive": 0.8013
+      },
+      "mean_partition_f1": 0.5111
+    },
+    "hierarchical/edge": {
+      "accuracy": {
+        "whole": 0.6789,
+        "local": 0.674,
+        "cluster": 0.68,
+        "adaptive": 0.6779
+      },
+      "mean_partition_f1": 0.5042
+    },
+    "hierarchical/mixed": {
+      "accuracy": {
+        "whole": 0.7563,
+        "local": 0.7374,
+        "cluster": 0.7565,
+        "adaptive": 0.7641
+      },
+      "mean_partition_f1": 0.5056
+    },
+    "overlap/whole": {
+      "accuracy": {
+        "whole": 0.935,
+        "local": 0.9063,
+        "cluster": 0.9122,
+        "adaptive": 0.9344
+      },
+      "mean_partition_f1": 0.5378
+    },
+    "overlap/module": {
+      "accuracy": {
+        "whole": 0.801,
+        "local": 0.811,
+        "cluster": 0.8095,
+        "adaptive": 0.8188
+      },
+      "mean_partition_f1": 0.5388
+    },
+    "overlap/edge": {
+      "accuracy": {
+        "whole": 0.7339,
+        "local": 0.7377,
+        "cluster": 0.7369,
+        "adaptive": 0.7383
+      },
+      "mean_partition_f1": 0.5319
+    },
+    "overlap/mixed": {
+      "accuracy": {
+        "whole": 0.7719,
+        "local": 0.7825,
+        "cluster": 0.7727,
+        "adaptive": 0.7799
+      },
+      "mean_partition_f1": 0.5227
+    }
+  },
+  "coverage_summary": {
+    "0.1|0.02": {
+      "whole": 0.8321,
+      "local": 0.8096,
+      "cluster": 0.8237,
+      "adaptive": 0.8329
+    },
+    "0.1|0.1": {
+      "whole": 0.7727,
+      "local": 0.7542,
+      "cluster": 0.7672,
+      "adaptive": 0.773
+    },
+    "0.2|0.02": {
+      "whole": 0.8343,
+      "local": 0.8267,
+      "cluster": 0.8318,
+      "adaptive": 0.8396
+    },
+    "0.2|0.1": {
+      "whole": 0.7839,
+      "local": 0.7653,
+      "cluster": 0.7777,
+      "adaptive": 0.785
+    },
+    "0.35|0.02": {
+      "whole": 0.8388,
+      "local": 0.8368,
+      "cluster": 0.8399,
+      "adaptive": 0.845
+    },
+    "0.35|0.1": {
+      "whole": 0.7833,
+      "local": 0.7786,
+      "cluster": 0.7813,
+      "adaptive": 0.7849
+    },
+    "0.5|0.02": {
+      "whole": 0.8458,
+      "local": 0.8502,
+      "cluster": 0.8484,
+      "adaptive": 0.853
+    },
+    "0.5|0.1": {
+      "whole": 0.7873,
+      "local": 0.7868,
+      "cluster": 0.784,
+      "adaptive": 0.7947
+    },
+    "0.7|0.02": {
+      "whole": 0.8451,
+      "local": 0.8495,
+      "cluster": 0.8535,
+      "adaptive": 0.8559
+    },
+    "0.7|0.1": {
+      "whole": 0.7965,
+      "local": 0.7922,
+      "cluster": 0.787,
+      "adaptive": 0.7991
+    }
+  }
+}
