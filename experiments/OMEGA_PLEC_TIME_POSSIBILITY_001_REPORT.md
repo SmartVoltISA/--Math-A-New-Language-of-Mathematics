@@ -69,8 +69,7 @@ A useful distinction emerges:
 The tested model supports:
 
 [
-M_t 
-ot\Rightarrow M_{t+1}
+M_t \not\Rightarrow M_{t+1}
 ]
 
 when the only known input is the same future field and the internal configuration is hidden.
@@ -121,7 +120,7 @@ The script writes the ensemble CSV and aggregate JSON to its own directory. Rand
 
 The optimized runner was executed twice in separate subprocesses. Both executions returned code 0 and produced byte-identical CSV and JSON outputs.
 
-- CSV SHA-256: `e6a3879d2e112ba41e2649a0151ad139f0a632dabfccace22a47a4ef4ed38c90`
+- CSV SHA-256: `de3d34241e888d8bb55afbc91e5cbea326918c8d5b0f5ba1c7c494ec646df66f`
 - JSON SHA-256: `d56566f0e8c1afe5f9c1635d66d474112000a9dd7e0a5fb86be8755906528f87`
 
 A non-fatal spreadsheet-runtime warmup warning appeared on stderr during Python startup; it did not affect execution or output determinism.
