@@ -1,0 +1,69 @@
+{
+  "experiment": "OMEGA_PLEC_GRAPH_005",
+  "status": "completed exploratory simulation; not preregistered",
+  "design": {
+    "topologies": ["ER", "SW", "MOD"],
+    "sizes": [64, 128],
+    "seeds_per_topology_size": 30,
+    "base_graphs": 180,
+    "arms": ["STATIC", "LOCAL_PERSIST", "RANDOM_PERSIST", "LOCAL_DECAY", "RANDOM_DECAY"],
+    "arm_runs": 900,
+    "training_steps": 40,
+    "washout_steps": 20,
+    "probe_steps": 40,
+    "ttl": 3,
+    "base_birth_probability": 0.28,
+    "edge_reinforcement_increment": 0.2,
+    "decay_washout_factor": 0.9,
+    "decay_probe_factor": 0.98,
+    "reinforcement_cap": "none",
+    "primary_metric": "mean_lcc during 40-step probe phase"
+  },
+  "validation": {
+    "all_900_runs_present": true,
+    "training_birth_counts_equal_across_arms": true,
+    "local_vs_random_edge_update_counts_equal": true,
+    "local_vs_random_total_reinforcement_mass_equal": true,
+    "mean_degree_by_topology_size": {
+      "ER_64": 5.853125,
+      "ER_128": 6.015625,
+      "SW_64": 6.0,
+      "SW_128": 6.0,
+      "MOD_64": 6.155208333333333,
+      "MOD_128": 5.994791666666667
+    }
+  },
+  "arm_means": {
+    "STATIC": {"mean_lcc": 0.11112087673611111, "final_lcc": 0.03107638888888889, "probe_births": 228.37222222222223, "mean_occupancy": 0.17423394097222225, "edge_memory_excess": 0.0},
+    "LOCAL_PERSIST": {"mean_lcc": 0.15038194444444444, "final_lcc": 0.03138020833333333, "probe_births": 250.16666666666666, "mean_occupancy": 0.19309136284722225, "edge_memory_excess": 0.8999154295335893},
+    "RANDOM_PERSIST": {"mean_lcc": 0.14369791666666668, "final_lcc": 0.029210069444444445, "probe_births": 240.81666666666666, "mean_occupancy": 0.18374999999999997, "edge_memory_excess": 0.8999154295335889},
+    "LOCAL_DECAY": {"mean_lcc": 0.113056640625, "final_lcc": 0.029383680555555555, "probe_births": 227.36111111111111, "mean_occupancy": 0.17357204861111108, "edge_memory_excess": 0.04876350505590972},
+    "RANDOM_DECAY": {"mean_lcc": 0.11833007812499999, "final_lcc": 0.03025173611111111, "probe_births": 231.7111111111111, "mean_occupancy": 0.17802408854166663, "edge_memory_excess": 0.04876350505590968}
+  },
+  "primary_comparisons": {
+    "LOCAL_PERSIST_minus_RANDOM_PERSIST": {
+      "mean_lcc": {"n_pairs": 180, "mean_difference": 0.0066840277777777775, "ci95_low": -0.0018237405762663037, "ci95_high": 0.01519179613182186, "positive_pairs": 107, "negative_pairs": 73, "ties": 0},
+      "final_lcc": {"n_pairs": 180, "mean_difference": 0.002170138888888889, "ci95_low": -0.005541487196842708, "ci95_high": 0.009881764974620486, "positive_pairs": 69, "negative_pairs": 55, "ties": 56},
+      "probe_births": {"n_pairs": 180, "mean_difference": 9.35, "ci95_low": -5.080348603445673, "ci95_high": 23.780348603445674, "positive_pairs": 112, "negative_pairs": 67, "ties": 1},
+      "mean_occupancy": {"n_pairs": 180, "mean_difference": 0.009341362847222224, "ci95_low": -0.000566490690968164, "ci95_high": 0.01924921638541261, "positive_pairs": 112, "negative_pairs": 67, "ties": 1}
+    },
+    "LOCAL_DECAY_minus_RANDOM_DECAY": {
+      "mean_lcc": {"n_pairs": 180, "mean_difference": -0.0052734375, "ci95_low": -0.011704148827763553, "ci95_high": 0.0011572738277635516, "positive_pairs": 84, "negative_pairs": 96, "ties": 0},
+      "final_lcc": {"n_pairs": 180, "mean_difference": -0.0008680555555555555, "ci95_low": -0.0067094153459441985, "ci95_high": 0.004973304234833087, "positive_pairs": 55, "negative_pairs": 74, "ties": 51},
+      "probe_births": {"n_pairs": 180, "mean_difference": -4.35, "ci95_low": -15.410872063681138, "ci95_high": 6.710872063681139, "positive_pairs": 80, "negative_pairs": 99, "ties": 1},
+      "mean_occupancy": {"n_pairs": 180, "mean_difference": -0.004452039930555556, "ci95_low": -0.01242453089106802, "ci95_high": 0.0035204510299569076, "positive_pairs": 79, "negative_pairs": 99, "ties": 2}
+    },
+    "LOCAL_PERSIST_minus_STATIC": {
+      "mean_lcc": {"n_pairs": 180, "mean_difference": 0.03926106770833333, "ci95_low": 0.031298250807744815, "ci95_high": 0.04722388460892185, "positive_pairs": 139, "negative_pairs": 41, "ties": 0},
+      "final_lcc": {"n_pairs": 180, "mean_difference": 0.00030381944444444445, "ci95_low": -0.006959872586113584, "ci95_high": 0.007567511475002472, "positive_pairs": 67, "negative_pairs": 69, "ties": 44},
+      "probe_births": {"n_pairs": 180, "mean_difference": 21.794444444444444, "ci95_low": 9.271796505209196, "ci95_high": 34.31709238367969, "positive_pairs": 113, "negative_pairs": 66, "ties": 1},
+      "mean_occupancy": {"n_pairs": 180, "mean_difference": 0.018857421875000002, "ci95_low": 0.009923602489627946, "ci95_high": 0.02779124126037206, "positive_pairs": 113, "negative_pairs": 67, "ties": 0}
+    },
+    "RANDOM_PERSIST_minus_STATIC": {
+      "mean_lcc": {"n_pairs": 180, "mean_difference": 0.03257703993055556, "ci95_low": 0.024435138789431314, "ci95_high": 0.0407189410716798, "positive_pairs": 132, "negative_pairs": 48, "ties": 0},
+      "final_lcc": {"n_pairs": 180, "mean_difference": -0.0018663194444444445, "ci95_low": -0.008255861113591131, "ci95_high": 0.0045232222247022415, "positive_pairs": 60, "negative_pairs": 72, "ties": 48},
+      "probe_births": {"n_pairs": 180, "mean_difference": 12.444444444444445, "ci95_low": -0.43168234514026693, "ci95_high": 25.320571234029156, "positive_pairs": 103, "negative_pairs": 77, "ties": 0},
+      "mean_occupancy": {"n_pairs": 180, "mean_difference": 0.009516059027777777, "ci95_low": 0.0007110997891696183, "ci95_high": 0.018321018266385936, "positive_pairs": 104, "negative_pairs": 76, "ties": 0}
+    }
+  }
+}
