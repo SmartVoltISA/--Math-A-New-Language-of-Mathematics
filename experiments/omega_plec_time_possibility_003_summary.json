@@ -1,0 +1,35 @@
+{
+  "baseline_regime_0": {
+    "fixed_full_state_error": {"mean":0.1420069444,"ci95_low":0.1408721099,"ci95_high":0.1431417789},
+    "global_adaptive_error": {"mean":0.1420347222,"ci95_low":0.1408989832,"ci95_high":0.1431704613},
+    "relational_adaptive_error": {"mean":0.1452347222,"ci95_low":0.1441127248,"ci95_high":0.1463567196},
+    "relational_adaptive_error_gain_vs_fixed": {"mean":-0.0032277778,"ci95_low":-0.0036648218,"ci95_high":-0.0027907337}
+  },
+  "changed_regime_1": {
+    "fixed_full_state_error": {"mean":0.2622138889,"ci95_low":0.2599858011,"ci95_high":0.2644419766},
+    "global_adaptive_error": {"mean":0.2588500000,"ci95_low":0.2566630720,"ci95_high":0.2610369279},
+    "relational_adaptive_error": {"mean":0.2270888889,"ci95_low":0.2252808487,"ci95_high":0.2288969290},
+    "true_rule_oracle_error": {"mean":0.1348194444,"ci95_low":0.1338542704,"ci95_high":0.1357846185},
+    "relational_adaptive_error_gain_vs_fixed": {"mean":0.0351250000,"ci95_low":0.0340197787,"ci95_high":0.0362302214}
+  },
+  "return_regime_0": {
+    "fixed_full_state_error": {"mean":0.1426510417,"ci95_low":0.1413191327,"ci95_high":0.1439829506},
+    "global_adaptive_error": {"mean":0.1430329861,"ci95_low":0.1416951852,"ci95_high":0.1443707869},
+    "relational_adaptive_error": {"mean":0.1615937500,"ci95_low":0.1601168119,"ci95_high":0.1630706880},
+    "relational_adaptive_error_gain_vs_fixed": {"mean":-0.0189427083,"ci95_low":-0.0197028949,"ci95_high":-0.0181825218}
+  },
+  "novel_regime_2": {
+    "fixed_full_state_error": {"mean":0.2512986111,"ci95_low":0.2487761227,"ci95_high":0.2538210994},
+    "global_adaptive_error": {"mean":0.2434513889,"ci95_low":0.2409817278,"ci95_high":0.2459210499},
+    "relational_adaptive_error": {"mean":0.2194809028,"ci95_low":0.2172897193,"ci95_high":0.2216720861},
+    "true_rule_oracle_error": {"mean":0.2512986111,"ci95_low":0.2487761227,"ci95_high":0.2538210994},
+    "relational_adaptive_error_gain_vs_fixed": {"mean":0.0318177083,"ci95_low":0.0306884863,"ci95_high":0.0329469303}
+  },
+  "design": {
+    "seeds":300,"nodes":24,"steps_per_seed":360,"total_transitions":108000,
+    "regime_schedule":{"0-99":"W0","100-199":"W1","200-279":"W0 return","280-359":"W2 novel"},
+    "eta_edge":0.001,"l2_edge":0.08,"eta_global":0.003,
+    "field_levels":[-1,-0.5,0,0.5,1],"noise_scale":0.22
+  },
+  "raw_csv_sha256":"20be52229e20921d0f2cf6c4042ec663616d1a05b7200a64b9862c2eb672597e"
+}
