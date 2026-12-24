@@ -1,25 +1,26 @@
 {
   "experiment": "OMEGA_PLEC_TIME_POSSIBILITY_002",
+  "verification_basis": "GitHub blob SHA returned by fetch_file",
   "files": {
     "OMEGA_PLEC_TIME_POSSIBILITY_002_REPORT.md": {
-      "bytes": 4772,
-      "sha256": "8adde5855419f7fdd9d645954938f547976048187b569a059e25b1c1318e4e9e"
+      "github_blob_sha": "b3cd932bde9da8190641c4fac0be2467a3f85494",
+      "characters": 4489
     },
     "OMEGA_PLEC_TIME_POSSIBILITY_002_PROTOCOL.md": {
-      "bytes": 2696,
-      "sha256": "9e34029489eeed65118f888a5a96c5999b0c23add653c3c02409aa5d49d143c4"
+      "github_blob_sha": "b153a3e2cca7ad412d64f4039409afd2f8f3d0cb",
+      "characters": 2676
     },
     "omega_plec_time_possibility_002.py": {
-      "bytes": 7391,
-      "sha256": "9226f0b016e90d621b3b009f2f783af8858ed8625be5125ef631e32d539ec9b8"
+      "github_blob_sha": "86ef40acaeb5851f54d574319504a1020d04fc08",
+      "characters": 7096
     },
     "omega_plec_time_possibility_002_summary.json": {
-      "bytes": 2586,
-      "sha256": "23f9c5653b2c3c3449f21ab279d162ae009c8dd9a3909be33a32e7f23578c2db"
+      "github_blob_sha": "35eac7c666c47a42667917fac53b7438021746fc",
+      "characters": 2567
     },
     "omega_plec_time_possibility_002_ensemble_results.csv": {
-      "bytes": 4316,
-      "sha256": "f2b816383b28f4faa92a2d80e4d3d178f7cb57e6805f6751e397f08f73a8c2e3"
+      "github_blob_sha": "2dd7dd34231107ca530c93923ca546f854f8e40b",
+      "characters": 4315
     }
   }
 }
