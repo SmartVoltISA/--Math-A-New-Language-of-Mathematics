@@ -1,0 +1,14 @@
+{
+  "experiment": "OMEGA-PLEC-GEOMETRY-013",
+  "status": "executed_twice_byte_identical",
+  "seeds": 40,
+  "arms": 4,
+  "runs": 160,
+  "particles_per_run": 96,
+  "steps_per_run": 500,
+  "particle_updates_per_execution": 7680000,
+  "diagnostic_rows": 1120,
+  "raw_csv_sha256": "88d15a83db133fa7153c725a7f1b305e344289763310714a09f9340809c15360",
+  "conclusion": "Strong global cross-stream alignment increases within-stream coherence but erodes separation among the four stream directions; no stable four-stream corridor established.",
+  "limitation": "The global-mean coupling is an explicit alignment mechanism; this test is not a neutral derivation of the intended geometry."
+}
