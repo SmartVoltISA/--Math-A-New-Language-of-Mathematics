@@ -393,3 +393,8 @@ A 1,680-run exploratory simulation tests whether topology-aligned adaptive edge 
 - [Summary](experiments/omega_plec_graph_006_summary.json)
 
 Raw per-seed CSV is retained as a conversation artifact and can be regenerated with the committed runner; it is not committed in this revision.
+
+
+## Ω × PLEC Graph 007 — High-Replication Structural Memory Test (2026-12-24)
+
+A 1,800-run high-replication simulation tests whether adaptive edge memory aligned with its local interaction history improves later connectedness relative to a shuffled memory map with the same weight distribution and exactly matched per-step edge-update budgets. It spans ER, Watts–Strogatz small-world and four-block modular graphs; N=64/128; 100 seeds per topology-size cell; STATIC, LOCAL_ADAPTIVE and SHUFFLED_ADAPTIVE arms; two 40-step probe phases separated by a 15-step no-birth washout. The primary phase-2 mean-LCC contrast (LOCAL_ADAPTIVE − SHUFFLED_ADAPTIVE) was +0.705 percentage points, paired t 95% interval [+0.271, +1.139], bootstrap interval [+0.272, +1.141], paired sign-flip p=0.00156 (600 pairs). The effect is heterogeneous: ER is null-like, small-world is positive, and modular results vary by size. LOCAL_ADAPTIVE also generated more births, a possible mediator. This supports a conditional synthetic-model result, not a universal or physical law. See [protocol](experiments/OMEGA_PLEC_GRAPH_007_PROTOCOL.md), [report](experiments/OMEGA_PLEC_GRAPH_007_REPORT.md), [runner](experiments/omega_plec_graph_007.py), and [summary](experiments/omega_plec_graph_007_summary.json). Raw CSV is retained locally as a conversation artifact and is not committed in this revision.
