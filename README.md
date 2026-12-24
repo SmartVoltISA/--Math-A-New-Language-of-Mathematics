@@ -381,3 +381,15 @@ An 80-step exploratory simulation with 1,260 arm-runs tests whether locally plac
 ## Ω × PLEC Graph 005 — Structural Memory (2026-12-24)
 
 A 100-step exploratory simulation with 900 arm-runs tests whether edge-weight traces left by prior `|` states affect a later probe after all node states are erased. It spans ER, small-world and four-community modular topologies; N=64/128; 30 paired seeds per topology-size cell; STATIC, local persistent, matched-random persistent, local decaying and matched-random decaying arms. Training birth schedules and per-step edge-update budgets were matched exactly; local and random arms also retained equal total reinforcement mass. The primary paired result (LOCAL_PERSIST minus RANDOM_PERSIST) for time-averaged probe LCC was +0.006684, with 95% t interval [-0.001824, +0.015192], which includes zero. Persistent weights in either placement exceeded STATIC on the time-averaged metric, but final-step LCC showed no reliable persistence advantage. Thus the pilot does not establish that localized structural memory is superior to matched random memory or that the graph autonomously maintains itself. See [report](experiments/OMEGA_PLEC_GRAPH_005_REPORT.md), [runner](experiments/omega_plec_graph_005.py), and [summary](experiments/omega_plec_graph_005_summary.json). Raw CSV is available as a conversation artifact, not committed in this revision.
+
+
+## Ω × PLEC Graph 006 — Adaptive Structural Memory (2026-12-24)
+
+A 1,680-run exploratory simulation tests whether topology-aligned adaptive edge memory outperforms a shuffled memory map with the same weight distribution and matched update counts. It spans ER, small-world and four-block modular graphs; N=64/128; 40 seeds per topology-size cell; seven arms; two probe phases separated by a 15-step no-birth washout. The primary phase-2 mean-LCC contrast (LOCAL_ADAPTIVE − SHUFFLED_ADAPTIVE) was +0.513 percentage points, 95% paired t interval [−0.241, +1.266], so the primary hypothesis was not confirmed. A secondary final-step LCC contrast was positive (+0.879 pp, 95% interval [+0.305, +1.453]) and requires replication. Both adaptive arms exceeded STATIC, but topology-aligned memory did not show a reliable pooled advantage over the shuffled map. This is a finite exploratory toy-model result, not a universal law or physical mechanism. See:
+
+- [Protocol](experiments/OMEGA_PLEC_GRAPH_006_PROTOCOL.md)
+- [Report](experiments/OMEGA_PLEC_GRAPH_006_REPORT.md)
+- [Runner](experiments/omega_plec_graph_006.py)
+- [Summary](experiments/omega_plec_graph_006_summary.json)
+
+Raw per-seed CSV is retained as a conversation artifact and can be regenerated with the committed runner; it is not committed in this revision.
