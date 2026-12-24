@@ -1,0 +1,33 @@
+{
+  "experiment_id": "OMEGA_PLEC_TIME_POSSIBILITY_001",
+  "status": "executed",
+  "model": "discrete_rate_independent_hysteron_ensemble (Preisach-like)",
+  "hysterons_per_ensemble": 12,
+  "ensemble_count": 100,
+  "random_histories_per_ensemble": 5000,
+  "total_random_histories": 500000,
+  "history_field_grid_points": 41,
+  "probe_field_grid_points": 41,
+  "total_same_macro_pairs_tested": 12033,
+  "total_pairs_with_future_divergence": 12033,
+  "pair_fraction_with_future_divergence": 1.0,
+  "ensembles_with_at_least_one_macro_alias": 100,
+  "mean_reachable_internal_states": 71.29,
+  "median_reachable_internal_states": 67.5,
+  "min_reachable_internal_states": 26,
+  "max_reachable_internal_states": 182,
+  "mean_probe_divergence_fraction_per_pair": 0.3573698605951925,
+  "mean_max_states_in_macro_class": 10.98,
+  "interpretation": [
+    "Distinct reachable internal configurations can share the same scalar macrostate.",
+    "For tested same-macro pairs, a common future field probe produced different next macrostates.",
+    "The complete internal hysteron state and current field determine the next state in this deterministic model; the raw path adds no further predictive information.",
+    "This is evidence of coarse-observable aliasing and path dependence in the model, not a new physical law or proof of PLEC."
+  ],
+  "limitations": [
+    "Synthetic rate-independent model, not laboratory data.",
+    "Finite field grid and sampled histories.",
+    "Duration-dependent kinetics and parameter drift are not tested.",
+    "The full internal state may not be directly observable in a real material."
+  ]
+}
