@@ -1,0 +1,143 @@
+{
+  "experiment": "OMEGA_PLEC_GRAPH_006",
+  "status": "completed exploratory simulation; design fixed before run but not independently preregistered",
+  "design": {
+    "topologies": [
+      "ER",
+      "SW",
+      "MOD"
+    ],
+    "sizes": [
+      64,
+      128
+    ],
+    "seeds_per_topology_size": 40,
+    "base_graphs": 240,
+    "arms": [
+      "STATIC",
+      "LOCAL_FIXED",
+      "SHUFFLED_FIXED",
+      "LOCAL_DECAY",
+      "SHUFFLED_DECAY",
+      "LOCAL_ADAPTIVE",
+      "SHUFFLED_ADAPTIVE"
+    ],
+    "arm_runs": 1680,
+    "training_steps": 40,
+    "probe_steps_per_phase": 40,
+    "washout_steps": 15,
+    "phases": 2,
+    "ttl": 3,
+    "base_birth_probability": 0.28,
+    "reinforcement_increment": 0.2,
+    "decay_factor_per_step": 0.98,
+    "feedback_gamma": 0.9,
+    "primary_metric": "mean largest connected component fraction during phase 2",
+    "primary_comparison": "LOCAL_ADAPTIVE minus SHUFFLED_ADAPTIVE"
+  },
+  "validation": {
+    "rows": 1680,
+    "expected_rows": 1680,
+    "training_births_equal": true,
+    "training_edge_updates_equal": true,
+    "adaptive_update_totals_equal": true,
+    "local_and_shuffled_fixed_memory_mass_equal": true,
+    "mean_degree_by_topology_size": {
+      "ER_64": 6.0546875,
+      "ER_128": 6.07890625,
+      "SW_64": 6,
+      "SW_128": 6,
+      "MOD_64": 6.03046875,
+      "MOD_128": 5.988671875
+    },
+    "mean_degree_max_deviation_from_6": 0.07890625,
+    "all_checks_pass": true
+  },
+  "primary_comparison": {
+    "phase2_mean_lcc": {
+      "pairs": 240,
+      "mean_difference": 0.005127766927083333,
+      "ci95_low": -0.0024051643427814616,
+      "ci95_high": 0.012660698196948126,
+      "positive_pairs": 124,
+      "negative_pairs": 116,
+      "ties": 0
+    },
+    "phase2_final_lcc": {
+      "pairs": 240,
+      "mean_difference": 0.0087890625,
+      "ci95_low": 0.003049323463008129,
+      "ci95_high": 0.014528801536991872,
+      "positive_pairs": 93,
+      "negative_pairs": 71,
+      "ties": 76
+    }
+  },
+  "key_contrasts": {
+    "LOCAL_FIXED_minus_SHUFFLED_FIXED": {
+      "mean": 0.003119303385416665,
+      "ci95": [
+        -0.00439911992369731,
+        0.01063772669453064
+      ]
+    },
+    "LOCAL_DECAY_minus_SHUFFLED_DECAY": {
+      "mean": 0.002633463541666666,
+      "ci95": [
+        -0.002962604854762499,
+        0.00822953193809583
+      ]
+    },
+    "LOCAL_ADAPTIVE_minus_STATIC": {
+      "mean": 0.04156575520833334,
+      "ci95": [
+        0.03464515247643189,
+        0.04848635794023479
+      ]
+    },
+    "SHUFFLED_ADAPTIVE_minus_STATIC": {
+      "mean": 0.03643798828125,
+      "ci95": [
+        0.02993017791209213,
+        0.042945798650407874
+      ]
+    }
+  },
+  "arm_means": {
+    "STATIC": {
+      "phase2_mean_lcc": 0.10958414713541667,
+      "phase2_final_lcc": 0.028645833333333332,
+      "phase2_births": 226.84583333333333
+    },
+    "LOCAL_FIXED": {
+      "phase2_mean_lcc": 0.14859375,
+      "phase2_final_lcc": 0.02978515625,
+      "phase2_births": 250.0875
+    },
+    "SHUFFLED_FIXED": {
+      "phase2_mean_lcc": 0.14547444661458334,
+      "phase2_final_lcc": 0.028873697916666666,
+      "phase2_births": 244.14583333333334
+    },
+    "LOCAL_DECAY": {
+      "phase2_mean_lcc": 0.12204833984375,
+      "phase2_final_lcc": 0.025846354166666665,
+      "phase2_births": 229.62083333333334
+    },
+    "SHUFFLED_DECAY": {
+      "phase2_mean_lcc": 0.11941487630208333,
+      "phase2_final_lcc": 0.028287760416666665,
+      "phase2_births": 228.49583333333334
+    },
+    "LOCAL_ADAPTIVE": {
+      "phase2_mean_lcc": 0.15114990234375,
+      "phase2_final_lcc": 0.03600260416666667,
+      "phase2_births": 249.6625
+    },
+    "SHUFFLED_ADAPTIVE": {
+      "phase2_mean_lcc": 0.14602213541666667,
+      "phase2_final_lcc": 0.027213541666666667,
+      "phase2_births": 243.99166666666667
+    }
+  }
+}
