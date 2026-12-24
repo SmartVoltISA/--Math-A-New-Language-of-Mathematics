@@ -8,7 +8,7 @@
 
 The local conflict rule placed the third state `|` into more connected locations than a matched-random control, even though both arms had exactly the same number of births at every time step, the same TTL, the same graph, and the same initial state.
 
-Across 72 factorial cells (3 topologies × 3 sizes × 4 TTLs × 2 update modes), the mean paired difference in time-sampled largest-component fraction was **+0.01368** (1.368 percentage points). The effect was positive in all 72 cells; the cell-wise approximate 95% paired intervals were wholly above zero in 47/72 cells. Final-step largest-component difference averaged **+0.01074**, positive in 65/72 cells, with 26/72 cell-wise intervals wholly above zero.
+Across 72 factorial cells (3 topologies × 3 sizes × 4 TTLs × 2 update modes), the mean paired difference in time-sampled largest-component fraction was **+0.01368** (1.368 percentage points). The effect was positive in all 72 cells; the cell-wise approximate 95% paired intervals were wholly above zero in 47/72 cells. Pooling the 720 paired seed-cases across the factorial design gives a design-average difference of **+0.01368** with an approximate 95% interval **[+0.01195, +0.01540]**. Final-step largest-component difference averaged **+0.01074**, positive in 65/72 cells, with 26/72 cell-wise intervals wholly above zero; its pooled interval was **[+0.00890, +0.01259]**.
 
 The effect increased strongly with TTL. Average time-sampled LCC paired differences by TTL were:
 
@@ -19,7 +19,7 @@ The effect increased strongly with TTL. Average time-sampled LCC paired differen
 | 4 | +0.01668 |
 | 8 | +0.02781 |
 
-The average LCC during the eight-step no-birth phase was +0.00306 versus matched random, with positive differences in 48/72 cells and 21/72 cell-wise intervals wholly above zero. This indicates some short-term persistence after birth stops, strongest at TTL 8; it does **not** establish indefinite stability or autonomous self-organization.
+The average LCC during the eight-step no-birth phase was +0.00306 versus matched random, with pooled approximate 95% interval **[+0.00240, +0.00372]**, positive differences in 48/72 cells and 21/72 cell-wise intervals wholly above zero. This indicates some short-term persistence after birth stops, strongest at TTL 8; it does **not** establish indefinite stability or autonomous self-organization.
 
 ## Experimental design
 
@@ -50,7 +50,7 @@ The average LCC during the eight-step no-birth phase was +0.00306 versus matched
 - Mean occupancy is exactly equal for every paired case.
 - Graph degree distributions were checked after correcting the modular generator; the earlier denser modular draft was discarded.
 - Synchronous updates read a snapshot of the pre-step state; asynchronous updates shuffle node order and expose earlier within-step changes to later nodes.
-- Confidence intervals are approximate normal 95% paired intervals within each cell, based on only 10 seeds. Treat them as exploratory, not confirmatory.
+- Confidence intervals are approximate normal 95% paired intervals, based on only 10 seeds per cell. Cell-wise intervals are unadjusted for 72 comparisons; pooled intervals describe the average across this mixed factorial design, not a universal treatment effect. Treat all intervals as exploratory, not confirmatory.
 
 ## Interpretation
 
