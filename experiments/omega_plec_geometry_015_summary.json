@@ -1,0 +1,23 @@
+{
+  "experiment": "OMEGA-PLEC-GEOMETRY-015",
+  "status": "executed_twice_byte_identical",
+  "seeds": 30,
+  "couplings": [
+    0,
+    0.08,
+    0.25,
+    0.6
+  ],
+  "arms": [
+    "VECTOR_PLUS_CYCLES",
+    "PHASE_LOCKED_CONTROL",
+    "INDEPENDENT_CONTROL"
+  ],
+  "runs": 360,
+  "steps_per_run": 500,
+  "stream_state_updates_per_execution": 720000,
+  "diagnostic_rows": 1440,
+  "raw_csv_sha256": "4dff95660e218205e968835eed1a3bed661e134853bb3a7f18e8f993cb67ec84",
+  "main_result": "A common resultant vector can coexist with distinct stream phases in this explicitly constructed phase-vector model; strong phase coupling erodes phase independence.",
+  "critical_limit": "Common axis and cyclic components are prescribed; spontaneous four-stream corridor emergence is not tested."
+}
