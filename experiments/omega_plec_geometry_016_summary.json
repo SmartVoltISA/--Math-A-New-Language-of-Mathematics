@@ -1,0 +1,13 @@
+{
+  "experiment": "OMEGA-PLEC-GEOMETRY-016",
+  "status": "executed_twice_byte_identical",
+  "seeds": 60,
+  "arms": 3,
+  "runs": 180,
+  "steps_per_run": 800,
+  "stream_field_updates_per_execution": 576000,
+  "diagnostic_rows": 900,
+  "raw_csv_sha256": "af5043d2310e5b8b60e23926ac2707bcdce9e93eeb35e6fcd395cd4922e366b8",
+  "result": "One aggregate zero-crossing coexists with distinct stream phases, but the aggregate horizon is comparatively variable; spontaneous emergence is not established.",
+  "limitations": "Prescribed sinusoidal radial fluxes; no local conservation law or physical horizon model."
+}
