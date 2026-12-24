@@ -102,7 +102,7 @@ def one(seed):
 
 def main():
     df=pd.DataFrame([one(8000+i) for i in range(ENSEMBLES)])
-    df.to_csv(OUT/"omega_plec_time_possibility_001_ensemble_results.csv",index=False)
+    df.to_csv(OUT/"omega_plec_time_possibility_001_ensemble_results.csv",index=False,float_format="%.6f")
     pairs=int(df.same_macro_pairs_tested.sum())
     divergent=int(df.pairs_with_future_divergence.sum())
     summary={
