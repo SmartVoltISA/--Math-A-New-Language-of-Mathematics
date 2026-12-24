@@ -1,4 +1,6 @@
-89a1f426d02743a82c1b8979d267d5f51f9251a2adb4efa0483dffa8433888bb  REPORT.md
+NOTE: This GitHub snapshot contains REPORT.md, task_retention_summary.csv, and paired_contrasts.csv. The full task_retention_runs.csv remains in the local experiment archive and was not uploaded in this commit. The four hashes below refer to the original local artifact set; they are retained as provenance checks, not as hashes of the reformatted GitHub snapshot.
+
+89a1f426d02743a82c1b8979d267d5f51f9251a2adb4efa0483dffa8433888bb  original-local-REPORT.md
 168b5cf8a8fa394aa604fdfdf0b098494b4fb932f104a5ff564c7a0a6c0c7715  paired_contrasts.csv
-9ff2e4224f14f000a011193c89485d6c4676c43238a281d0fd3689fe77b11583  task_retention_runs.csv
+9ff2e4224f14f000a011193c89485d6c4676c43238a281d0fd3689fe77b11583  task_retention_runs.csv (local only)
 cac6b9459562a13b0569332d0510d7c64a8e3758e8e1b8e4cbf96b17a8796b14  task_retention_summary.csv
