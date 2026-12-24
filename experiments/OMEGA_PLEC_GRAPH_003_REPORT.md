@@ -35,7 +35,7 @@ The effect does not sustain | after births stop. This supports a mechanism-speci
 1. The | birth criterion is hand-designed; emergence of the operator itself is not demonstrated.
 2. The rewiring rule is one chosen implementation, not a uniquely derived Ω law.
 3. Degree distribution, clustering, path length, and community structure may mediate the effect and require separate measurement.
-4. Pooled intervals summarize heterogeneous cells; the JSON summary contains cell-level estimates.
+4. Pooled intervals summarize heterogeneous cells; the committed compact JSON contains pooled estimates only, while the local raw run output retains per-cell detail.
 5. Toy model only; no canonical Ω-Math or SPACE specification is changed.
 
 ## Decision
