@@ -1,0 +1,14 @@
+{
+  "experiment": "OMEGA_PLEC_TIME_011",
+  "status": "executed_twice_byte_identical",
+  "seeds": 60,
+  "arms": 4,
+  "runs": 240,
+  "oscillators_per_run": 64,
+  "steps_per_run": 1200,
+  "total_oscillator_step_updates": 18432000,
+  "dt": 0.02,
+  "csv_sha256": "fe2fd79c4bd4ff81d6e7d35943628e8ac00fd0a9d5bbfc962ada89bd92180fde",
+  "main_conclusion": "No significant emergent-boundary effect; four-stream topology not distinguished from shuffled/no-cross controls.",
+  "next_test": "Spatial transport with four counter-directed streams, local mass/flux conservation, no central potential; infer boundary from flux reversal and density/curvature."
+}
