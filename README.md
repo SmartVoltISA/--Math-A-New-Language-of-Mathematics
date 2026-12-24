@@ -367,3 +367,8 @@ A finite exploratory graph-dynamics pilot compares local mixed-neighborhood birt
 - [Summary metrics](experiments/omega_plec_graph_001_summary.json)
 
 Run the committed runner to regenerate per-seed CSV and summary outputs locally. The generated raw CSV is not committed in this revision.
+
+
+## Ω × PLEC Graph 002 — endogenous conflict-boundary pilot (2026-12-24)
+
+A 72-cell exploratory factorial simulation compares a local conflict-balanced birth rule for `|` against matched-random placement with identical per-step birth counts and TTL. It spans ER-like, small-world and modular topologies; N=64/128/256; TTL=1/2/4/8; synchronous and asynchronous updates; 10 paired seeds per cell (1,440 arm-runs). The mean paired difference in time-sampled largest-component fraction was +0.01368; the effect rose with TTL. The protocol was recorded after execution, so this is not preregistered or confirmatory. The graph is fixed; no edge-growth or physical-law claim is made. See [report](experiments/OMEGA_PLEC_GRAPH_002_REPORT.md), [protocol record](experiments/OMEGA_PLEC_GRAPH_002_PROTOCOL.md), [runner](experiments/omega_plec_graph_002.py), and [summary](experiments/omega_plec_graph_002_summary.json). Raw per-seed CSV was generated locally but is not committed in this revision; it can be regenerated with the runner.
