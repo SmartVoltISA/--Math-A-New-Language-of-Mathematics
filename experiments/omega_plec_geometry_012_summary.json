@@ -1,0 +1,23 @@
+{
+  "experiment": "OMEGA-PLEC-GEOMETRY-012",
+  "status": "corrected run repeated twice; byte-identical",
+  "seeds": 40,
+  "particles_per_run": 72,
+  "steps_per_run": 360,
+  "arms": [
+    "FOUR_STREAM",
+    "TWO_STREAM",
+    "ISOTROPIC",
+    "RANDOM_BALANCED"
+  ],
+  "runs": 160,
+  "particle_updates_per_execution": 4147200,
+  "corrected_csv_sha256": "12c8d5e57fc8cc5e255295e67bb218fa5328f5ac2c8f4e4898f85af5c8467431",
+  "main_conclusion": "No robust four-stream-specific toroidal concentration or circulation signature in this model.",
+  "diagnostic_correction": "Quantile-normalized toroidal occupancy discarded; fixed-width tube diagnostic used.",
+  "limitations": [
+    "Synthetic active-particle model",
+    "Initial stream directions are prescribed",
+    "No gravity, GR, fluid pressure, or electromagnetic field equations"
+  ]
+}
