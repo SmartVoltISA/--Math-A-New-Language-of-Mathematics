@@ -356,3 +356,14 @@ The exhaustive finite audit [OMEGA_BINARY_FOUNDATION_EQUIVALENCE_AUDIT_003.md](e
 ## Binary runtime adapter
 
 A first binary-surface adapter now lowers typed relation bits into the existing signed parser/IR and executes them through the canonical runtime (no parallel evaluator). It accepts relation bits `0/1`, readable path arrows, and `concat Q P R`; invalid/absent relation values remain rejected. See [OMEGA_BINARY_RUNTIME_ADAPTER_001.md](experiments/OMEGA_BINARY_RUNTIME_ADAPTER_001.md), [binary_adapter.py](omega_math/binary_adapter.py), and [test_binary_adapter.py](tests/test_binary_adapter.py). Repository tests have been authored but have not yet been executed in this environment; canonical promotion remains blocked pending local/CI test execution and full conformance.
+
+
+## Ω × PLEC Graph 001 — exploratory pilot (2026-12-24)
+
+A finite exploratory graph-dynamics pilot compares local mixed-neighborhood birth, four-step persistence, local feedback, and per-arm matched-random placement controls. It covers N=64 and N=128, 100 paired seeds per size, 60 updates, and 1,400 arm-runs. The result is **not preregistered** and does not validate a physical law or canonical Ω mechanism. The most promising provisional effect is increased time-averaged connectedness under TTL=4 persistence; final connected components do not improve over matched controls. See:
+
+- [Pilot report](experiments/OMEGA_PLEC_GRAPH_001_PILOT.md)
+- [Runner](experiments/omega_plec_graph_001.py)
+- [Summary metrics](experiments/omega_plec_graph_001_summary.json)
+
+Run the committed runner to regenerate per-seed CSV and summary outputs locally. The generated raw CSV is not committed in this revision.
