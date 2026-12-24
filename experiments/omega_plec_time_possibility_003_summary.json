@@ -19,7 +19,7 @@
     "relational_adaptive_error_gain_vs_fixed": {"mean":-0.0189427083,"ci95_low":-0.0197028949,"ci95_high":-0.0181825218}
   },
   "novel_regime_2": {
-    "fixed_full_state_error": {"mean":0.2512986111,"ci95_low":0.2487761227,"ci95_high":0.2538210994},
+    "fixed_full_state_error": {"mean":0.1413593750,"ci95_low":0.1401253190,"ci95_high":0.1425934310},
     "global_adaptive_error": {"mean":0.2434513889,"ci95_low":0.2409817278,"ci95_high":0.2459210499},
     "relational_adaptive_error": {"mean":0.2194809028,"ci95_low":0.2172897193,"ci95_high":0.2216720861},
     "true_rule_oracle_error": {"mean":0.2512986111,"ci95_low":0.2487761227,"ci95_high":0.2538210994},
@@ -31,5 +31,5 @@
     "eta_edge":0.001,"l2_edge":0.08,"eta_global":0.003,
     "field_levels":[-1,-0.5,0,0.5,1],"noise_scale":0.22
   },
-  "raw_csv_sha256":"20be52229e20921d0f2cf6c4042ec663616d1a05b7200a64b9862c2eb672597e"
+  "raw_csv_sha256":"d944ec8e7332f445a8c0ad569a5b831faba9f9c81570e221da7d8e0c71f5b18b"
 }
