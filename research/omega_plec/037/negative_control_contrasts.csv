@@ -1,0 +1,4 @@
+cue_condition,utility_difference,ci_low,ci_high
+CLEAN_PARTIAL,0.1066,0.0968,0.1166
+NOISY_PARTIAL,0.1051,0.0948,0.1148
+AMBIGUOUS,0.1061,0.0958,0.1162
