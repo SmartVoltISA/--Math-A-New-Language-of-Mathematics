@@ -1,0 +1,16 @@
+{
+  "design":{"sizes":[64,128],"topologies":["ER","WS","MOD"],"seeds_per_cell":60,"arms":["LOCAL","RANDOM","STATIC"],"ticks":90,"birth_ticks":60,"observation_ticks":30,"ttl":4,"total_arm_runs":1080,"status":"completed"},
+  "mean_initial_degree":{"N64_ER":6.0318,"N64_WS":6.0,"N64_MOD":6.0229,"N128_ER":6.0568,"N128_WS":6.0,"N128_MOD":6.0448},
+  "pooled_paired_effects_LOCAL_minus_RANDOM":{
+    "mean_lcc_phase1":[0.0114207,0.0104505,0.0123909],
+    "mean_lcc_phase2":[0.0003595,0.0002532,0.0004658],
+    "final_lcc_phase2":[0,0,0],
+    "edge_overlap":[0.0309681,0.0273120,0.0346241]},
+  "pooled_paired_effects_LOCAL_minus_STATIC":{
+    "mean_lcc_phase1":[0.0162319,0.0148822,0.0175817],
+    "mean_lcc_phase2":[0.0004268,0.0003183,0.0005352],
+    "final_lcc_phase2":[0,0,0],
+    "edge_overlap":[-0.5003835,-0.5098117,-0.4909553]},
+  "paired_blocks":360,
+  "raw_csv_committed":false
+}
