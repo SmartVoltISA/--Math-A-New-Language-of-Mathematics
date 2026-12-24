@@ -1,0 +1,232 @@
+{
+  "experiment": "OMEGA_PLEC_GRAPH_007",
+  "status": "completed high-replication exploratory/confirmatory-style simulation; primary contrast fixed before run in this session, not independently preregistered",
+  "design": {
+    "topologies": [
+      "ER",
+      "SW",
+      "MOD"
+    ],
+    "sizes": [
+      64,
+      128
+    ],
+    "seeds_per_topology_size": 100,
+    "base_graphs": 600,
+    "arms": [
+      "STATIC",
+      "LOCAL_ADAPTIVE",
+      "SHUFFLED_ADAPTIVE"
+    ],
+    "arm_runs": 1800,
+    "training_steps": 40,
+    "probe_steps_per_phase": 40,
+    "washout_steps": 15,
+    "ttl": 3,
+    "base_birth_probability": 0.28,
+    "edge_reinforcement_increment": 0.2,
+    "decay_factor": 0.98,
+    "feedback_gamma": 0.9,
+    "primary_endpoint": "phase-2 time-averaged largest connected component fraction",
+    "primary_contrast": "LOCAL_ADAPTIVE minus SHUFFLED_ADAPTIVE"
+  },
+  "validation": {
+    "rows": 1800,
+    "expected_rows": 1800,
+    "connected_graphs": 600,
+    "training_edge_update_budgets_equal": true,
+    "adaptive_update_budgets_equal_per_step": true,
+    "mean_degree_by_topology_size": {
+      "ER_64": 6.0446875,
+      "ER_128": 6.055,
+      "SW_64": 6,
+      "SW_128": 6,
+      "MOD_64": 6,
+      "MOD_128": 5.95
+    },
+    "max_mean_degree_deviation_from_6": 0.054999999999999716,
+    "all_checks_pass": true
+  },
+  "primary_comparison": {
+    "n_pairs": 600,
+    "mean_difference": 0.007051106770833333,
+    "t_ci95": [
+      0.00270742217884348,
+      0.011394791362823186
+    ],
+    "bootstrap_percentile_ci95": [
+      0.002716414388020834,
+      0.0114072265625
+    ],
+    "sign_flip_p_two_sided": 0.0015599844001559983,
+    "positive": 323,
+    "negative": 275,
+    "ties": 2
+  },
+  "secondary_comparisons": {
+    "phase2_final_lcc": {
+      "n_pairs": 600,
+      "mean_difference": 0.00953125,
+      "t_ci95": [
+        0.0056548080088794994,
+        0.013407691991120501
+      ],
+      "bootstrap_percentile_ci95": [
+        0.005689778645833334,
+        0.0133984375
+      ],
+      "sign_flip_p_two_sided": 0.0000099999,
+      "positive": 254,
+      "negative": 160,
+      "ties": 186
+    },
+    "phase2_births": {
+      "n_pairs": 600,
+      "mean_difference": 12.113333333333333,
+      "t_ci95": [
+        5.202438716174776,
+        19.02422795049189
+      ],
+      "bootstrap_percentile_ci95": [
+        5.175,
+        19.076666666666668
+      ],
+      "sign_flip_p_two_sided": 0.0005599944000559995,
+      "positive": 330,
+      "negative": 267,
+      "ties": 3
+    },
+    "phase2_mean_occupancy": {
+      "n_pairs": 600,
+      "mean_difference": 0.009880533854166667,
+      "t_ci95": [
+        0.004753284567974985,
+        0.015007783140358348
+      ],
+      "bootstrap_percentile_ci95": [
+        0.0047070231119791675,
+        0.015039306640624979
+      ],
+      "sign_flip_p_two_sided": 0.00015999840001599985,
+      "positive": 329,
+      "negative": 269,
+      "ties": 2
+    }
+  },
+  "controls": {
+    "LOCAL_ADAPTIVE_minus_STATIC": {
+      "n_pairs": 600,
+      "mean_difference": 0.038529296875,
+      "t_ci95": [
+        0.03438269858148926,
+        0.04267589516851074
+      ],
+      "bootstrap_percentile_ci95": [
+        0.03443515625,
+        0.042633496093749994
+      ],
+      "sign_flip_p_two_sided": 0.0000099999,
+      "positive": 468,
+      "negative": 131,
+      "ties": 1
+    },
+    "SHUFFLED_ADAPTIVE_minus_STATIC": {
+      "n_pairs": 600,
+      "mean_difference": 0.031478190104166665,
+      "t_ci95": [
+        0.02771047684760187,
+        0.03524590336073146
+      ],
+      "bootstrap_percentile_ci95": [
+        0.02774217122395833,
+        0.03530146484375
+      ],
+      "sign_flip_p_two_sided": 0.0000099999,
+      "positive": 459,
+      "negative": 139,
+      "ties": 2
+    }
+  },
+  "arm_means": {
+    "STATIC": {
+      "phase1_mean_lcc": 0.113361328125,
+      "phase2_mean_lcc": 0.1121533203125,
+      "phase2_final_lcc": 0.0299609375,
+      "phase2_births": 231.96666666666667,
+      "phase2_mean_occupancy": 0.17774186197916667,
+      "edge_memory_excess": 0
+    },
+    "LOCAL_ADAPTIVE": {
+      "phase1_mean_lcc": 0.15518587239583334,
+      "phase2_mean_lcc": 0.1506826171875,
+      "phase2_final_lcc": 0.0345703125,
+      "phase2_births": 251.63666666666666,
+      "phase2_mean_occupancy": 0.19331673177083333,
+      "edge_memory_excess": 0.8477661164200457
+    },
+    "SHUFFLED_ADAPTIVE": {
+      "phase1_mean_lcc": 0.15212044270833333,
+      "phase2_mean_lcc": 0.14363151041666666,
+      "phase2_final_lcc": 0.0250390625,
+      "phase2_births": 239.52333333333334,
+      "phase2_mean_occupancy": 0.18343619791666665,
+      "edge_memory_excess": 0.8477661164200456
+    }
+  },
+  "topology_size_subgroups": {
+    "ER_64": {
+      "n_pairs": 100,
+      "mean_difference": -0.00026171875,
+      "t_ci95": [
+        -0.011505864872717871,
+        0.010982427372717873
+      ],
+      "sign_flip_p_two_sided": 0.963490365096349
+    },
+    "ER_128": {
+      "n_pairs": 100,
+      "mean_difference": -0.00035546875,
+      "t_ci95": [
+        -0.008886800256832307,
+        0.008175862756832313
+      ],
+      "sign_flip_p_two_sided": 0.9343106568934311
+    },
+    "SW_64": {
+      "n_pairs": 100,
+      "mean_difference": 0.01438671875,
+      "t_ci95": [
+        0.0033899636868488913,
+        0.025383473813151113
+      ],
+      "sign_flip_p_two_sided": 0.01093989060109399
+    },
+    "SW_128": {
+      "n_pairs": 100,
+      "mean_difference": 0.01526171875,
+      "t_ci95": [
+        0.00669170496903234,
+        0.02383173253096766
+      ],
+      "sign_flip_p_two_sided": 0.0005699943000569994
+    },
+    "MOD_64": {
+      "n_pairs": 100,
+      "mean_difference": 0.0103203125,
+      "t_ci95": [
+        0.0014188437792124857,
+        0.01922178122078751
+      ],
+      "sign_flip_p_two_sided": 0.023419765802341976
+    },
+    "MOD_128": {
+      "n_pairs": 100,
+      "mean_difference": 0.002955078125,
+      "t_ci95": [
+        -0.011746187785142324,
+        0.017656344035142317
+      ],
+      "sign_flip_p_two_sided": 0.6925630743692563
+    }
+  }
+}
