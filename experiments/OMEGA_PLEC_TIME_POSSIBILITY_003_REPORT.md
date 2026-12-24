@@ -83,3 +83,8 @@ Full raw local output is 8.6 MB and is retained outside this repository because 
 Two independent executions produced byte-identical raw CSV and summary JSON outputs. Summary JSON SHA-256:
 
 \`a9d8ccb0125f98e322ad51a6597e1c10730508d2cef14532a4caaa2da1779de1\`
+
+
+## Correction note — oracle regime lookup
+
+A post-run audit found that the true-rule oracle used a phase-index lookup for the final novel regime, incorrectly selecting W0 rather than W2. The lookup has been corrected to map regime labels explicitly: 0→W0, 1→W1, 2→W2. Learner predictions and all fixed/global/relational error results are unchanged. The corrected novel-regime oracle error is 14.136% (95% CI [14.013%, 14.259%]). Corrected raw CSV SHA-256: `d944ec8e7332f445a8c0ad569a5b831faba9f9c81570e221da7d8e0c71f5b18b`. Corrected summary JSON SHA-256: `77a750eb265f0b254e1c4cd350911ee75a773b4721707bcb23e97e1ac68c5bff`.
