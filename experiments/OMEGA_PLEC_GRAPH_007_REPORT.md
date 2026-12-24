@@ -73,4 +73,4 @@ The pooled effect is heterogeneous. The ER cells show essentially no difference.
 
 The raw per-seed dataset is retained as a local conversation artifact; it is not committed in this GitHub revision. SHA-256:
 - CSV: `5536a43381a8581649f5c4cc69910b7a630dde817053d686dfa1c240529264ea`
-- Summary: `fe33820ea5f9cf84c89de3217ffd97c45897f812f883c91afa6b4e3b6e3b6e7fd303`
+- Summary: `fe33820ea5f9cf84c89de3217ffd97c45897f812f883c91afa6b4e3e6b7fd303`
