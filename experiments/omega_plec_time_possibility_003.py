@@ -62,7 +62,7 @@ def run(seed):
         y=states[step+1]
         h=fields[step]
         yy=(y>0).astype(float)
-        Wtrue=(W0,W1,W0,W2)[int(regimes[step])]
+        Wtrue={0:W0,1:W1,2:W2}[int(regimes[step])]
         p_fixed=expit((bias+0.85*h+W0@q)/0.22)
         p_global=expit((bias+0.85*h+scale*(W0@q))/0.22)
         p_rel=expit((bias+0.85*h+W_ad@q)/0.22)
