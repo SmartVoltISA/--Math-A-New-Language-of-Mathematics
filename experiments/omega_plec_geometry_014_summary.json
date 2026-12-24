@@ -1,0 +1,14 @@
+{
+  "experiment": "OMEGA-PLEC-GEOMETRY-014",
+  "status": "executed_twice_byte_identical",
+  "seeds": 24,
+  "arms": 4,
+  "runs": 96,
+  "particles_per_run": 64,
+  "steps_per_run": 300,
+  "particle_updates_per_execution": 1843200,
+  "diagnostic_rows": 288,
+  "raw_csv_sha256": "376778cebd7afbf77d821f0091afeb7e89e3ae85ba010214122417fcc80b4a04",
+  "conclusion": "Global mean alignment merges directions; selected local interface coupling did not outperform shuffled pairing and was slightly worse than no cross exchange on return coherence.",
+  "next": "Move from particle alignment to locally conserved continuous four-channel flux fields."
+}
