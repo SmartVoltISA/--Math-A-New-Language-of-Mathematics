@@ -1,0 +1,58 @@
+{
+  "experiment_id": "OMEGA_PLEC_TIME_POSSIBILITY_002",
+  "status": "executed",
+  "model": "finite-rate Preisach-like hysterons with exponential relaxation",
+  "hysterons_per_ensemble": 12,
+  "ensemble_count": 40,
+  "random_histories_per_ensemble": 1000,
+  "total_random_histories": 40000,
+  "thresholds": {
+    "alpha": "independent U(0.15,1.0)",
+    "beta": "independent U(-1.0,-0.15)"
+  },
+  "relaxation_time_tau": "log-uniform U(0.02,0.25) seconds",
+  "history_dwell_options_seconds": [0.02, 0.05, 0.1, 0.2],
+  "final_history_field": 0.0,
+  "final_history_dwell_seconds": 0.05,
+  "macro_observation_bin_width": 0.1,
+  "future_probe_grid_points": 41,
+  "same_macro_bin_pairs_tested": 64504,
+  "pairs_with_any_future_response_difference": 61537,
+  "pair_fraction_with_any_future_difference": {
+    "mean": 0.9536240905263433,
+    "ci95_low": 0.9497035709604411,
+    "ci95_high": 0.9575446100922456,
+    "sd": 0.012258690951438302
+  },
+  "mean_probe_divergence_fraction": {
+    "mean": 0.9522848253722465,
+    "ci95_low": 0.9483410857014681,
+    "ci95_high": 0.9562285650430248,
+    "sd": 0.012331295636799971
+  },
+  "mean_future_abs_macro_gap": {
+    "mean": 0.5090064558356808,
+    "ci95_low": 0.47897091121455043,
+    "ci95_high": 0.5390420004568112,
+    "sd": 0.09391522038835767
+  },
+  "kinetic_rate_final_abs_difference": {
+    "mean": 11.950267490668603,
+    "ci95_low": 11.544869469897058,
+    "ci95_high": 12.355665511440147,
+    "sd": 1.2675996039365545
+  },
+  "ideal_relay_rate_difference": 0.0,
+  "interpretation": [
+    "Different internal mode/relaxation configurations within the same 0.1-wide macro-observation bin often have different responses to identical future field probes.",
+    "For the same initial state and monotone field path, finite-rate kinetics produce different final states at dwell times 0.01 s and 0.2 s.",
+    "The ideal rate-independent relay control is duration-independent for the same monotone path.",
+    "This supports separate roles for path-dependent internal state and duration-dependent kinetics in this synthetic model; it does not establish PLEC as a new physical law."
+  ],
+  "limitations": [
+    "Synthetic kinetic hysteron model, not laboratory measurements or material-calibrated parameters.",
+    "Macrostate equality is operationalized as the same 0.1-wide measurement bin, not exact equality of continuous M.",
+    "The full internal mode and continuous relaxation vector is sufficient for deterministic prediction in this model.",
+    "No adaptive threshold drift or learned relational state is tested."
+  ]
+}
