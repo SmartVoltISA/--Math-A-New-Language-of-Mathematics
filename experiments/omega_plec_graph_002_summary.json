@@ -1,12 +1,91 @@
 {
-  "experiment":"OMEGA x PLEC Graph 002",
-  "status":"exploratory_pilot_not_preregistered",
-  "design":{"cells":72,"paired_seed_cases":720,"arm_runs":1440,"seeds_per_cell":10,"steps":24,"freeze_steps":8,"topologies":["er","small_world","modular"],"sizes":[64,128,256],"ttls":[1,2,4,8],"modes":["sync","async"]},
-  "primary_metric":"paired difference in time-sampled largest-component fraction",
-  "overall":{"mean_lcc_delta":0.01368,"mean_lcc_positive_cells":72,"mean_lcc_ci95_wholly_positive_cells":47,"final_lcc_delta":0.01074,"final_lcc_positive_cells":65,"final_lcc_ci95_wholly_positive_cells":26,"freeze_mean_lcc_delta":0.00306,"freeze_mean_lcc_positive_cells":48,"freeze_mean_lcc_ci95_wholly_positive_cells":21},
-  "mean_lcc_delta_by_ttl":{"1":0.00361,"2":0.00660,"4":0.01668,"8":0.02781},
-  "freeze_mean_lcc_delta_by_ttl":{"1":0.00000,"2":0.00019,"4":0.00146,"8":0.01060},
-  "topology_mean_lcc_delta":{"er":0.01624,"modular":0.01578,"small_world":0.00901},
-  "control_integrity":{"births_exactly_matched":true,"mean_occupancy_exactly_matched":true,"graph_mean_degree_n128":{"er":5.973,"small_world":6.000,"modular":5.957}},
-  "limitations":["10 seeds per cell; approximate intervals","hand-coded conflict rule, not spontaneous boundary discovery","fixed graph; no edge creation or rewiring","not a physical model or universal-law result"]
+  "experiment": "OMEGA x PLEC Graph 002",
+  "status": "exploratory_pilot_not_preregistered",
+  "design": {
+    "cells": 72,
+    "paired_seed_cases": 720,
+    "arm_runs": 1440,
+    "seeds_per_cell": 10,
+    "steps": 24,
+    "freeze_steps": 8,
+    "topologies": [
+      "er",
+      "small_world",
+      "modular"
+    ],
+    "sizes": [
+      64,
+      128,
+      256
+    ],
+    "ttls": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "modes": [
+      "sync",
+      "async"
+    ]
+  },
+  "primary_metric": "paired difference in time-sampled largest-component fraction",
+  "overall": {
+    "mean_lcc_delta": 0.01368,
+    "mean_lcc_positive_cells": 72,
+    "mean_lcc_ci95_wholly_positive_cells": 47,
+    "final_lcc_delta": 0.01074,
+    "final_lcc_positive_cells": 65,
+    "final_lcc_ci95_wholly_positive_cells": 26,
+    "freeze_mean_lcc_delta": 0.00306,
+    "freeze_mean_lcc_positive_cells": 48,
+    "freeze_mean_lcc_ci95_wholly_positive_cells": 21,
+    "pooled_design_average_ci95": {
+      "mean_lcc": [
+        0.01195,
+        0.0154
+      ],
+      "final_lcc": [
+        0.0089,
+        0.01259
+      ],
+      "freeze_mean_lcc": [
+        0.0024,
+        0.00372
+      ],
+      "paired_seed_cases": 720
+    }
+  },
+  "mean_lcc_delta_by_ttl": {
+    "1": 0.00361,
+    "2": 0.0066,
+    "4": 0.01668,
+    "8": 0.02781
+  },
+  "freeze_mean_lcc_delta_by_ttl": {
+    "1": 0,
+    "2": 0.00019,
+    "4": 0.00146,
+    "8": 0.0106
+  },
+  "topology_mean_lcc_delta": {
+    "er": 0.01624,
+    "modular": 0.01578,
+    "small_world": 0.00901
+  },
+  "control_integrity": {
+    "births_exactly_matched": true,
+    "mean_occupancy_exactly_matched": true,
+    "graph_mean_degree_n128": {
+      "er": 5.973,
+      "small_world": 6,
+      "modular": 5.957
+    }
+  },
+  "limitations": [
+    "10 seeds per cell; approximate intervals",
+    "hand-coded conflict rule, not spontaneous boundary discovery",
+    "fixed graph; no edge creation or rewiring",
+    "not a physical model or universal-law result"
+  ]
 }
