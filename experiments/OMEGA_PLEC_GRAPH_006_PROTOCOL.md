@@ -1,7 +1,7 @@
 # OMEGA × PLEC Graph 006 — Protocol Record
 
-Date: 2026-12-24
-Status: Exploratory protocol record. The design was fixed before the run, but was not independently preregistered.
+Date: 2026-12-24  
+Status: Exploratory protocol record. Design fixed before execution; not independently preregistered.
 
 ## Question and hypothesis
 Does topology-aligned adaptive edge memory provide a functional advantage over a shuffled memory map with the same edge-weight distribution and the same total number of adaptive edge updates?
@@ -34,6 +34,9 @@ phase2_mean_lcc(LOCAL_ADAPTIVE) − phase2_mean_lcc(SHUFFLED_ADAPTIVE), averaged
 - Training edge-update counts are identical across arms.
 - Fixed and decaying shuffled arms preserve the exact trained edge-weight multiset.
 - SHUFFLED_ADAPTIVE receives the same per-step number of updates as LOCAL_ADAPTIVE, but places them on random edges.
+- State-transition randomness and random edge-placement randomness use independent pseudorandom streams.
+- Paired LOCAL/SHUFFLED arms share the state-stream seed.
+- Adaptive per-step update counts and final total memory mass are checked exactly/within floating-point tolerance.
 - Mean degree is calibrated around six for each topology and size.
 - No hidden community labels are used by the update rule.
 
