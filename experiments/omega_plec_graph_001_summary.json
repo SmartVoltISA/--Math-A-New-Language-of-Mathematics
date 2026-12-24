@@ -1,0 +1,188 @@
+{
+  "design": {
+    "nodes": [
+      64,
+      128
+    ],
+    "seeds_per_size": 100,
+    "steps": 60,
+    "target_mean_degree": 6,
+    "arms": [
+      "null",
+      "boundary",
+      "memory4",
+      "feedback",
+      "matched_random_boundary",
+      "matched_random_memory4",
+      "matched_random_feedback"
+    ],
+    "arm_runs": 1400,
+    "status": "exploratory pilot; not preregistered"
+  },
+  "mean_metrics": {
+    "64": {
+      "null": {
+        "mean_occupancy": 0,
+        "mean_lcc_fraction": 0,
+        "final_occupancy": 0,
+        "final_lcc_fraction": 0,
+        "total_births": 0
+      },
+      "boundary": {
+        "mean_occupancy": 0.067294,
+        "mean_lcc_fraction": 0.030656,
+        "final_occupancy": 0.038594,
+        "final_lcc_fraction": 0.014687,
+        "total_births": 258.41
+      },
+      "memory4": {
+        "mean_occupancy": 0.113232,
+        "mean_lcc_fraction": 0.079042,
+        "final_occupancy": 0.039531,
+        "final_lcc_fraction": 0.016094,
+        "total_births": 109.77
+      },
+      "feedback": {
+        "mean_occupancy": 0.070266,
+        "mean_lcc_fraction": 0.031466,
+        "final_occupancy": 0.042969,
+        "final_lcc_fraction": 0.016719,
+        "total_births": 269.82
+      },
+      "matched_random_boundary": {
+        "mean_occupancy": 0.067294,
+        "mean_lcc_fraction": 0.031266,
+        "final_occupancy": 0.038594,
+        "final_lcc_fraction": 0.017969,
+        "total_births": 258.41
+      },
+      "matched_random_memory4": {
+        "mean_occupancy": 0.113232,
+        "mean_lcc_fraction": 0.075599,
+        "final_occupancy": 0.039531,
+        "final_lcc_fraction": 0.019531,
+        "total_births": 109.77
+      },
+      "matched_random_feedback": {
+        "mean_occupancy": 0.070266,
+        "mean_lcc_fraction": 0.031948,
+        "final_occupancy": 0.042969,
+        "final_lcc_fraction": 0.02,
+        "total_births": 269.82
+      }
+    },
+    "128": {
+      "null": {
+        "mean_occupancy": 0,
+        "mean_lcc_fraction": 0,
+        "final_occupancy": 0,
+        "final_lcc_fraction": 0,
+        "total_births": 0
+      },
+      "boundary": {
+        "mean_occupancy": 0.065165,
+        "mean_lcc_fraction": 0.023137,
+        "final_occupancy": 0.035859,
+        "final_lcc_fraction": 0.009141,
+        "total_births": 500.47
+      },
+      "memory4": {
+        "mean_occupancy": 0.122203,
+        "mean_lcc_fraction": 0.087793,
+        "final_occupancy": 0.031875,
+        "final_lcc_fraction": 0.008594,
+        "total_births": 236.11
+      },
+      "feedback": {
+        "mean_occupancy": 0.065908,
+        "mean_lcc_fraction": 0.022957,
+        "final_occupancy": 0.039766,
+        "final_lcc_fraction": 0.009141,
+        "total_births": 506.17
+      },
+      "matched_random_boundary": {
+        "mean_occupancy": 0.065165,
+        "mean_lcc_fraction": 0.021862,
+        "final_occupancy": 0.035859,
+        "final_lcc_fraction": 0.011484,
+        "total_births": 500.47
+      },
+      "matched_random_memory4": {
+        "mean_occupancy": 0.122203,
+        "mean_lcc_fraction": 0.080241,
+        "final_occupancy": 0.031875,
+        "final_lcc_fraction": 0.009922,
+        "total_births": 236.11
+      },
+      "matched_random_feedback": {
+        "mean_occupancy": 0.065908,
+        "mean_lcc_fraction": 0.022147,
+        "final_occupancy": 0.039766,
+        "final_lcc_fraction": 0.011641,
+        "total_births": 506.17
+      }
+    }
+  },
+  "paired_difference_mean_and_approx_95ci_vs_matched_random": {
+    "n64_boundary_mean_lcc_fraction": [
+      -0.000609,
+      -0.00154,
+      0.00032
+    ],
+    "n64_boundary_final_lcc_fraction": [
+      -0.003281,
+      -0.00495,
+      -0.00162
+    ],
+    "n64_memory4_mean_lcc_fraction": [
+      0.00344,
+      0.00189,
+      0.005
+    ],
+    "n64_memory4_final_lcc_fraction": [
+      -0.00344,
+      -0.00539,
+      -0.00149
+    ],
+    "n64_feedback_mean_lcc_fraction": [
+      -0.00048,
+      -0.00145,
+      0.00048
+    ],
+    "n64_feedback_final_lcc_fraction": [
+      -0.00328,
+      -0.00541,
+      -0.00115
+    ],
+    "n128_boundary_mean_lcc_fraction": [
+      0.00127,
+      0.00057,
+      0.00198
+    ],
+    "n128_boundary_final_lcc_fraction": [
+      -0.00234,
+      -0.00354,
+      -0.00115
+    ],
+    "n128_memory4_mean_lcc_fraction": [
+      0.00755,
+      0.0063,
+      0.00881
+    ],
+    "n128_memory4_final_lcc_fraction": [
+      -0.00133,
+      -0.00224,
+      -0.00042
+    ],
+    "n128_feedback_mean_lcc_fraction": [
+      0.00081,
+      0.00013,
+      0.00149
+    ],
+    "n128_feedback_final_lcc_fraction": [
+      -0.0025,
+      -0.00378,
+      -0.00122
+    ]
+  }
+}
