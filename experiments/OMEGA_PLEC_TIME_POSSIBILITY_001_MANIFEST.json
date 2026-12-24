@@ -1,0 +1,25 @@
+{
+  "experiment": "OMEGA_PLEC_TIME_POSSIBILITY_001",
+  "files": {
+    "OMEGA_PLEC_TIME_POSSIBILITY_001_REPORT.md": {
+      "bytes": 6399,
+      "sha256": "75648986969578bb621e90e96306377624a87d54d5cfc4d3981ee42720198062"
+    },
+    "OMEGA_PLEC_TIME_POSSIBILITY_001_PROTOCOL.md": {
+      "bytes": 2849,
+      "sha256": "75c005524f7c01d93e8564e3bc4f6a9cbdf2c5389efe65f1c34a03bc4cb34a50"
+    },
+    "omega_plec_time_possibility_001.py": {
+      "bytes": 5883,
+      "sha256": "82998324c9b792f2d82e93bfc5a981d5ee1af1121706cb7e9ea1646498b7be6c"
+    },
+    "omega_plec_time_possibility_001_summary.json": {
+      "bytes": 1615,
+      "sha256": "d56566f0e8c1afe5f9c1635d66d474112000a9dd7e0a5fb86be8755906528f87"
+    },
+    "omega_plec_time_possibility_001_ensemble_results.csv": {
+      "bytes": 3816,
+      "sha256": "de3d34241e888d8bb55afbc91e5cbea326918c8d5b0f5ba1c7c494ec646df66f"
+    }
+  }
+}
