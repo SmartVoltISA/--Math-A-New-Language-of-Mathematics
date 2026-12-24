@@ -54,16 +54,16 @@ The matched controls isolate placement/selection from the number and timing of b
 
 ### Paired differences versus each arm's own matched-random control
 
-Approximate 95% normal intervals across 100 paired seeds:
+Approximate 95% normal intervals across 100 paired seeds (1.96 × paired standard error; recalculated by executing the committed runner):
 
 | N | Mechanism | Mean LCC difference | Approx. 95% interval |
 |---:|---|---:|---:|
-| 64 | Boundary | -0.061 pp | [-0.154, +0.032] pp |
-| 64 | Memory 4 | +0.344 pp | [+0.189, +0.500] pp |
-| 64 | Feedback | -0.048 pp | [-0.145, +0.048] pp |
-| 128 | Boundary | +0.128 pp | [+0.057, +0.198] pp |
-| 128 | Memory 4 | +0.755 pp | [+0.630, +0.881] pp |
-| 128 | Feedback | +0.081 pp | [+0.013, +0.149] pp |
+| 64 | Boundary | -0.061 pp | [-0.153, +0.031] pp |
+| 64 | Memory 4 | +0.344 pp | [+0.191, +0.498] pp |
+| 64 | Feedback | -0.048 pp | [-0.144, +0.047] pp |
+| 128 | Boundary | +0.128 pp | [+0.058, +0.197] pp |
+| 128 | Memory 4 | +0.755 pp | [+0.631, +0.879] pp |
+| 128 | Feedback | +0.081 pp | [+0.014, +0.148] pp |
 
 Here pp means percentage points of total graph size. The interval is descriptive and uses a normal approximation; it is not a preregistered confirmatory test.
 
