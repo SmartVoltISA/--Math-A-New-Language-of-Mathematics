@@ -40,7 +40,7 @@ def train_weights(G,sch,edges):
   upd={tuple(sorted((i,j))) for i in born for j in G.neighbors(i)}; counts.append(len(upd))
   for e in upd: w[e]+=INC
  return w,counts
-def step(G,s,r,w,rng,edges,mode=None,forced=None,decay=False):
+def step(G,s,r,w,rng,edges,mode=None,forced=None,decay=False,edge_rng=None):
  s,r=recover(G,s,r,rng); born=[]
  for i in candidates(G,s):
   v=[w[tuple(sorted((i,j)))] for j in G.neighbors(i)]; mem=max(0.,sum(v)/len(v)-1.) if v else 0.; p=min(.8,PB*(1+GAMMA*min(2.,mem)))
@@ -50,12 +50,12 @@ def step(G,s,r,w,rng,edges,mode=None,forced=None,decay=False):
   for e in w: w[e]=1.+(w[e]-1.)*DECAY
  upd=set()
  if mode=='LOCAL': upd={tuple(sorted((i,j))) for i in born for j in G.neighbors(i)}
- elif mode=='RANDOM' and forced: upd=set(rng.sample(edges,min(forced,len(edges))))
+ elif mode=='RANDOM' and forced: upd=set((edge_rng or rng).sample(edges,min(forced,len(edges))))
  for e in upd: w[e]+=INC
  z=[i for i,x in enumerate(s) if x==0]; l=max((len(c) for c in nx.connected_components(G.subgraph(z))),default=0)/len(s)
  return s,r,len(born),l,len(upd)
 def run_arm(G,arm,seed,initial,trained,edges,local_counts=None):
- rng=random.Random(seed); w=({e:1. for e in edges} if arm=='STATIC' else trained.copy())
+ rng=random.Random(seed); edge_rng=random.Random(seed+888888); w=({e:1. for e in edges} if arm=='STATIC' else trained.copy())
  if arm.startswith('SHUFFLED'):
   vals=list(w.values()); random.Random(seed+700001).shuffle(vals); w=dict(zip(edges,vals))
  s=initial.copy(); r=[0]*len(s); out={}; updates=[]
@@ -66,7 +66,7 @@ def run_arm(G,arm,seed,initial,trained,edges,local_counts=None):
    if arm in ('LOCAL_DECAY','SHUFFLED_DECAY'): dec=True
    elif arm=='LOCAL_ADAPTIVE': mode='LOCAL'; dec=True
    elif arm=='SHUFFLED_ADAPTIVE': mode='RANDOM'; dec=True; forced=local_counts[(phase-1)*PROBE+t]
-   s,r,b,l,u=step(G,s,r,w,rng,edges,mode,forced,dec); ls.append(l); os.append(sum(x==0 for x in s)/len(s)); births+=b; updates.append(u)
+   s,r,b,l,u=step(G,s,r,w,rng,edges,mode,forced,dec,edge_rng); ls.append(l); os.append(sum(x==0 for x in s)/len(s)); births+=b; updates.append(u)
   out[f'phase{phase}_mean_lcc']=float(np.mean(ls)); out[f'phase{phase}_final_lcc']=float(ls[-1]); out[f'phase{phase}_births']=births; out[f'phase{phase}_mean_occupancy']=float(np.mean(os))
   if phase==1:
    for _ in range(WASHOUT):
@@ -78,13 +78,14 @@ def run_arm(G,arm,seed,initial,trained,edges,local_counts=None):
  return out,updates
 def run_seed(kind,n,seed):
  code={'ER':1,'SW':2,'MOD':3}[kind]; G=graph(kind,n,seed*100000+code); edges=edges_of(G); ir=random.Random(2000000+seed+n*100+code*1000000); init=[1 if ir.random()<.5 else -1 for _ in range(n)]; sch=schedule(G,init,3000000+seed+n*100); tw,tc=train_weights(G,sch,edges)
- la,lc=run_arm(G,'LOCAL_ADAPTIVE',4000000+seed+n*100,init,tw,edges); ra,rc=run_arm(G,'SHUFFLED_ADAPTIVE',5000000+seed+n*100,init,tw,edges,lc)
- if sum(lc)!=sum(rc): raise RuntimeError('Adaptive update matching failed')
+ la,lc=run_arm(G,'LOCAL_ADAPTIVE',4000000+seed+n*100,init,tw,edges); ra,rc=run_arm(G,'SHUFFLED_ADAPTIVE',4000000+seed+n*100,init,tw,edges,lc)
+ if lc!=rc: raise RuntimeError('Per-step adaptive update matching failed')
  rows=[]
  for ai,arm in enumerate(ARMS):
   if arm=='LOCAL_ADAPTIVE': res=la
   elif arm=='SHUFFLED_ADAPTIVE': res=ra
-  else: res,_=run_arm(G,arm,6000000+seed*10+n*100+ai,init,tw,edges)
+  else:
+   base=6000000+seed*10+n*100; seed_map={'STATIC':base,'LOCAL_FIXED':base+1,'SHUFFLED_FIXED':base+1,'LOCAL_DECAY':base+2,'SHUFFLED_DECAY':base+2,'LOCAL_ADAPTIVE':base+3,'SHUFFLED_ADAPTIVE':base+3}; res,_=run_arm(G,arm,seed_map[arm],init,tw,edges)
   rows.append({'topology':kind,'n':n,'seed':seed,'arm':arm,'mean_degree':2*G.number_of_edges()/n,'training_births':sum(map(len,sch)),'training_edge_updates':sum(tc),'training_memory_mass':sum(x-1 for x in tw.values()),**res})
  return rows
 def paired(df,a,b,metric,filters=None):
@@ -99,8 +100,8 @@ def main():
   for n in SIZES:
    for seed in range(SEEDS): rows.extend(run_seed(t,n,seed))
  df=pd.DataFrame(rows); piv=lambda metric: df.pivot_table(index=['topology','n','seed'],columns='arm',values=metric)
- v={'rows':len(df),'expected_rows':len(TOPOS)*len(SIZES)*SEEDS*len(ARMS),'training_births_equal':bool(piv('training_births').nunique(axis=1).eq(1).all()),'training_edge_updates_equal':bool(piv('training_edge_updates').nunique(axis=1).eq(1).all()),'adaptive_update_totals_equal':bool((piv('probe_adaptive_updates')['LOCAL_ADAPTIVE']==piv('probe_adaptive_updates')['SHUFFLED_ADAPTIVE']).all()),'local_and_shuffled_fixed_memory_mass_equal':bool(np.allclose(df[df.arm=='LOCAL_FIXED'].training_memory_mass.values,df[df.arm=='SHUFFLED_FIXED'].training_memory_mass.values)),'mean_degree_by_topology_size':{f'{t}_{n}':float(df[(df.topology==t)&(df.n==n)].mean_degree.mean()) for t in TOPOS for n in SIZES}}
- v['mean_degree_max_deviation_from_6']=max(abs(x-6) for x in v['mean_degree_by_topology_size'].values()); v['all_checks_pass']=v['rows']==v['expected_rows'] and v['training_births_equal'] and v['training_edge_updates_equal'] and v['adaptive_update_totals_equal'] and v['local_and_shuffled_fixed_memory_mass_equal'] and v['mean_degree_max_deviation_from_6']<.15
+ v={'rows':len(df),'expected_rows':len(TOPOS)*len(SIZES)*SEEDS*len(ARMS),'training_births_equal':bool(piv('training_births').nunique(axis=1).eq(1).all()),'training_edge_updates_equal':bool(piv('training_edge_updates').nunique(axis=1).eq(1).all()),'adaptive_update_totals_equal':bool((piv('probe_adaptive_updates')['LOCAL_ADAPTIVE']==piv('probe_adaptive_updates')['SHUFFLED_ADAPTIVE']).all()),'adaptive_memory_mass_equal':bool(np.allclose(df[df.arm=='LOCAL_ADAPTIVE'].edge_memory_excess.values,df[df.arm=='SHUFFLED_ADAPTIVE'].edge_memory_excess.values)),'local_and_shuffled_fixed_memory_mass_equal':bool(np.allclose(df[df.arm=='LOCAL_FIXED'].training_memory_mass.values,df[df.arm=='SHUFFLED_FIXED'].training_memory_mass.values)),'mean_degree_by_topology_size':{f'{t}_{n}':float(df[(df.topology==t)&(df.n==n)].mean_degree.mean()) for t in TOPOS for n in SIZES}}
+ v['mean_degree_max_deviation_from_6']=max(abs(x-6) for x in v['mean_degree_by_topology_size'].values()); v['all_checks_pass']=v['rows']==v['expected_rows'] and v['training_births_equal'] and v['training_edge_updates_equal'] and v['adaptive_update_totals_equal'] and v['adaptive_memory_mass_equal'] and v['local_and_shuffled_fixed_memory_mass_equal'] and v['mean_degree_max_deviation_from_6']<.15
  pairs=[('LOCAL_FIXED','SHUFFLED_FIXED'),('LOCAL_DECAY','SHUFFLED_DECAY'),('LOCAL_ADAPTIVE','SHUFFLED_ADAPTIVE'),('LOCAL_ADAPTIVE','STATIC'),('SHUFFLED_ADAPTIVE','STATIC'),('LOCAL_FIXED','STATIC')]; metrics=['phase2_mean_lcc','phase2_final_lcc','phase2_births','phase2_mean_occupancy']; comps={f'{x}_minus_{y}':{m:paired(df,x,y,m) for m in metrics} for x,y in pairs}
  subs={f'{t}_{n}':{f'{x}_minus_{y}':paired(df,x,y,'phase2_mean_lcc',{'topology':t,'n':n}) for x,y in pairs[:3]} for t in TOPOS for n in SIZES}
  means={arm:{m:float(df[df.arm==arm][m].mean()) for m in ['phase1_mean_lcc','phase2_mean_lcc','phase2_final_lcc','phase2_births','phase2_mean_occupancy','edge_memory_excess']} for arm in ARMS}
