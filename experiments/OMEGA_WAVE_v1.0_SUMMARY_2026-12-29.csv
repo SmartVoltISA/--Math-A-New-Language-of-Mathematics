@@ -1,0 +1,9 @@
+method,metric,mean,sd,n
+Blind-PLV,pair_AUC,0.841331,0.072358,30
+Blind-coherence,pair_AUC,0.979560,0.029703,30
+Pearson,pair_AUC,0.990172,0.012392,30
+Scrambled-PLV,pair_AUC,0.498604,0.015912,30
+Blind-PLV,k_exact_fraction,0.166667,0.379049,30
+Blind-coherence,k_exact_fraction,0.833333,0.379049,30
+Blind-PLV,ARI_primary,0.404480,0.188424,30
+Blind-coherence,ARI_primary,0.599285,0.187683,30
