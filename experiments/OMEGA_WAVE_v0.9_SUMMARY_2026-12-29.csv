@@ -1,0 +1,16 @@
+experiment,metric,method,condition,mean,sd,n
+overlap,pairwise_membership_AUC,PLV-band,overlapping_memberships,0.999999,0.000006,30
+overlap,pairwise_membership_AUC,Coherence,overlapping_memberships,0.981840,0.005336,30
+overlap,pairwise_membership_AUC,Pearson,overlapping_memberships,0.931300,0.008491,30
+overlap,pairwise_membership_AUC,PLV-scrambled,overlapping_memberships,0.496904,0.016090,30
+missing,pairwise_membership_AUC,PLV-band,0pct,0.999997,0.000014,30
+missing,pairwise_membership_AUC,Pearson,0pct,0.945961,0.009742,30
+missing,pairwise_membership_AUC,PLV-band,10pct,0.999980,0.000086,30
+missing,pairwise_membership_AUC,Pearson,10pct,0.937421,0.011273,30
+missing,pairwise_membership_AUC,PLV-band,25pct,0.999983,0.000038,30
+missing,pairwise_membership_AUC,Pearson,25pct,0.918589,0.012330,30
+missing,pairwise_membership_AUC,PLV-band,50pct,0.999620,0.000463,30
+missing,pairwise_membership_AUC,Pearson,50pct,0.865821,0.015414,30
+drift,ARI,PLV-band,early,0.935446,0.060190,30
+drift,ARI,PLV-band,middle,0.827427,0.100239,30
+drift,ARI,PLV-band,late,0.562534,0.138037,30
