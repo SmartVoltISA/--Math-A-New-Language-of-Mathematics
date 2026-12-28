@@ -1,0 +1,11 @@
+experiment,metric,mean,sd,repeats
+observational_equivalence,covariance_error_frobenius,0.0455315,0.0223852,500
+observational_equivalence,corr_AB,0.648847,0.0168367,500
+observational_equivalence,corr_BC,0.549527,0.0205396,500
+observational_equivalence,corr_AC,0.357215,0.0241287,500
+observational_equivalence,partial_corr_AC_given_B,0.000924591,0.0286244,500
+temporal_A_to_C,expected_direction_score,0.544386,0.017303,200
+temporal_A_to_C,reverse_direction_score,0.046204,0.012165,200
+temporal_C_to_A,expected_direction_score,0.545587,0.016191,200
+temporal_C_to_A,reverse_direction_score,0.045914,0.013191,200
+temporal_scramble,mean_directed_lag_score,0.046372,0.007810,200
