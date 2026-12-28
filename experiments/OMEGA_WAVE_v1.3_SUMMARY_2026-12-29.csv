@@ -1,0 +1,15 @@
+condition,method,mean_auc,sd
+base,pairwise_lag,0.968473,0.017819
+base,conditional_VAR,0.963050,0.016437
+extra_missing_0%,pairwise_lag,0.968473,0.017819
+extra_missing_0%,conditional_VAR,0.963050,0.016437
+extra_missing_10%,pairwise_lag,0.971855,0.016240
+extra_missing_10%,conditional_VAR,0.962865,0.016679
+extra_missing_20%,pairwise_lag,0.968491,0.027582
+extra_missing_20%,conditional_VAR,0.958671,0.029355
+extra_missing_30%,pairwise_lag,0.967443,0.032193
+extra_missing_30%,conditional_VAR,0.957684,0.039016
+dynamic_first,pairwise_lag,0.939691,0.028892
+dynamic_first,conditional_VAR,0.875411,0.036927
+dynamic_second,pairwise_lag,0.930359,0.028402
+dynamic_second,conditional_VAR,0.869972,0.042623
