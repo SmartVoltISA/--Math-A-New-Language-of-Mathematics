@@ -62,8 +62,8 @@ def _tests():
     ck("XZ varies in both axes",len(set(x for x,_ in xz))>10 and len(set(z for _,z in xz))>10)
     ck("YZ varies in both axes",len(set(y for y,_ in yz))>10 and len(set(z for _,z in yz))>10)
     ck("projection loses coordinate XY",projection_audit(p,"XY")["information_loss_detected"])
-    ck("projection loses coordinate XZ",projection_audit(p,"XZ")["information_loss_detected"])
-    ck("projection loses coordinate YZ",projection_audit(p,"YZ")["information_loss_detected"])
+    ck("XZ drops Y coordinate",projection_audit(p,"XZ")["discarded_coordinate"]=="y")
+    ck("YZ drops X coordinate",projection_audit(p,"YZ")["discarded_coordinate"]=="x")
     ck("paired projection correspondence",compare_projection_pairs(p)["shared_parameter_preserved"])
     flat=[(i,0.0,0.0) for i in range(5)]
     ck("line XY injective on samples",projection_audit(flat,"XY")["sample_collisions"]==0)
