@@ -137,6 +137,40 @@ def inverse_recovery_audit(points: Sequence[V4], q: M4) -> dict:
             "inverse_is_transpose": True}
 
 
+def match_point_sets_under_transform(source: Sequence[V4], candidate: Sequence[V4], q: M4, tol: float = ZERO_TOL) -> dict:
+    """Test whether candidate is the transformed source, independent of point order.
+
+    Uses a one-to-one bipartite matching over tolerance-compatible point pairs.
+    This applies to full 4D point sets, not arbitrary 3D projections.
+    """
+    if len(source) != len(candidate):
+        return {"matched": False, "reason": "point counts differ", "mapping": [], "max_error": None}
+    predicted = transform_points(source, q)
+    adjacency = [[j for j, target in enumerate(candidate) if distance4(p, target) <= tol]
+                 for p in predicted]
+    matched_source_for_candidate = [-1] * len(candidate)
+
+    def assign(i: int, seen: list[bool]) -> bool:
+        for j in adjacency[i]:
+            if seen[j]:
+                continue
+            seen[j] = True
+            if matched_source_for_candidate[j] == -1 or assign(matched_source_for_candidate[j], seen):
+                matched_source_for_candidate[j] = i
+                return True
+        return False
+
+    for i in range(len(predicted)):
+        if not assign(i, [False] * len(candidate)):
+            return {"matched": False, "reason": "no one-to-one correspondence within tolerance", "mapping": [], "max_error": None}
+    mapping = [-1] * len(source)
+    for j, i in enumerate(matched_source_for_candidate):
+        mapping[i] = j
+    errors = [distance4(predicted[i], candidate[mapping[i]]) for i in range(len(source))]
+    return {"matched": True, "reason": "one-to-one correspondence found", "mapping": mapping,
+            "max_error": max(errors, default=0.0), "tolerance": tol}
+
+
 def projection_information_audit(points: Sequence[V4], axes: tuple[int, int, int], tol: float = ZERO_TOL) -> dict:
     collisions = projection_collisions(points, axes, tol)
     return {"observer_axes": axes, "collision_count": len(collisions), "collision_pairs": collisions,
@@ -181,6 +215,10 @@ def _tests() -> list[str]:
     ck("norm invariant under general orthogonal transform", audit["norm_squared_preserved"])
     ck("all pairwise distances invariant", audit["pairwise_distances_preserved"])
     ck("transpose inverse restores points", inverse_recovery_audit(pts, q)["recovered_within_tolerance"])
+    shuffled = [transformed[i] for i in reversed(range(len(transformed)))]
+    ck("known transform matches shuffled full 4D point set", match_point_sets_under_transform(pts, shuffled, q)["matched"])
+    altered = list(shuffled); altered[0] = (99., 98., 97., 96.)
+    ck("known transform rejects incompatible point set", not match_point_sets_under_transform(pts, altered, q)["matched"])
     ck("identity leaves points unchanged", transform_points(pts, identity4()) == pts)
     ck("independent observers return separate signatures", observer_signature(pts, (0,1,2))["axes"] != observer_signature(pts, (0,1,3))["axes"])
     sample = [(1.,2.,3.,4.), (1.,2.,3.,9.), (0.,0.,0.,0.)]
