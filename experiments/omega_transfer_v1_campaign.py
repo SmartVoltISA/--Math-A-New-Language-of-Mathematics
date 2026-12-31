@@ -34,7 +34,7 @@ def fit(k,x,y):
 def rmse(k,coef,x,y):
     return float(np.sqrt(np.mean((design(k,x)@coef-y)**2)))
 
-def episode_data(rng, stream, t):
+def episode_data(rng,stream,t):
     families=["linear","quadratic","exponential","sine"]
     k=families[stream]
     if t<20:
@@ -49,7 +49,7 @@ def episode_data(rng, stream, t):
         lo,hi=-1.5,1.5
         phase="drift"
         actual=UNKNOWN if stream==3 else k
-    scale=(1.0 if t<20 else 1.7 if t<40 else 1.25)
+    scale=1.0 if t<20 else 1.7 if t<40 else 1.25
     p=(rng.uniform(.55,1.15)*scale,rng.uniform(-.35,.35),rng.uniform(-.2,.2))
     if t>=40 and stream==1:
         p=(p[0]*-1.4,p[1],p[2])
@@ -65,13 +65,12 @@ def aic_choice(x,y):
         e=max(np.mean((design(k,x)@c-y)**2),1e-9)
         p=design(k,x).shape[1]
         vals.append((n*np.log(e)+2*p+2*p*(p+1)/max(1,n-p-1),k,c))
-    vals.sort(key=lambda z:z[0])
-    return vals
+    return sorted(vals,key=lambda z:z[0])
 
 def run(seed):
     rng=np.random.default_rng(seed)
     out={k:[] for k in ["A_episode_induction","B_frozen_memory","C_revisable_memory"]}
-    diag={"C_correct_family":0,"C_abstain_unknown":0,"C_wrong_unknown_accept":0,
+    diag={"C_correct_known_family":0,"C_abstain_unknown":0,"C_wrong_unknown_accept":0,
           "C_detected_drift":0,"C_preserved_parameter_change":0,"transfer_trials":0,
           "unknown_trials":0,"known_trials":0}
     for stream in range(STREAMS):
@@ -85,8 +84,7 @@ def run(seed):
             ka,ca=ranked[0][1],ranked[0][2]
             ea=rmse(ka,ca,xv,yv)
             out["A_episode_induction"].append(ea)
-            if stored is None:
-                stored=ka
+            if stored is None: stored=ka
             cb=fit(stored,xt,yt)
             eb=rmse(stored,cb,xv,yv)
             out["B_frozen_memory"].append(eb)
@@ -95,30 +93,25 @@ def run(seed):
             ecand=rmse(ccand,ccoef,xv,yv)
             if ecand <= ea*1.08:
                 kc,coef,ec=ccand,ccoef,ecand
-                if phase=="drift" and actual==UNKNOWN and kc!=UNKNOWN:
-                    diag["C_wrong_unknown_accept"]+=1
             else:
                 kc,coef,ec=ka,ca,ea
-                if phase=="drift":
-                    diag["C_detected_drift"]+=1
+                if phase=="drift": diag["C_detected_drift"]+=1
                 if ec < ea*1.02:
                     stored=ka
                     validated=1
             if phase=="drift" and stream==3:
-                if ec > .16:
-                    diag["C_abstain_unknown"]+=1
-                else:
-                    diag["C_wrong_unknown_accept"]+=1
+                if ec > .16: diag["C_abstain_unknown"]+=1
+                else: diag["C_wrong_unknown_accept"]+=1
             out["C_revisable_memory"].append(ec)
             if actual==UNKNOWN: diag["unknown_trials"]+=1
-            else: diag["known_trials"]+=1
-            if kc==actual: diag["C_correct_family"]+=1
+            else:
+                diag["known_trials"]+=1
+                if kc==actual: diag["C_correct_known_family"]+=1
             if phase=="transfer": diag["transfer_trials"]+=1
             if phase=="drift" and actual!="cubic" and kc==actual:
                 diag["C_preserved_parameter_change"]+=1
             if phase=="train" and ea < .12:
-                if stored is None or validated==0:
-                    stored=ka
+                if stored is None or validated==0: stored=ka
                 validated+=1
     return out,diag
 
