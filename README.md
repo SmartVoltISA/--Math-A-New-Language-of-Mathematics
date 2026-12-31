@@ -452,3 +452,12 @@ A standard-library runner executes 17 finite checks covering metric/pseudometric
 - experiments/OMEGA_ZERO_GEOMETRY_TOPOLOGY_AUDIT_002.md
 
 Recorded local run: 17/17 PASS. This is a finite consistency audit, not a completeness proof or a new theorem.
+
+## Ω-ZERO Registry v0.1
+
+A typed registry prototype records 13 zero-condition classes. Each record declares its object, domain, operator/map, codomain zero or equality condition, reference, scope, invariants, admissible transformations and a counterexample. The standard-library runner validates the registry schema; this does not establish an exhaustive taxonomy or a universal zero operator.
+
+- [Registry runner](experiments/omega_zero_registry_v0_1.py)
+- [Registry specification and limits](experiments/OMEGA_ZERO_REGISTRY_V0_1.md)
+
+Recorded local schema validation: 13 records, PASS. Cross-class unification remains unproven.
