@@ -613,3 +613,11 @@ Adds a joint-observer rank/nullity criterion for 4D identifiability, least-squar
 - [Engine](experiments/omega_geometry_observer_v0_7.py)
 - [Specification, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_7.md)
 
+
+## Ω-GEOMETRY Observer v0.8 — stable reconstruction and conditioning
+
+Replaces normal-equation reconstruction with Householder QR least squares and adds singular-value/condition-number diagnostics. The local standard-library deterministic suite passed 31/31 checks. For the tested XYZ+XYW coordinate observer pair, the condition number is approximately 1.4142. The singular-value diagnostic is computed through AᵀA and is therefore not a substitute for direct SVD in ill-conditioned cases.
+
+- [Engine](experiments/omega_geometry_observer_v0_8.py)
+- [Specification, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_8.md)
+
