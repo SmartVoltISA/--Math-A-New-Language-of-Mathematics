@@ -621,3 +621,11 @@ Replaces normal-equation reconstruction with Householder QR least squares and ad
 - [Engine](experiments/omega_geometry_observer_v0_8.py)
 - [Specification, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_8.md)
 
+
+## Ω-GEOMETRY Observer v0.9 — near-dependence and noise amplification
+
+A controlled observer family remains full rank for every ε>0 while becoming increasingly ill-conditioned as ε approaches zero. With a fixed 10⁻⁶ perturbation in the weakly observed channel, the reconstruction error rises from 10⁻⁵ at ε=10⁻¹ to 1 at ε=10⁻⁶. At ε=0 the rank falls to 3 and W is unobservable. The standard-library runner contains 15 deterministic checks. This is a synthetic linear-algebra result; singular-value diagnostics via AᵀA have limits for extreme conditioning.
+
+- [Engine](experiments/omega_geometry_observer_v0_9.py)
+- [Specification, results and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_9.md)
+
