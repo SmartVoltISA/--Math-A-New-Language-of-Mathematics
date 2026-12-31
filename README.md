@@ -472,3 +472,11 @@ A finite deterministic audit compares selected bridges and non-equivalences acro
 - [Cross-class report and limitations](experiments/OMEGA_ZERO_CROSS_CLASS_TEST_001.md)
 
 Decision: retain typed distinctions. The tested bridges are standard mathematical relationships in declared examples; no universal Ω zero operator is established.
+
+
+## Ω-ZERO Transformation Composition Audit 001
+
+A 12-check finite deterministic audit tests typed zero-set inverse-image composition, injective versus singular maps, projection information loss, cancellation, path displacement, quotient equality and isometry preservation. The local runner passed 12/12. The result is a finite consistency audit, not a universal zero operator or physical law.
+
+- [Report](experiments/OMEGA_ZERO_TRANSFORMATION_COMPOSITION_001.md)
+- [Runner](experiments/omega_zero_transformation_composition_001.py)
