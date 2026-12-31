@@ -582,3 +582,11 @@ Adds interpolated segment-plane intersections, synchronized reconstruction from 
 
 - [Engine](experiments/omega_geometry_observer_v0_3.py)
 - [Specification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_3.md)
+
+
+## Ω-GEOMETRY Observer v0.4 — 4D-to-3D projections
+
+Adds four-dimensional point representations, coordinate projections XYZ/XYW/XZW/YZW, synchronized reconstruction and consistency checks, and orthographic projection onto arbitrary 3D hyperplanes in 4D. The local deterministic test suite passed 15/15 checks.
+
+- [Engine](experiments/omega_geometry_observer_v0_4.py)
+- [Specification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_4.md)
