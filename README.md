@@ -428,3 +428,17 @@ A 300-seed, 24-node synthetic network experiment tests whether a small bank of p
 ## Ω × PLEC Time / Possibility 005 — Dual-timescale reversible adaptation (2026-12-24)
 
 A 120-seed, 24-node synthetic stochastic network experiment (43,200 transitions) compares fixed baseline rules, single-timescale adaptation, fast and slow adaptive models, and a selector over baseline/fast/slow candidates using the preceding 12 transitions. The selector improves one-step classification error over single-timescale adaptation by 0.261 pp in the baseline phase, 0.987 pp in the changed phase, 1.371 pp on return to the prior regime, and 0.699 pp in a novel regime. It frequently selects the baseline model on return and the fast model in changed/novel phases, but does not fully restore baseline accuracy. This is a conventional model-selection ensemble with greater memory/compute, not a PLEC-specific or physical-law result. See [protocol](experiments/OMEGA_PLEC_TIME_POSSIBILITY_005_PROTOCOL.md), [report](experiments/OMEGA_PLEC_TIME_POSSIBILITY_005_REPORT.md), [runner](experiments/omega_plec_time_possibility_005.py), and [summary](experiments/omega_plec_time_possibility_005_summary.json). Raw CSV is retained as a separate experiment artifact with SHA-256 recorded in the report.
+
+
+## Ω-ZERO Classifier v0.1
+
+A typed prototype for calculating selected zero conditions without conflating distinct mathematical objects. It covers scalar function roots, zero vectors, zero matrices, balance cancellation and exact cycle closure. The generic zero-set schema is
+
+`Z_F = {x ∈ X | F(x) = 0_Y}`
+
+with finite count `N₀(F;X)=|Z_F|` when the zero set is finite and enumerable.
+
+- [Classifier implementation](experiments/omega_zero_classifier_v0_1.py)
+- [Specification, executed checks and limitations](experiments/OMEGA_ZERO_CLASSIFIER_V0_1.md)
+
+The development checks passed 11/11 examples. This is a finite implementation check, not a proof of completeness or a universal zero operator. The current abstraction is a typed zero-set schema; a universal Ω operator remains unproven.
