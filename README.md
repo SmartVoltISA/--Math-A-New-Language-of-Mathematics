@@ -504,3 +504,11 @@ A finite deterministic audit compares observer-relative zero, real-sum compensat
 
 - [Audit report](experiments/OMEGA_ZERO_WAVE_OBSERVER_BRIDGE_001.md)
 - [Python runner](experiments/omega_zero_wave_observer_bridge_001.py)
+
+
+## Ω-ZERO Wave Observer 002 — Multi-Wave / Multi-Observer Audit
+
+A finite deterministic complex-vector audit tests full multi-wave cancellation, component cancellation, observer-kernel zeros, phase cancellation in one channel, and joint versus redundant observers. The local runner passed 12/12 checks. It demonstrates that component/phase cancellation and observer-relative zero can coexist, while independent observers can expose a residual hidden from one observer. The shared typed zero-set schema remains a classification framework, not a single causal mechanism or quantum derivation.
+
+- [Audit report](experiments/OMEGA_ZERO_WAVE_OBSERVER_002.md)
+- [Python runner](experiments/omega_zero_wave_observer_002.py)
