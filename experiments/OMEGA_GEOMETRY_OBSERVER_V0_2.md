@@ -15,7 +15,7 @@ The current section operation selects sampled source points whose signed distanc
 Local/middle/global are parameter fractions of the sampled curve. They are not physical length scales or universal scale transformations.
 
 ## Test result
-15/15 deterministic tests pass: helix generation; basis normalization and orthogonality; coordinate-plane agreement; tilted projection; collision audit; plane membership; parallel offset; transverse intersection; three parameter windows; and invalid-input rejection.
+16/16 deterministic tests pass: helix generation; basis normalization and orthogonality; coordinate-plane agreement; tilted projection; collision audit; plane membership; parallel offset; transverse intersection; three parameter windows; and invalid-input rejection.
 
 ## Limitations
 - Sections are sampled-point intersections, not continuous segment-plane intersection reconstruction.
