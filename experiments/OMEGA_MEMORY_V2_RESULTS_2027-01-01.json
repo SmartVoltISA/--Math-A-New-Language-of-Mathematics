@@ -1,0 +1,82 @@
+{
+  "title": "OMEGA-MEMORY-V2",
+  "classification": "SYNTHETIC_CONTROLLED_BENCHMARK",
+  "seeds": [
+    20270111,
+    20270112,
+    20270113,
+    20270114,
+    20270115
+  ],
+  "episodes_per_seed": 180,
+  "total_episodes_per_variant": 900,
+  "calibration_points": 12,
+  "test_points": 32,
+  "noise_sigma": 0.035,
+  "memory_corruption": "periodic synthetic corruption of stored model and raw observations",
+  "summary": {
+    "A_current_only": {
+      "mean_rmse": 0.05388974675545198,
+      "median_rmse": 0.040974031881891484,
+      "p90_rmse": 0.0906904993879747,
+      "change_vs_A_pct": 0
+    },
+    "B_unfiltered_raw": {
+      "mean_rmse": 0.16907305860015936,
+      "median_rmse": 0.14064613459864783,
+      "p90_rmse": 0.30808857891990316,
+      "change_vs_A_pct": 213.73882562002277
+    },
+    "C_similarity_raw": {
+      "mean_rmse": 0.08524693415281724,
+      "median_rmse": 0.06400869409379537,
+      "p90_rmse": 0.15679007092648586,
+      "change_vs_A_pct": 58.18766887078177
+    },
+    "D_gated_structured": {
+      "mean_rmse": 0.05388974675545198,
+      "median_rmse": 0.040974031881891484,
+      "p90_rmse": 0.0906904993879747,
+      "change_vs_A_pct": 0
+    }
+  },
+  "per_seed": {
+    "20270111": {
+      "A_current_only": 0.05323306771671618,
+      "B_unfiltered_raw": 0.16850520410227499,
+      "C_similarity_raw": 0.08355545060270295,
+      "D_gated_structured": 0.05323306771671618
+    },
+    "20270112": {
+      "A_current_only": 0.05519024420663515,
+      "B_unfiltered_raw": 0.1716480579230574,
+      "C_similarity_raw": 0.08504821526507723,
+      "D_gated_structured": 0.05519024420663515
+    },
+    "20270113": {
+      "A_current_only": 0.052636768724287186,
+      "B_unfiltered_raw": 0.16705635390026086,
+      "C_similarity_raw": 0.08330253747167833,
+      "D_gated_structured": 0.052636768724287186
+    },
+    "20270114": {
+      "A_current_only": 0.05280722629176528,
+      "B_unfiltered_raw": 0.16345297996709812,
+      "C_similarity_raw": 0.08337254896619725,
+      "D_gated_structured": 0.05280722629176528
+    },
+    "20270115": {
+      "A_current_only": 0.05558142683785611,
+      "B_unfiltered_raw": 0.1747026971081055,
+      "C_similarity_raw": 0.09095591845843036,
+      "D_gated_structured": 0.05558142683785611
+    }
+  },
+  "limitations": [
+    "Synthetic known function families only.",
+    "Task family and regime labels are visible to retrieval.",
+    "Parameter drift and abrupt shifts are synthetic, not measured physical processes.",
+    "Calibration residual gating is not a guarantee against overfitting.",
+    "The test does not establish general intelligence or physical-law discovery."
+  ]
+}
