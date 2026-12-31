@@ -33,7 +33,7 @@ Seed 20270109; 200 eligible geometries; seven observers; independent Gaussian no
 | Four-fault cases falsely reported as isolated within model | 0/200 |
 | Four-fault cases classified model-inadequate | 54/200 |
 
-One clean case was not returned as a simple healthy result; the campaign records it as a non-healthy/abstaining or model-boundary decision. The exact status breakdown should be inspected before threshold calibration. Results are synthetic and are not real-world detection rates.
+Clean-data status breakdown from a separate replay of the same seeded clean sequence: 193/200 HEALTHY, 7/200 INSUFFICIENT_EVIDENCE, and 0 false fault isolations. The campaign summary's clean non-healthy counter is not used as a false-positive estimate. Results are synthetic and are not real-world detection rates.
 
 ## Active selection campaign
 Seed 88; 100 random starting geometries; 60 candidate observer orientations per geometry. Selecting the highest-ranked candidate increased the smallest singular value in 100/100 cases. Mean increase: 0.39749; minimum increase: 0.28913. This tests geometric conditioning only, not physical sensor reliability.
