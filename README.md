@@ -550,3 +550,11 @@ First integrated typed detection/qualification prototype. Supports exact and tol
 
 - [Engine](experiments/omega_zero_engine_v1.py)
 - [Specification and limits](experiments/OMEGA_ZERO_ENGINE_V1.md)
+
+
+## Ω-ZERO Engine v1.1 — automatic detection and multi-observer qualification
+
+The v1.1 prototype adds automatic detection over a finite documented input grammar, keeps competing candidate mechanisms, and compares observer-labelled outputs. It retains dimension/scale metadata without pretending to infer geometry or physical laws from labels. The local deterministic suite passed 19/19 checks.
+
+- [Engine](experiments/omega_zero_engine_v1_1.py)
+- [Specification, tests and limitations](experiments/OMEGA_ZERO_ENGINE_V1_1.md)
