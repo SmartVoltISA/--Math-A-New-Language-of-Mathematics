@@ -574,3 +574,11 @@ Adds orthonormal bases for arbitrary observation planes, orthographic projection
 
 - [Engine](experiments/omega_geometry_observer_v0_2.py)
 - [Specification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_2.md)
+
+
+## Ω-GEOMETRY Observer v0.3 — continuous cuts and synchronized reconstruction
+
+Adds interpolated segment-plane intersections, synchronized reconstruction from XY/XZ projections with YZ consistency checking, and explicit witnesses of single-projection ambiguity. The 16 deterministic self-tests are included in the runner. The report limits claims to piecewise-linear sampled curves and synchronized views.
+
+- [Engine](experiments/omega_geometry_observer_v0_3.py)
+- [Specification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_3.md)
