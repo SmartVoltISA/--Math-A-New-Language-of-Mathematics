@@ -1,0 +1,81 @@
+{
+  "title": "OMEGA-MEMORY-V1",
+  "classification": "SYNTHETIC_CONTROLLED_BENCHMARK_NOT_PHYSICAL_VALIDATION",
+  "seeds": [
+    20270101,
+    20270102,
+    20270103
+  ],
+  "episodes_per_seed": 180,
+  "calibration_points": 10,
+  "test_points": 24,
+  "noise_sigma": 0.035,
+  "summary": {
+    "A": {
+      "mean_rmse": 0.05415150172493207,
+      "median_rmse": 0.04130730147428368,
+      "p90_rmse": 0.09452273118487382
+    },
+    "B": {
+      "mean_rmse": 0.2420213204169912,
+      "median_rmse": 0.2243431671679575,
+      "p90_rmse": 0.42078456339880027,
+      "relative_change_vs_A_pct": 346.93371874775056
+    },
+    "C": {
+      "mean_rmse": 0.10453950383914676,
+      "median_rmse": 0.09369032696755905,
+      "p90_rmse": 0.18063843100314889,
+      "relative_change_vs_A_pct": 93.05005495538342
+    }
+  },
+  "per_seed": {
+    "20270101": {
+      "A": {
+        "mean_rmse": 0.054277577509706895,
+        "median_rmse": 0.04040886795728743
+      },
+      "B": {
+        "mean_rmse": 0.24146992641116352,
+        "median_rmse": 0.21837013610265188
+      },
+      "C": {
+        "mean_rmse": 0.10454176726047745,
+        "median_rmse": 0.09152435307950003
+      }
+    },
+    "20270102": {
+      "A": {
+        "mean_rmse": 0.053680442132843426,
+        "median_rmse": 0.04220271612674634
+      },
+      "B": {
+        "mean_rmse": 0.23859595268378875,
+        "median_rmse": 0.22490755989137037
+      },
+      "C": {
+        "mean_rmse": 0.1048093969992432,
+        "median_rmse": 0.09460646266403633
+      }
+    },
+    "20270103": {
+      "A": {
+        "mean_rmse": 0.05449648553224589,
+        "median_rmse": 0.04124299556875903
+      },
+      "B": {
+        "mean_rmse": 0.2459980821560214,
+        "median_rmse": 0.2267228001146549
+      },
+      "C": {
+        "mean_rmse": 0.10426734725771962,
+        "median_rmse": 0.09355855843395608
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic known families only",
+    "Task family and regime metadata are observable",
+    "No empirical or real-physics validation"
+  ]
+}
