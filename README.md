@@ -677,3 +677,11 @@ Adds explicit all-healthy and per-observer single-fault hypotheses. Each candida
 
 - [Engine](experiments/omega_geometry_observer_v1_5.py)
 - [Specification, results, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_5.md)
+
+
+## Ω-GEOMETRY Observer v1.6 — bounded multi-fault hypotheses and abstention
+
+Extends v1.5 with explicit healthy, single-fault and two-fault subset hypotheses. The detector scores retained observers only, requires rank-4 reconstruction, checks excluded observers with predictive Mahalanobis residuals, and abstains when evidence is insufficient. Five deterministic checks pass, including one- and two-fault isolation, rank-deficient abstention, and a shared state transition accepted as a new state. Across four seeded synthetic campaigns (1,350 eligible six-observer geometries), exact single-fault isolation was 79.56%, exact two-fault isolation 86.81%, clean false isolation 1.04%, and clean abstention 2.81%. These rates are specific to the declared synthetic distribution and are not physical sensor performance claims. Common-mode bias versus real state change remains unidentifiable from one simultaneous snapshot.
+
+- [Engine](experiments/omega_geometry_observer_v1_6.py)
+- [Specification, results, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_6.md)
