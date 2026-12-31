@@ -480,3 +480,11 @@ A 12-check finite deterministic audit tests typed zero-set inverse-image composi
 
 - [Report](experiments/OMEGA_ZERO_TRANSFORMATION_COMPOSITION_001.md)
 - [Runner](experiments/omega_zero_transformation_composition_001.py)
+
+
+## Ω-ZERO Observer Test 001
+
+A finite deterministic audit compares several observation maps on the same source configurations. It distinguishes source zero from observer-relative zero and tests when a family of observers can recover distinctions hidden by a single projection. The runner passes 13/13 checks. This is a finite consistency result, not a universal observer or physical-law claim.
+
+- [Report](experiments/OMEGA_ZERO_OBSERVER_TEST_001.md)
+- [Runner](experiments/omega_zero_observer_test_001.py)
