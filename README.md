@@ -496,3 +496,11 @@ A finite deterministic two-dimensional toy model compares unordered second-momen
 
 - [Audit report](experiments/OMEGA_INTERACTION_GEOMETRY_MEMORY_001.md)
 - [Python runner](experiments/omega_interaction_geometry_memory_001.py)
+
+
+## Ω-ZERO Wave / Observer Bridge 001
+
+A finite deterministic audit compares observer-relative zero, real-sum compensation and destructive cancellation of two complex amplitudes. It passed 10/10 local checks. The cases share the typed zero-set schema (Z_F=F^{-1}({0})), but their mechanisms remain distinct: projection kernel, additive cancellation and phase-dependent amplitude cancellation. This is a mathematical bridge, not a quantum-mechanical derivation or physical-law claim.
+
+- [Audit report](experiments/OMEGA_ZERO_WAVE_OBSERVER_BRIDGE_001.md)
+- [Python runner](experiments/omega_zero_wave_observer_bridge_001.py)
