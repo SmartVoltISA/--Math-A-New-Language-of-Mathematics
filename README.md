@@ -637,3 +637,11 @@ Adds ideal 3D hyperplane observers defined by normals in 4D and a deterministic 
 - [Engine](experiments/omega_geometry_observer_v1_0.py)
 - [Specification, results and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_0.md)
 
+
+## Ω-GEOMETRY Observer v1.1 — adaptive sequential observation
+
+Adds a greedy adaptive loop that repeatedly evaluates candidate 4D hyperplane observers, accepts a new observer only when it improves the combined condition number, and stops at a target, observer budget, or minimum relative gain. In the controlled near-parallel case, the condition number falls from 20.0748 to 1.72777 after adding normal (0,0,0,1), reaching target 2.0 in one step. The local standard-library suite passed 22/22 checks. Search is finite-grid and greedy; diagnostics via AᵀA are not direct SVD certification.
+
+- [Engine](experiments/omega_geometry_observer_v1_1.py)
+- [Specification, results and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_1.md)
+
