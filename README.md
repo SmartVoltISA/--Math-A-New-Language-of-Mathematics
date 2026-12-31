@@ -629,3 +629,11 @@ A controlled observer family remains full rank for every ε>0 while becoming inc
 - [Engine](experiments/omega_geometry_observer_v0_9.py)
 - [Specification, results and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_9.md)
 
+
+## Ω-GEOMETRY Observer v1.0 — geometry-aware observer placement
+
+Adds ideal 3D hyperplane observers defined by normals in 4D and a deterministic candidate-grid search for the next observer minimizing the stacked system's condition number. In a controlled near-parallel example, the condition number improves from 20.0748 to 1.72777 after adding the selected observer normal (0,0,0,1). The local standard-library runner passed 21/21 checks. This is a finite-grid numerical design result, not a continuous global optimum or physical sensor validation.
+
+- [Engine](experiments/omega_geometry_observer_v1_0.py)
+- [Specification, results and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_0.md)
+
