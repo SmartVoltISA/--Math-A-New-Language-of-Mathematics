@@ -535,3 +535,10 @@ A finite exact audit studies nonlinear observer collisions, zero preimages and d
 - Runner: [`experiments/omega_zero_stability_observer_001.py`](./experiments/omega_zero_stability_observer_001.py)
 - Report: [`experiments/OMEGA_ZERO_STABILITY_OBSERVER_001.md`](./experiments/OMEGA_ZERO_STABILITY_OBSERVER_001.md)
 - Scope: injectivity versus stable reconstruction under measurement noise; lower-Lipschitz bound.
+
+
+## Ω-ZERO Multi-Observer Stability 001
+
+- Runner: [`experiments/omega_zero_multi_observer_stability_001.py`](./experiments/omega_zero_multi_observer_stability_001.py)
+- Report: [`experiments/OMEGA_ZERO_MULTI_OBSERVER_STABILITY_001.md`](./experiments/OMEGA_ZERO_MULTI_OBSERVER_STABILITY_001.md)
+- Scope: complementary versus redundant observers; combined identifiability and stability.
