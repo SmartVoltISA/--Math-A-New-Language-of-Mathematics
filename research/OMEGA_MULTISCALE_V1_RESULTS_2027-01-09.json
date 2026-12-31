@@ -1,0 +1,63 @@
+{
+  "version": "Ω-MULTISCALE v1.1",
+  "date": "2027-01-09",
+  "status": "SYNTHETIC_SCALE_OPERATOR_TEST",
+  "design": {
+    "nodes": 256,
+    "superregions": 4,
+    "regions": 16,
+    "nodes_per_region": 16,
+    "pairs_per_scale": 1200,
+    "scale_specific_negative_controls": true,
+    "hierarchy": [
+      "ELEMENT",
+      "LOCAL",
+      "REGIONAL",
+      "GLOBAL"
+    ],
+    "operators": [
+      "Ω-L",
+      "Ω-R",
+      "Ω-G",
+      "Ω-Bridge"
+    ]
+  },
+  "scale_detection": [
+    {
+      "scale": "LOCAL",
+      "threshold": 0.3733402961793973,
+      "recall": 0.9966666666666667,
+      "false_positive_rate": 0,
+      "precision": 1
+    },
+    {
+      "scale": "REGIONAL",
+      "threshold": 0.23633325020352425,
+      "recall": 0.7583333333333333,
+      "false_positive_rate": 0,
+      "precision": 1
+    },
+    {
+      "scale": "GLOBAL",
+      "threshold": 0.5,
+      "recall": 1,
+      "false_positive_rate": 0,
+      "precision": 1
+    }
+  ],
+  "bridge_nesting": {
+    "local_to_region": 1,
+    "regional_to_superregion": 1,
+    "global_cross_superregion": 1
+  },
+  "negative_control": {
+    "shuffled_hierarchy_local_tpr": 0.058333333333333334,
+    "shuffled_hierarchy_local_fpr": 0.0025
+  },
+  "limitations": [
+    "Synthetic hierarchy labels and geometric embedding are supplied by the generator.",
+    "Not unsupervised hierarchy discovery.",
+    "Bridge checks nesting, not emergence or causal influence.",
+    "No empirical validation."
+  ]
+}
