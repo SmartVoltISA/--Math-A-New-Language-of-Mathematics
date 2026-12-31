@@ -520,3 +520,11 @@ A finite exact audit formalizes the sum-map kernel and joint-observer kernel for
 
 - [Audit report](experiments/OMEGA_ZERO_GENERAL_OBSERVER_001.md)
 - [Python runner](experiments/omega_zero_general_observer_001.py)
+
+
+## Ω-ZERO Nonlinear Observer 001
+
+A finite exact audit studies nonlinear observer collisions, zero preimages and domain-restricted recoverability. For an arbitrary observer (P^*:D\to W), exact recovery on (D) is equivalent to injectivity, or equivalently every output fibre contains at most one state. The runner passed 12/12 exact checks. This generalizes the linear kernel criterion conceptually, but is a standard injectivity characterization, not a new theorem; noisy/stable inversion remains a separate question.
+
+- [Audit report](experiments/OMEGA_ZERO_NONLINEAR_OBSERVER_001.md)
+- [Python runner](experiments/omega_zero_nonlinear_observer_001.py)
