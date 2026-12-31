@@ -661,3 +661,11 @@ Extends observer noise from one scalar variance to a full positive-definite 3×3
 
 - [Engine](experiments/omega_geometry_observer_v1_3.py)
 - [Specification, results, verification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_3.md)
+
+
+## Ω-GEOMETRY Observer v1.4 — active information and fault diagnostics
+
+Adds active observer selection by posterior-covariance reduction per cost, leave-one-out predictive Mahalanobis contradiction checks, covariance inflation for flagged observations, and single-observer failure audits. In the controlled design, three observers were added within total cost 4; the final condition number was 1.41421 and posterior covariance trace 0.10250. The design remained rank 4 after any one observer was removed. A seeded 20,000-trial Monte Carlo run gave 1.7336% relative difference between empirical and predicted covariance. Local deterministic suite: 31/31 PASS. Contradiction flags can spread when one bad measurement contaminates leave-one-out estimates; covariance inflation is heuristic, not reliable fault isolation. No physical validation is claimed.
+
+- [Engine](experiments/omega_geometry_observer_v1_4.py)
+- [Specification, results, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_4.md)
