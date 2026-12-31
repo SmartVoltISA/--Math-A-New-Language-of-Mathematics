@@ -590,3 +590,11 @@ Adds four-dimensional point representations, coordinate projections XYZ/XYW/XZW/
 
 - [Engine](experiments/omega_geometry_observer_v0_4.py)
 - [Specification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_4.md)
+
+
+## Ω-GEOMETRY Observer v0.5 — 4D rotations and invariant audit
+
+Adds coordinate-plane rotations in 4D, inverse-rotation checks, norm and pairwise-distance invariants, XYZ projection-change measurement, and local/middle/global parameter windows. The 16 deterministic tests passed locally.
+
+- [Engine](experiments/omega_geometry_observer_v0_5.py)
+- [Specification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_5.md)
