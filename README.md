@@ -512,3 +512,11 @@ A finite deterministic complex-vector audit tests full multi-wave cancellation, 
 
 - [Audit report](experiments/OMEGA_ZERO_WAVE_OBSERVER_002.md)
 - [Python runner](experiments/omega_zero_wave_observer_002.py)
+
+
+## Ω-ZERO General Observer Theorem 001
+
+A finite exact audit formalizes the sum-map kernel and joint-observer kernel for arbitrary finite numbers of contributions and linear observers. The general recoverability criterion is that the joint observer is injective: on the full space, its kernel is trivial (equivalently, its matrix has full column rank); on a declared attainable subspace (U), the exact condition is (U\cap\ker(P^*)=\{0\}). The runner's 12 representative exact checks passed locally. This is standard linear algebra under stated assumptions, not a new theorem or physical-law claim.
+
+- [Audit report](experiments/OMEGA_ZERO_GENERAL_OBSERVER_001.md)
+- [Python runner](experiments/omega_zero_general_observer_001.py)
