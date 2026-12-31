@@ -1,0 +1,32 @@
+{
+  "version": "Ω-MULTISCALE v2.0",
+  "date": "2027-01-10",
+  "status": "SYNTHETIC_PARTIAL_SUCCESS",
+  "objective": "Infer nested local regions and superregions from an unlabelled graph, without supplying node coordinates or membership labels to the algorithm.",
+  "algorithm": {
+    "input": "256x256 unlabelled adjacency matrix only",
+    "method": "Top-down spectral clustering: first partition nodes into 4 candidate superregions; then independently partition each inferred superregion into 4 candidate regions.",
+    "known_to_algorithm": ["number of superregions=4", "regions per superregion=4"],
+    "hidden_evaluation_only": ["true region labels", "true superregion labels"],
+    "metrics": "Adjusted Rand Index (ARI)"
+  },
+  "diagnostic_regime": {
+    "description": "Initial weak-contrast graph regime; local/regional/global expected degree contributions were too similar, making hierarchy poorly identifiable.",
+    "mean_ARI": {"local": 0.2547408864, "super": 0.4724469342}
+  },
+  "corrected_regimes": {
+    "0": {"params": {"p_local": 0.50, "p_regional": 0.06, "p_global": 0.005, "flip_noise": 0.01, "edge_deletion": 0.05}, "local_ARI_mean": 0.9688601115, "local_ARI_sd": 0.0154299048, "super_ARI_mean": 0.9958168440, "super_ARI_sd": 0.0051232988},
+    "1": {"params": {"p_local": 0.42, "p_regional": 0.07, "p_global": 0.008, "flip_noise": 0.02, "edge_deletion": 0.10}, "local_ARI_mean": 0.7839398156, "local_ARI_sd": 0.0390775944, "super_ARI_mean": 0.9571040684, "super_ARI_sd": 0.0272186156},
+    "2": {"params": {"p_local": 0.34, "p_regional": 0.08, "p_global": 0.010, "flip_noise": 0.04, "edge_deletion": 0.20}, "local_ARI_mean": 0.3095613106, "local_ARI_sd": 0.0342647824, "super_ARI_mean": 0.7025060230, "super_ARI_sd": 0.0693343704},
+    "3": {"params": {"p_local": 0.28, "p_regional": 0.08, "p_global": 0.015, "flip_noise": 0.06, "edge_deletion": 0.30}, "local_ARI_mean": 0.0947007105, "local_ARI_sd": 0.0199944123, "super_ARI_mean": 0.2002066628, "super_ARI_sd": 0.0736986934}
+  },
+  "replicates_per_regime": 20,
+  "n_graphs": 80,
+  "limitations": [
+    "The number of hierarchy levels and cluster counts are supplied; they are not inferred.",
+    "The generator is a planted hierarchical stochastic block model; real systems may have overlapping, non-tree, or changing structures.",
+    "Performance depends strongly on separation between within-region, within-superregion, and cross-superregion edge probabilities.",
+    "ARI measures partition recovery only, not causal influence, temporal emergence, or whether a discovered hierarchy is meaningful in a physical system.",
+    "No empirical data have been tested."
+  ]
+}
