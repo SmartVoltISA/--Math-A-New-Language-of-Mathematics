@@ -14,15 +14,15 @@ Can a held-out improvement from an interaction model identify a genuine relation
 - Models compared on held-out data: additive polynomial terms in x and z versus a joint degree-3 polynomial model.
 
 ## Results
-- Known additive false-positive rate: **1.69%**.
-- Interaction recall: **39.51%**.
-- By correlation: rho=0: FPR 1.50%, recall 50.37%; rho=.4: FPR .50%, recall 51.19%; rho=.8: FPR 3.50%, recall 41.22%; rho=.95: FPR 1.25%, recall 15.25%.
-- By family: product 81.51%; sin_tanh 42.84%; localized 4.04%; threshold 18.49%; cross_rational 41.15%; oscillatory 14.84%; double_interaction 73.70%.
-- By amplitude: 0.10 → 27.85%; 0.20 → 40.35%; 0.35 → 50.33%.
-- By sample size: N=120 → 36.68%; N=240 → 42.34%.
+- Known additive false-positive rate: **1.75%**.
+- Interaction recall: **33.67%**.
+- By correlation: rho=0: FPR 2.00%, recall 49.03%; rho=.4: FPR .75%, recall 41.29%; rho=.8: FPR 2.00%, recall 32.89%; rho=.95: FPR 2.25%, recall 11.46%.
+- By family: product 77.86%; sin_tanh 31.90%; localized 1.69%; threshold 11.59%; cross_rational 36.59%; oscillatory 6.25%; double_interaction 69.79%.
+- By amplitude: 0.10 → 20.26%; 0.20 → 34.49%; 0.35 → 46.26%.
+- By sample size: N=120 → 30.43%; N=240 → 36.90%.
 
 ## Interpretation
-The detector is evaluated against additive controls at matching correlation levels. Therefore a high false-positive rate would expose correlation confounding rather than be hidden by a single global threshold. Recall is not universal: it depends on interaction form, amplitude, noise and available independent variation. When x and z are strongly correlated, the data may not contain enough independent variation to identify their joint effect reliably.
+The detector is evaluated against additive controls at matching correlation levels. False-positive rate remains low, but detection recall falls as correlation rises. Recall is also strongly dependent on interaction form and amplitude. In particular, localized and oscillatory interactions are poorly detected by this degree-3 polynomial comparison. At rho=.95, the available independent variation is limited and the interaction becomes difficult to identify.
 
 ## Status
 **PARTIAL_SUCCESS** — synthetic benchmark only; not an empirical or universal interaction detector.
