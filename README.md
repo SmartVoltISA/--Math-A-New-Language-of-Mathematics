@@ -566,3 +566,11 @@ A sampled circular helix is projected onto XY, XZ, and YZ planes. The prototype 
 
 - [Engine](experiments/omega_geometry_observer_v0_1.py)
 - [Specification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_1.md)
+
+
+## Ω-GEOMETRY Observer v0.2 — arbitrary planes and scale windows
+
+Adds orthonormal bases for arbitrary observation planes, orthographic projection, sampled plane sections, and parameter-window comparisons labelled local/middle/global. The 16 deterministic tests passed. The report explicitly limits scale labels to parameter windows and sections to sampled points.
+
+- [Engine](experiments/omega_geometry_observer_v0_2.py)
+- [Specification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_2.md)
