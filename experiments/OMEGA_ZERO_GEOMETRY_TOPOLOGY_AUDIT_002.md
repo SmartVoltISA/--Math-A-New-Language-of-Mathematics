@@ -1,8 +1,8 @@
 # Ω-ZERO v0.2 — Geometry, Topology and Transformation Audit
 
-**Evidence class:** Executed finite mathematical consistency audit.  
-**Recorded local result:** 17/17 checks passed.  
-**Scope:** Explicit finite examples; not a universal zero theory.
+**Evidence class:** executed finite mathematical consistency audit.  
+**Recorded result:** 17/17 checks passed.  
+**Scope:** explicit finite examples; not a universal zero theory.
 
 ## Objective
 
@@ -12,7 +12,7 @@ Extend Ω-ZERO v0.1 to geometric and topological zero claims and examine which p
 
 For a declared map F:X→Y with designated zero 0_Y:
 
-Z_F = {x ∈ X | F(x) = 0_Y} = F⁻¹({0_Y}).
+`Z_F = {x ∈ X | F(x) = 0_Y} = F⁻¹({0_Y})`.
 
 The set depends on the map, codomain and domain. It is not a universal collection of all zeros.
 
@@ -20,25 +20,29 @@ The set depends on the map, codomain and domain. It is not a universal collectio
 
 | # | Check | Result | Meaning |
 |---:|---|---|---|
-| 1 | Metric zero identity | PASS | Euclidean distance zero for equal points |
+| 1 | Metric zero identity | PASS | Euclidean distance zero for equal points and positive for the tested unequal pair |
 | 2 | Pseudometric zero on distinct points | PASS | Projection identifies distinct original points |
 | 3 | Translation invariance | PASS | Common translation preserves displacement |
-| 4 | Scaling | PASS | Squared distance scales by s² |
+| 4 | Scaling | PASS | Squared distance scales by s² for s=3 |
 | 5 | Singular projection | PASS | Nonzero vector can map to zero |
 | 6 | Reflection | PASS | Signed area changes sign; unsigned area is preserved |
 | 7 | Degenerate polygon | PASS | Collinear vertices give zero area |
-| 8 | Zero displacement / nonzero path | PASS | Zero resultant coexists with positive path length |
-| 9 | Nonzero chain / zero boundary | PASS | Nonzero triangle chain has zero incidence boundary |
+| 8 | Zero displacement / nonzero path | PASS | Zero resultant coexists with positive path length (6) |
+| 9 | Nonzero chain / zero boundary | PASS | Nonzero triangle 1-cycle has zero boundary |
 | 10 | Cycle rank / cut size | PASS | Triangle cycle rank is 1; one-vertex cut size is 2 |
-| 11 | Nonempty cycle / empty path | PASS | Three-edge cycle is not an empty path |
+| 11 | Nonempty cycle / empty path | PASS | Closed three-vertex path is nonempty |
 | 12 | Projection collapse | PASS | Projection identifies distinct points from a nonzero-area square |
 | 13 | Invertible map | PASS | Tested determinant-one map preserves distinction |
-| 14 | Zero determinant | PASS | Tested matrix is singular |
-| 15 | Nonzero kernel input | PASS | Nonzero input maps to zero under projection |
+| 14 | Zero determinant | PASS | Tested 2×2 matrix has determinant zero and is singular |
+| 15 | Nonzero kernel input | PASS | Nonzero vector (1,−1) maps to zero under the tested linear map |
 | 16 | Cancellation | PASS | Zero resultant coexists with positive total absolute contribution |
 | 17 | Zero scaling | PASS | Zero map collapses distinct points and is not invertible |
 
-The runner is experiments/omega_zero_geometry_topology_audit_002.py. It uses only the Python standard library.
+Runner: `experiments/omega_zero_geometry_topology_audit_002.py`. It uses only the Python standard library. Run from repository root:
+
+```bash
+python experiments/omega_zero_geometry_topology_audit_002.py
+```
 
 ## Main distinctions
 
@@ -81,6 +85,6 @@ An invariance claim must name the object, transformation class and property bein
 
 ## Limits
 
-This audit does not cover all metric spaces, topologies, measure theory, curvature, homology, probability, logic or algebraic structures. Finite examples are not a completeness proof.
+This audit does not cover all metric spaces, topologies, measure theory, curvature, homology, probability, logic or algebraic structures. Finite examples are not a completeness proof. The checks are deterministic examples, not randomized experiments or empirical physical measurements.
 
-**Promotion:** No new primitive, theorem, universal law or physical claim.
+**Promotion:** no new primitive, theorem, universal law or physical claim.
