@@ -669,3 +669,11 @@ Adds active observer selection by posterior-covariance reduction per cost, leave
 
 - [Engine](experiments/omega_geometry_observer_v1_4.py)
 - [Specification, results, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_4.md)
+
+
+## Ω-GEOMETRY Observer v1.5 — single-fault hypotheses and robust reconstruction
+
+Adds explicit all-healthy and per-observer single-fault hypotheses. Each candidate fault is excluded from the GLS state estimate; predictive Mahalanobis residuals and a score margin determine whether isolation is justified. In a controlled four-observer test, the injected corruption at observer index 2 was correctly isolated; robust reconstruction recovered the known state to about 1.37×10⁻¹⁵. The four-observer design remained rank 4 after any one observer was removed. A seeded 20,000-trial Monte Carlo run gave 2.2593% relative difference between empirical and predicted covariance. Local deterministic suite: 14/14 PASS. The detector assumes at most one faulty observer and known covariance; multiple faults, real sensor faults and calibrated false-positive/negative rates remain unvalidated.
+
+- [Engine](experiments/omega_geometry_observer_v1_5.py)
+- [Specification, results, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_5.md)
