@@ -13,9 +13,9 @@
     "C_revisable_memory": {"mean_rmse": 0.06641310275481808, "median_rmse": 0.045995341697704806, "p90_rmse": 0.11458341069028156, "change_vs_A_pct": -13.70695693380865}
   },
   "diagnostics": {
-    "C_correct_family": 633,
+    "C_correct_known_family": 633,
     "C_abstain_unknown": 17,
-    "C_wrong_unknown_accept": 83,
+    "C_wrong_unknown_accept": 33,
     "C_detected_drift": 10,
     "C_preserved_parameter_change": 91,
     "transfer_trials": 400,
