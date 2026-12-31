@@ -488,3 +488,11 @@ A finite deterministic audit compares several observation maps on the same sourc
 
 - [Report](experiments/OMEGA_ZERO_OBSERVER_TEST_001.md)
 - [Runner](experiments/omega_zero_observer_test_001.py)
+
+
+## Ω Interaction Geometry Memory Audit 001
+
+A finite deterministic two-dimensional toy model compares unordered second-moment geometry memory with directed transition memory. The runner checks order invariance, chronology sensitivity, response dependence, and observer-relative zero on a nonzero response. The stored runner passes 8/8 checks. This is an algebraic consistency demonstration; memory influence is explicitly built into the response map and does not establish autonomous memory formation, predictive advantage or a physical law.
+
+- [Audit report](experiments/OMEGA_INTERACTION_GEOMETRY_MEMORY_001.md)
+- [Python runner](experiments/omega_interaction_geometry_memory_001.py)
