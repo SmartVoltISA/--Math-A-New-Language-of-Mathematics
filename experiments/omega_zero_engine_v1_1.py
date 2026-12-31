@@ -72,7 +72,7 @@ def analyze_auto(data: dict[str,Any], tolerance: float=0.0):
         test("residual_zero",z,f"residual={data['residual']}; tolerance={tol}",_candidate("residual_zero","PROVEN_FROM_INPUT","Residual is zero under the declared tolerance."))
     context={"dimension":data.get("dimension","unspecified"),"scale":data.get("scale","unspecified"),"observer":data.get("observer","unspecified"),"scope":data.get("scope","unspecified")}
     if found:
-        types={x['candidate_type'] for x in found}; overall="CLASSIFIED" if len(types)==1 else "AMBIGUOUS"
+        independent={x['candidate_type'] for x in found if x.get("relation") != "implied_by_zero_matrix"}; overall="CLASSIFIED" if len(independent)==1 else "AMBIGUOUS"
     elif tested: overall="NO_ZERO_DETECTED"
     else: overall="INSUFFICIENT_EVIDENCE"
     return {"engine":"OMEGA-ZERO-ENGINE","version":"1.1","overall_status":overall,"context":context,"candidates":found,"tested_mechanisms":tested,"tolerance":tol,"limitations":["Automatic inference is restricted to the documented finite input grammar.","Dimension and scale labels are metadata; this engine does not infer physical dimension or scale transformations.","A detected algebraic property does not establish a physical law.","Floating-point determinant evaluation is numerical, not an exact certificate."]}
@@ -113,7 +113,7 @@ def _tests():
     ck("observer disagreement",compare_observers([{"observer":"A","state":"x","output":1},{"observer":"B","state":"x","output":2}])['status']=="CONTRADICTORY")
     ck("observer agreement",compare_observers([{"observer":"A","state":"x","output":1},{"observer":"B","state":"x","output":1}])['status']=="SUPPORTED_BY_INPUT")
     ck("no unsupported inference",analyze_auto({"dimension":"4D","scale":"global"})['overall_status']=="INSUFFICIENT_EVIDENCE")
-    ck("multiple candidates preserved",analyze_auto({"matrix":[[0,0],[0,0]]})['overall_status']=="AMBIGUOUS")
+    ck("implied candidate is not false ambiguity",analyze_auto({"matrix":[[0,0],[0,0]]})['overall_status']=="CLASSIFIED" and len(analyze_auto({"matrix":[[0,0],[0,0]]})['candidates'])==2)
     return checks
 
 if __name__=='__main__':
