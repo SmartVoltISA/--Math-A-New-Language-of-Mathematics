@@ -558,3 +558,11 @@ The v1.1 prototype adds automatic detection over a finite documented input gramm
 
 - [Engine](experiments/omega_zero_engine_v1_1.py)
 - [Specification, tests and limitations](experiments/OMEGA_ZERO_ENGINE_V1_1.md)
+
+
+## Ω-GEOMETRY Observer v0.1 — multi-plane projection audit
+
+A sampled circular helix is projected onto XY, XZ, and YZ planes. The prototype preserves shared parameter correspondence and distinguishes a discarded coordinate from actual collisions on the sampled curve. Local deterministic suite: 13/13 PASS.
+
+- [Engine](experiments/omega_geometry_observer_v0_1.py)
+- [Specification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_1.md)
