@@ -442,3 +442,13 @@ with finite count `N₀(F;X)=|Z_F|` when the zero set is finite and enumerable.
 - [Specification, executed checks and limitations](experiments/OMEGA_ZERO_CLASSIFIER_V0_1.md)
 
 The development checks passed 11/11 examples. This is a finite implementation check, not a proof of completeness or a universal zero operator. The current abstraction is a typed zero-set schema; a universal Ω operator remains unproven.
+
+
+## Ω-ZERO v0.2 — Geometry, Topology and Transformation Audit
+
+A standard-library runner executes 17 finite checks covering metric/pseudometric zero, translation, scaling, reflection, degenerate area, path displacement, chain boundary, graph cycle versus cut, projection collapse, singular maps and cancellation. The report records the distinctions and limits; no universal operator is claimed.
+
+- experiments/omega_zero_geometry_topology_audit_002.py
+- experiments/OMEGA_ZERO_GEOMETRY_TOPOLOGY_AUDIT_002.md
+
+Recorded local run: 17/17 PASS. This is a finite consistency audit, not a completeness proof or a new theorem.
