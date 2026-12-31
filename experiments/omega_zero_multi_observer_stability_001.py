@@ -30,8 +30,9 @@ def main():
     eps=F(1,10000)
     weak_rows=[(F(1),F(0)),(F(1),eps)]
     augmented_rows=weak_rows+[(F(0),F(1))]
-    check("each scalar channel alone is non-injective on R2",
-          all(len({sum(a*b for a,b in zip(row,(F(x),F(y)))) for x in range(-2,3) for y in range(-2,3)})<25 for row in weak_rows))
+    check("each scalar channel has an explicit nonzero kernel direction",
+          observe([weak_rows[0]],(F(0),F(1)))==(F(0),) and
+          observe([weak_rows[1]],(-eps,F(1)))==(F(0),))
     check("near-parallel pair is injective when stacked (nonzero determinant)",
           (weak_rows[0][0]*weak_rows[1][1]-weak_rows[0][1]*weak_rows[1][0])==eps)
     check("near-parallel pair has weak direction with small output",
