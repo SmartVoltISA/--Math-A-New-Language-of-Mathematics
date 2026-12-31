@@ -37,7 +37,7 @@ Add (P_3(x,y)=y). The augmented stack contains the identity pair ((x,y)), so its
 Five copies of (P_x) still cannot distinguish ((2,0)) from ((2,99)). Repeating the same measurement does not remove its nullspace. It may reduce independent random noise under a statistical model, but it does not add a missing measurement direction.
 
 ## Results
-The runner performs **13/13 finite checks**:
+The runner performs **12/12 finite checks**:
 - individual observer null directions;
 - exact reconstruction and distance preservation by complementary x/y channels;
 - rank/injectivity and weak direction for near-parallel channels;
