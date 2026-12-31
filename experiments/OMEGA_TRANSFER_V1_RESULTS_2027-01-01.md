@@ -26,9 +26,9 @@ Can remembered structure transfer to a wider input range, survive parameter chan
 | C_revisable_memory | 0.06641 | 0.04600 | 0.11458 | -13.71% |
 
 ## Diagnostics
-- C_correct_family: 633
-- C_abstain_unknown: 17
-- C_wrong_unknown_accept: 83
+- C_correct_known_family: 633 / 950 known-family episodes
+- C_abstain_unknown: 17 / 50 unknown-family episodes
+- C_wrong_unknown_accept: 33 / 50 unknown-family episodes
 - C_detected_drift: 10
 - C_preserved_parameter_change: 91
 - transfer_trials: 400
@@ -65,4 +65,4 @@ Can remembered structure transfer to a wider input range, survive parameter chan
 - Synthetic results do not establish real-world or physical-law transfer.
 
 ## Interpretation
-Memory is useful only if its structural prior transfers better than fresh induction and remains revisable under drift. This benchmark is intentionally synthetic and the memory mechanism is a baseline. The results must not be interpreted as evidence that Ω has discovered physical laws.
+Memory is useful only if its structural prior transfers better than fresh induction and remains revisable under drift. The revisable-memory baseline has lower aggregate RMSE here, but it still accepts the unknown family in 33 of 50 cases. This is not a robust unknown-law detector. Results must not be interpreted as evidence that Ω has discovered physical laws.
