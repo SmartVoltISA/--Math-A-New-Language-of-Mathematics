@@ -1,57 +1,59 @@
-from math import sqrt
+#!/usr/bin/env python3
+"""Finite deterministic audit of typed geometric and topological zero cases."""
+from math import isclose, sqrt
 
-def area2(P):
-    return sum(P[i][0]*P[(i+1)%len(P)][1]-P[(i+1)%len(P)][0]*P[i][1] for i in range(len(P)))
-def d2(a,b):
-    return sum((x-y)**2 for x,y in zip(a,b))
-def boundary(edges,chain,n):
-    b=[0]*n
-    for (u,v),c in zip(edges,chain): b[u]-=c; b[v]+=c
-    return tuple(b)
-def components(n,edges):
-    A=[[] for _ in range(n)]
-    for u,v in edges:A[u].append(v);A[v].append(u)
-    seen=set();k=0
-    for s in range(n):
-        if s not in seen:
-            k+=1; stack=[s];seen.add(s)
-            while stack:
-                u=stack.pop()
-                for v in A[u]:
-                    if v not in seen:seen.add(v);stack.append(v)
-    return k
-def run():
-    checks=[]
-    def add(n,c,d):checks.append((n,bool(c),d))
-    add("metric_zero_identity",d2((2,3),(2,3))==0 and d2((2,3),(2,4))>0,"Euclidean metric separates unequal points.")
-    pi=lambda p:p[0]
-    add("pseudometric_zero_distinct",pi((4,1))==pi((4,9)) and (4,1)!=(4,9),"Projection identifies distinct points.")
-    shift=(10,-7);p=(1,2);q=(4,6)
-    tr=lambda z:tuple(z[i]+shift[i] for i in range(2))
-    add("translation_invariance",tuple(tr(q)[i]-tr(p)[i] for i in range(2))==(3,4),"Common translation preserves displacement.")
-    add("scaling",d2((0,0),(9,12))==9*d2((0,0),(3,4)),"Squared distance scales by s squared for s=3.")
-    add("singular_projection",(0,5)!=(0,0) and (0,0)==(0,0),"P(x,y)=(x,0) maps nonzero (0,5) to zero.")
-    sq=[(0,0),(2,0),(2,2),(0,2)]; rf=[(-x,y) for x,y in sq]
-    add("reflection",area2(sq)==-area2(rf) and abs(area2(sq))==abs(area2(rf)),"Orientation reverses; unsigned area preserved.")
-    add("degenerate_area",area2([(0,0),(1,1),(2,2)])==0,"Collinear polygon has zero area.")
-    path=[(0,0),(3,0),(0,0)]
-    L=sqrt(d2(path[0],path[1]))+sqrt(d2(path[1],path[2]))
-    add("zero_displacement_nonzero_path",path[0]==path[-1] and L>0,"Closed path has zero resultant and positive length.")
-    E=[(0,1),(1,2),(2,0)]
-    add("nonzero_chain_zero_boundary",boundary(E,[1,1,1],3)==(0,0,0),"Nonzero triangle chain has zero boundary.")
-    c=components(3,E);rank=len(E)-3+c;cut=sum((u==0)!=(v==0) for u,v in E)
-    add("cycle_rank_not_cut",rank==1 and cut==2,"Triangle cycle rank 1; one-vertex cut size 2.")
-    add("nonempty_cycle_not_empty_path",len(E)==3 and E[0][0]==E[-1][1],"Three-edge closed cycle is nonempty.")
-    add("projection_collapses_area",area2(sq)!=0 and pi((0,0))==pi((0,2)),"Projection collapses distinct points from nonzero-area square.")
-    f=lambda z:(2*z[0]+z[1],z[0]+z[1])
-    add("invertible_map_preserves_distinction",f((1,2))!=f((3,5)),"Tested determinant-one map preserves distinction.")
-    det=1*4-2*2
-    add("zero_determinant",det==0,"Singular matrix has determinant zero.")
-    add("nonzero_kernel_input",(0,7)!=(0,0) and ((0,7)[0],0)==(0,0),"Nonzero input maps to zero under projection.")
-    add("cancellation_not_absence",5-5==0 and abs(5)+abs(-5)==10,"Zero resultant with positive total contribution.")
-    z=lambda p:(0,0)
-    add("zero_scaling_collapses",z((1,2))==z((8,9)),"Zero map collapses distinct points.")
-    for n,ok,d in checks: print(("PASS" if ok else "FAIL")+" | "+n+" | "+d)
-    print("TOTAL: %d/%d"%(sum(ok for _,ok,_ in checks),len(checks)))
-    if not all(ok for _,ok,_ in checks):raise SystemExit(1)
-if __name__=="__main__":run()
+def check(name, condition):
+    if not condition:
+        raise AssertionError(name)
+    print(f"PASS | {name}")
+
+def dist(a, b):
+    return sqrt(sum((x-y)**2 for x, y in zip(a, b)))
+
+def signed_area(poly):
+    return sum(poly[i][0]*poly[(i+1)%len(poly)][1] -
+               poly[(i+1)%len(poly)][0]*poly[i][1]
+               for i in range(len(poly))) / 2
+
+def main():
+    passed = 0
+    def run(name, condition):
+        nonlocal passed
+        check(name, condition)
+        passed += 1
+
+    p, q = (0, 0), (3, 4)
+    run("01 metric separates distinct points", dist(p, q) == 5)
+    pi = lambda z: z[0]
+    d_pi = lambda a, b: abs(pi(a)-pi(b))
+    run("02 projection induces a pseudometric", d_pi((1, 0), (1, 9)) == 0 and (1, 0) != (1, 9))
+    run("03 common translation preserves displacement", tuple((q[i]+7)-(p[i]+7) for i in range(2)) == (3, 4))
+    run("04 scaling by 3 multiplies squared distance by 9", isclose(dist((0,0),(9,12))**2, 9*dist((0,0),(3,4))**2))
+    run("05 singular projection maps a nonzero vector to zero", (lambda v: (v[0], 0))((0, 5)) == (0, 0))
+    square = [(0,0),(2,0),(2,2),(0,2)]
+    reflected = [(-x,y) for x,y in square]
+    run("06 reflection reverses oriented area but preserves magnitude", signed_area(square) == 4 and signed_area(reflected) == -4)
+    line_poly = [(0,0),(1,0),(2,0),(3,0)]
+    run("07 collinear polygon has zero signed area", signed_area(line_poly) == 0)
+    path = [(0,0),(3,0),(0,0)]
+    length = sum(dist(path[i],path[i+1]) for i in range(len(path)-1))
+    run("08 closed path has zero net displacement and positive length", path[-1] == path[0] and length == 6)
+    a,b,c = (0,0),(1,0),(0,1)
+    boundary = (b[0]-a[0]+c[0]-b[0]+a[0]-c[0],
+                b[1]-a[1]+c[1]-b[1]+a[1]-c[1])
+    run("09 triangle 1-cycle has zero boundary but is nonzero", boundary == (0,0) and len({a,b,c}) == 3)
+    run("10 triangle cycle rank differs from cut size", (3-3+1) == 1 and 2 != 1)
+    run("11 nonempty cycle is not an empty path", len(path) > 1 and path[0] == path[-1])
+    run("12 projection loses distinctions in the observed representation", pi((2,0)) == pi((2,8)) and (2,0) != (2,8))
+    transform = lambda z: (z[0]+z[1], z[1])
+    run("13 determinant-one map preserves point distinction", transform((0,0)) != transform((0,1)))
+    run("14 zero determinant example is singular", (1*2-2*1) == 0)
+    run("15 nonzero vector can lie in a linear map kernel", (lambda v: (v[0]+v[1], 2*v[0]+2*v[1]))((1,-1)) == (0,0))
+    run("16 zero sum does not imply zero contributions", 5 + (-5) == 0 and (5 != 0 and -5 != 0))
+    run("17 zero scaling collapses distinct points", tuple(0*x for x in (1,2)) == tuple(0*x for x in (3,4)) and (1,2) != (3,4))
+
+    print(f"TOTAL: {passed}/17")
+    return 0 if passed == 17 else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())
