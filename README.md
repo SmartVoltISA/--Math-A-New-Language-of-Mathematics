@@ -645,3 +645,11 @@ Adds a greedy adaptive loop that repeatedly evaluates candidate 4D hyperplane ob
 - [Engine](experiments/omega_geometry_observer_v1_1.py)
 - [Specification, results and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_1.md)
 
+
+
+## Ω-GEOMETRY Observer v1.2 — heterogeneous noise and cost-aware selection
+
+Adds observer-specific noise levels and costs, weighted least-squares reconstruction, weighted information diagnostics, and greedy observer selection by minimum-information gain per unit cost. The controlled design example completes rank 3→4 and reduces the condition number to 2.23607 at total cost 2. A deterministic unequal-noise comparison gives reconstruction errors 0.26288 (weighted) versus 0.76035 (unweighted). Local deterministic suite: 28/28 PASS. Noise is assumed independent and isotropic within each observer; the search is finite-grid and greedy, and the Gram-matrix diagnostic has limits under extreme ill-conditioning. No physical sensor validation is claimed.
+
+- [Engine](experiments/omega_geometry_observer_v1_2.py)
+- [Specification, results, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_2.md)
