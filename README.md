@@ -528,3 +528,10 @@ A finite exact audit studies nonlinear observer collisions, zero preimages and d
 
 - [Audit report](experiments/OMEGA_ZERO_NONLINEAR_OBSERVER_001.md)
 - [Python runner](experiments/omega_zero_nonlinear_observer_001.py)
+
+
+## Ω-ZERO Stability / Robust Observer 001
+
+- Runner: [`experiments/omega_zero_stability_observer_001.py`](./experiments/omega_zero_stability_observer_001.py)
+- Report: [`experiments/OMEGA_ZERO_STABILITY_OBSERVER_001.md`](./experiments/OMEGA_ZERO_STABILITY_OBSERVER_001.md)
+- Scope: injectivity versus stable reconstruction under measurement noise; lower-Lipschitz bound.
