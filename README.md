@@ -606,3 +606,10 @@ Extends v0.5 with arbitrary compositions of orthogonal 4×4 matrices, determinan
 - [Engine](experiments/omega_geometry_observer_v0_6.py)
 - [Specification, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_6.md)
 
+## Ω-GEOMETRY Observer v0.7 — joint observation and reconstruction
+
+Adds a joint-observer rank/nullity criterion for 4D identifiability, least-squares reconstruction from multiple 3D linear observations, redundant-observer noise probes, and finite point-set matching. The standard-library runner passed 25/25 deterministic checks locally. Full rank establishes uniqueness in the declared noiseless linear model; numerical stability and general nonlinear reconstruction remain open.
+
+- [Engine](experiments/omega_geometry_observer_v0_7.py)
+- [Specification, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_7.md)
+
