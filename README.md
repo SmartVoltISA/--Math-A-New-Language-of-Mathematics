@@ -461,3 +461,14 @@ A typed registry prototype records 13 zero-condition classes. Each record declar
 - [Registry specification and limits](experiments/OMEGA_ZERO_REGISTRY_V0_1.md)
 
 Recorded local schema validation: 13 records, PASS. Cross-class unification remains unproven.
+
+
+
+## Ω-ZERO Cross-Class Test 001
+
+A finite deterministic audit compares selected bridges and non-equivalences across the typed zero registry. It tests 12 cases: vector-to-norm, metric versus pseudometric, displacement versus path length, chain cycles as operator kernels, singular maps, cancellation, measure-zero versus empty, projection loss, function roots, and cycle closure. The local runner passed 12/12. This is a finite consistency audit, not a universal theorem or a complete cross-product over all registry classes.
+
+- [Cross-class runner](experiments/omega_zero_cross_class_test_001.py)
+- [Cross-class report and limitations](experiments/OMEGA_ZERO_CROSS_CLASS_TEST_001.md)
+
+Decision: retain typed distinctions. The tested bridges are standard mathematical relationships in declared examples; no universal Ω zero operator is established.
