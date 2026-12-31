@@ -542,3 +542,11 @@ A finite exact audit studies nonlinear observer collisions, zero preimages and d
 - Runner: [`experiments/omega_zero_multi_observer_stability_001.py`](./experiments/omega_zero_multi_observer_stability_001.py)
 - Report: [`experiments/OMEGA_ZERO_MULTI_OBSERVER_STABILITY_001.md`](./experiments/OMEGA_ZERO_MULTI_OBSERVER_STABILITY_001.md)
 - Scope: complementary versus redundant observers; combined identifiability and stability.
+
+
+## Ω-ZERO Engine v1.0 — Detection and Qualification
+
+First integrated typed detection/qualification prototype. Supports exact and tolerance-qualified zeros, cancellation, vector/matrix zero, metric/pseudometric distinction, determinant zero and observer collisions. Requires structured typed input; unsupported or incomplete cases remain explicitly unclassified.
+
+- [Engine](experiments/omega_zero_engine_v1.py)
+- [Specification and limits](experiments/OMEGA_ZERO_ENGINE_V1.md)
