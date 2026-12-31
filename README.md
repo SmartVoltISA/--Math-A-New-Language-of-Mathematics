@@ -598,3 +598,11 @@ Adds coordinate-plane rotations in 4D, inverse-rotation checks, norm and pairwis
 
 - [Engine](experiments/omega_geometry_observer_v0_5.py)
 - [Specification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_5.md)
+
+## Ω-GEOMETRY Observer v0.6 — orthogonal transforms and observer identifiability
+
+Extends v0.5 with arbitrary compositions of orthogonal 4×4 matrices, determinant/orientation checks, transpose-based inverse recovery, and multiple coordinate observers. A finite audit demonstrates that distinct 4D points can collide under one 3D projection while another observer distinguishes them. The standard-library runner passed 21/21 deterministic checks locally. No physical-observer or global reconstruction claim is made.
+
+- [Engine](experiments/omega_geometry_observer_v0_6.py)
+- [Specification, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V0_6.md)
+
