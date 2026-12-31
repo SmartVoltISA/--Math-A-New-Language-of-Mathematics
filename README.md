@@ -653,3 +653,11 @@ Adds observer-specific noise levels and costs, weighted least-squares reconstruc
 
 - [Engine](experiments/omega_geometry_observer_v1_2.py)
 - [Specification, results, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_2.md)
+
+
+## Ω-GEOMETRY Observer v1.3 — full covariance and Monte Carlo validation
+
+Extends observer noise from one scalar variance to a full positive-definite 3×3 covariance matrix, including unequal channel variances and within-observer correlations. Uses Cholesky whitening and generalized least squares; predicts reconstruction covariance as F⁻¹ when the joint design has full rank. The adaptive selector adds a correlated-noise observer and completes rank 3→4 with condition number 1.48507 at total cost 2. A seeded 20,000-trial Gaussian Monte Carlo run gives 1.48% relative Frobenius difference between empirical and predicted covariance. Local deterministic suite: 26/26 PASS. Observer errors are assumed independent across observers; covariance is known and synthetic, and no physical calibration is claimed.
+
+- [Engine](experiments/omega_geometry_observer_v1_3.py)
+- [Specification, results, verification and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_3.md)
