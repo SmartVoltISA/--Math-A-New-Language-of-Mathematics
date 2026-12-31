@@ -685,3 +685,11 @@ Extends v1.5 with explicit healthy, single-fault and two-fault subset hypotheses
 
 - [Engine](experiments/omega_geometry_observer_v1_6.py)
 - [Specification, results, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_6.md)
+
+
+## Ω-GEOMETRY Observer v1.7 — temporal consistency and drift diagnostics
+
+Adds leave-one-observer-out temporal residuals and classifies transient outliers, persistent contradictions and drift evidence without automatically excluding an observer. A shared state change is treated as a new reconstructed state rather than an individual sensor fault. Four deterministic checks passed. In a seeded 160-trial synthetic campaign, transient outliers were detected in 159/160 cases, linear drift in 160/160, and shared state changes without individual fault candidates in 157/160; clean false persistent-fault flags were 0/160 in this specific setup. These are not calibrated real-world rates. Common-mode bias remains unidentifiable from a real state change without an external reference.
+
+- [Engine](experiments/omega_geometry_observer_v1_7.py)
+- [Specification, results, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_7.md)
