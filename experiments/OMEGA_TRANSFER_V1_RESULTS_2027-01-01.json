@@ -1,0 +1,39 @@
+{
+  "title": "OMEGA-TRANSFER-V1",
+  "classification": "SYNTHETIC_TRANSFER_AND_DRIFT_BENCHMARK",
+  "seeds": [20270131, 20270201, 20270202, 20270203, 20270204],
+  "streams_per_seed": 4,
+  "episodes_per_stream": 50,
+  "total_episodes": 1000,
+  "calibration_split": "12 fit / 6 held-out validation",
+  "noise_sigma": 0.04,
+  "summary": {
+    "A_episode_induction": {"mean_rmse": 0.07696229081164249, "median_rmse": 0.047850025628586465, "p90_rmse": 0.12891754321259355, "change_vs_A_pct": 0.0},
+    "B_frozen_memory": {"mean_rmse": 0.06939671402531283, "median_rmse": 0.047734233406240806, "p90_rmse": 0.13196222122768883, "change_vs_A_pct": -9.830238557796637},
+    "C_revisable_memory": {"mean_rmse": 0.06641310275481808, "median_rmse": 0.045995341697704806, "p90_rmse": 0.11458341069028156, "change_vs_A_pct": -13.70695693380865}
+  },
+  "diagnostics": {
+    "C_correct_family": 633,
+    "C_abstain_unknown": 17,
+    "C_wrong_unknown_accept": 83,
+    "C_detected_drift": 10,
+    "C_preserved_parameter_change": 91,
+    "transfer_trials": 400,
+    "unknown_trials": 50,
+    "known_trials": 950
+  },
+  "per_seed": {
+    "20270131": {"A_episode_induction": 0.06889484053459827, "B_frozen_memory": 0.07263194475153081, "C_revisable_memory": 0.06683103778788624},
+    "20270201": {"A_episode_induction": 0.0802661478565939, "B_frozen_memory": 0.07397880981106328, "C_revisable_memory": 0.070007576203185},
+    "20270202": {"A_episode_induction": 0.06340981104750529, "B_frozen_memory": 0.06300596045915487, "C_revisable_memory": 0.06131464417079453},
+    "20270203": {"A_episode_induction": 0.10183964644596241, "B_frozen_memory": 0.06602697169962596, "C_revisable_memory": 0.06480403940343031},
+    "20270204": {"A_episode_induction": 0.07040100817355256, "B_frozen_memory": 0.07133988340518922, "C_revisable_memory": 0.06910821620879436}
+  },
+  "limitations": [
+    "The benchmark uses a small predeclared family set.",
+    "Unknown cubic family appears only in one stream's final drift phase.",
+    "Memory logic is a deliberately simple baseline, not a mature learning algorithm.",
+    "Validation uses six points and may be noisy.",
+    "Synthetic results do not establish real-world or physical-law transfer."
+  ]
+}
