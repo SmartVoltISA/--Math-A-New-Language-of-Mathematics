@@ -131,14 +131,15 @@ def main():
             b = np.array([r[args.steps]["boundary_fraction"]
                           for r in raw[(d, 0.12, control)]])
             diff = a - b
-            rng = np.random.default_rng(7000 + d + (0 if control == "shuffled" else 100))
+            rng_boot = np.random.default_rng(100 + d)
+            rng_perm = np.random.default_rng(321)
             contrasts.append({
                 "dimension": f"{d}D", "contrast": f"aligned - {control}",
                 "mean_aligned": float(a.mean()),
                 "mean_control": float(b.mean()),
                 "paired_difference": float(diff.mean()),
-                "bootstrap_95_ci": bootstrap_ci(diff, args.boot, rng),
-                "signflip_p": signflip_p(diff, args.perm, rng),
+                "bootstrap_95_ci": bootstrap_ci(diff, args.boot, rng_boot),
+                "signflip_p": signflip_p(diff, args.perm, rng_perm),
             })
 
     output = {
