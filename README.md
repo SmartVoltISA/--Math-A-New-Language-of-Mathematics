@@ -245,6 +245,13 @@ A further random-initial-field probe is recorded in:
 
 The aligned-boundary arm preserved substantially more sign-cut edges than both controls in this declared bistable reaction-diffusion model. The initial random field already contains distinctions, and the rule explicitly reduces cross-boundary diffusion; this is not evidence of boundary emergence from a perfectly uniform state or of a universal law.
 
+
+A fifth falsification audit removes the bistable reaction term and external forcing:
+- `experiments/OMEGA_OPERATOR_DIFFUSION_ONLY_BOUNDARY_AUDIT_005.md` — diffusion-only comparison across 2D/3D/4D periodic grids, four boundary conductances, 100 seeds per cell, paired bootstrap intervals and sign-flip tests.
+- `experiments/omega_operator_diffusion_only_boundary_audit_005.py` — reproducible NumPy runner with boundary-weight sweep and time-course outputs.
+
+Audit 005 finds that boundary-conditioned diffusion still delays sign-boundary loss in the tested finite models without bistable reaction. At boundary conductance 1, aligned and unrestricted diffusion coincide. The result is state-dependent diffusion feedback, not autonomous boundary creation or a physical-law claim.
+
 ## Method
 
 `define → derive → implement → execute → verify → compare → falsify → record`
