@@ -752,3 +752,10 @@ A ninth audit compares local-state, local-memory and multiscale feature scopes f
 - `experiments/omega_operator_local_memory_multiscale_rewiring_audit_009.py` — reproducible NumPy runner.
 
 Audit 009 finds that all three adaptive variants retain more finite-time state diversity than frozen topology in the tested synthetic graphs. Multiscale features do not outperform current-only features on the primary boundary endpoint. A clean accepted-swap-count-matched random rewiring null remains an explicit next requirement.
+
+
+Audit 010 evaluates local memory, two-hop/multiscale features and global spectral connectivity:
+- `experiments/OMEGA_OPERATOR_MEMORY_SCALE_GLOBAL_STRUCTURE_AUDIT_010.md` — exploratory 10-seed analysis with memory-duration sensitivity, random degree-preserving matched-count topology control, sign entropy and algebraic connectivity.
+- `experiments/omega_operator_memory_scale_global_structure_audit_010.py` — NumPy/NetworkX runner.
+
+The result is deliberately mixed: adaptive local rewiring lowers sign-boundary fraction and retains sign diversity, but it also lowers algebraic connectivity relative to the fixed topology. Memory and multiscale features do not outperform the simple local feature set on the primary boundary endpoint. This motivates a constrained multi-objective operator rather than minimizing local feature distance alone.
