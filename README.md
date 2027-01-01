@@ -233,6 +233,12 @@ A follow-up covariance and boundary-definition sensitivity audit is recorded in:
 
 The follow-up preserves the distinction between invertible coordinate changes (operator similarity) and non-injective projections (information loss). It also shows that the synthetic boundary-feedback result depends on the operational boundary threshold; no universal boundary mechanism is inferred.
 
+A cross-dimensional boundary-feedback probe is recorded in:
+- `experiments/OMEGA_OPERATOR_MULTIDIM_BOUNDARY_SIM_003.md` — 2D, 3D and 4D periodic-grid simulations with aligned-boundary, shuffled-boundary and no-boundary controls.
+- `experiments/omega_operator_multidim_boundary_sim_003.py` — reproducible NumPy runner (100 initial-noise seeds per arm and dimension).
+
+In the declared toy models, damping diffusion across the currently detected sign cut preserved a nonempty interface relative to the two controls. The initial states already contained two domains, so this does not establish spontaneous boundary emergence.
+
 ## Method
 
 `define → derive → implement → execute → verify → compare → falsify → record`
