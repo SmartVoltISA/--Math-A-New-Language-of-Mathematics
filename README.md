@@ -738,3 +738,10 @@ A seventh audit separates topology adaptation from conductance adaptation:
 - `experiments/omega_operator_adaptive_topology_rewiring_audit_007.py` — reproducible NumPy runner with connectivity and degree-sequence invariant checks.
 
 Audit 007 reports that the explicitly boundary-aligned rewiring rule reduces sign-disagreeing edges beyond the matched random rewiring control in the tested synthetic graph family. This is a designed adaptive algorithm, not evidence of universal or spontaneous physical self-organization.
+
+
+A further experiment replaces sign-directed rewiring with a local feature-similarity objective:
+- `experiments/OMEGA_OPERATOR_LOCAL_SIMILARITY_REWIRING_AUDIT_008.md` — degree-preserving local-similarity rewiring compared with a successful-swap-count-matched random control and frozen topology.
+- `experiments/omega_operator_local_similarity_rewiring_audit_008.py` — reproducible NumPy runner.
+
+In the tested synthetic Barabási–Albert graphs, local similarity rewiring reduced the final sign-boundary fraction relative to both controls. The result is conditional on the chosen local feature and objective; it is not evidence of universal self-organization.
