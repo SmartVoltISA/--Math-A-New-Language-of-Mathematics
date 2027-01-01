@@ -724,3 +724,10 @@ Adds leave-one-observer-out temporal residuals and classifies transient outliers
 
 - [Engine](experiments/omega_geometry_observer_v1_7.py)
 - [Specification, results, tests and limitations](experiments/OMEGA_GEOMETRY_OBSERVER_V1_7.md)
+
+
+A sixth audit moves the diffusion-only boundary test from periodic grids to heterogeneous-degree graphs:
+- `experiments/OMEGA_OPERATOR_IRREGULAR_GRAPH_BOUNDARY_AUDIT_006.md` — 30-seed exploratory comparison on connected preferential-attachment graphs, including an endpoint-degree-pair-matched null.
+- `experiments/omega_operator_irregular_graph_boundary_audit_006.py` — reproducible NumPy runner.
+
+Audit 006 reports higher finite-time sign-boundary retention for the aligned conductance rule than for the degree-pair-matched and unrestricted controls in the tested graph family. It does not test graph rewiring or establish universal boundary emergence.
