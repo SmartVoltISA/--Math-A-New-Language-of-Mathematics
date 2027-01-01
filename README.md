@@ -731,3 +731,10 @@ A sixth audit moves the diffusion-only boundary test from periodic grids to hete
 - `experiments/omega_operator_irregular_graph_boundary_audit_006.py` — reproducible NumPy runner.
 
 Audit 006 reports higher finite-time sign-boundary retention for the aligned conductance rule than for the degree-pair-matched and unrestricted controls in the tested graph family. It does not test graph rewiring or establish universal boundary emergence.
+
+
+A seventh audit separates topology adaptation from conductance adaptation:
+- `experiments/OMEGA_OPERATOR_ADAPTIVE_TOPOLOGY_REWIRING_AUDIT_007.md` — degree-preserving boundary-aligned rewiring compared with random rewiring matched for successful-swap count and timing, plus frozen topology.
+- `experiments/omega_operator_adaptive_topology_rewiring_audit_007.py` — reproducible NumPy runner with connectivity and degree-sequence invariant checks.
+
+Audit 007 reports that the explicitly boundary-aligned rewiring rule reduces sign-disagreeing edges beyond the matched random rewiring control in the tested synthetic graph family. This is a designed adaptive algorithm, not evidence of universal or spontaneous physical self-organization.
