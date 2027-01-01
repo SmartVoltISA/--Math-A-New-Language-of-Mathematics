@@ -745,3 +745,10 @@ A further experiment replaces sign-directed rewiring with a local feature-simila
 - `experiments/omega_operator_local_similarity_rewiring_audit_008.py` — reproducible NumPy runner.
 
 In the tested synthetic Barabási–Albert graphs, local similarity rewiring reduced the final sign-boundary fraction relative to both controls. The result is conditional on the chosen local feature and objective; it is not evidence of universal self-organization.
+
+
+A ninth audit compares local-state, local-memory and multiscale feature scopes for degree-preserving adaptive rewiring:
+- `experiments/OMEGA_OPERATOR_LOCAL_MEMORY_MULTISCALE_REWIRING_AUDIT_009.md` — 20-seed exploratory comparison against frozen topology, reporting boundary fraction, state variance and sign entropy.
+- `experiments/omega_operator_local_memory_multiscale_rewiring_audit_009.py` — reproducible NumPy runner.
+
+Audit 009 finds that all three adaptive variants retain more finite-time state diversity than frozen topology in the tested synthetic graphs. Multiscale features do not outperform current-only features on the primary boundary endpoint. A clean accepted-swap-count-matched random rewiring null remains an explicit next requirement.
