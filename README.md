@@ -239,6 +239,12 @@ A cross-dimensional boundary-feedback probe is recorded in:
 
 In the declared toy models, damping diffusion across the currently detected sign cut preserved a nonempty interface relative to the two controls. The initial states already contained two domains, so this does not establish spontaneous boundary emergence.
 
+A further random-initial-field probe is recorded in:
+- `experiments/OMEGA_OPERATOR_ENDOGENOUS_BOUNDARY_PROBE_004.md` — 2D/3D/4D runs with no prescribed initial partition or external forcing; sign boundaries are inferred from random initial states and compared under aligned, shuffled and unrestricted coupling.
+- `experiments/omega_operator_endogenous_boundary_probe_004.py` — reproducible NumPy runner (100 seeds per arm and dimension).
+
+The aligned-boundary arm preserved substantially more sign-cut edges than both controls in this declared bistable reaction-diffusion model. The initial random field already contains distinctions, and the rule explicitly reduces cross-boundary diffusion; this is not evidence of boundary emergence from a perfectly uniform state or of a universal law.
+
 ## Method
 
 `define → derive → implement → execute → verify → compare → falsify → record`
