@@ -221,6 +221,12 @@ Typed Zero Audit 001 passed all 10 finite checks. It reinforces the Ω-0 rule th
 
 Potential is tracked as a separate research line: zero current activity can coexist with admissible future transitions, but this depends on the declared state space, transition rule and constraints. It is not inferred from the numeral zero alone and is not identified with physical energy.
 
+The operator/boundary follow-up is recorded in:
+- `experiments/OMEGA_OPERATOR_MATRIX_DYNAMIC_BOUNDARY_AUDIT_001.md` — executed finite incidence/block-operator audit in 2D/3D/4D, kernel decomposition, orthogonal basis-change check, coarse aggregation, and exploratory boundary-conditioned dynamics.
+- `experiments/omega_operator_matrix_dynamic_boundary_audit_001.py` — NumPy runner for the matrix checks and 100-seed synthetic boundary-feedback comparison.
+
+The block operator is `O = [[0, Bᵀ], [B, 0]]`, where `B` is an oriented graph incidence matrix. For a connected graph, `ker(O) = ker(B) ⊕ ker(Bᵀ)`: one constant vertex mode plus the cycle-flow space. This is a typed finite-graph construction, not a universal zero operator. The exploratory dynamic-boundary model shows model-specific functional sensitivity only; it does not establish spontaneous boundary emergence or a physical law.
+
 ## Method
 
 `define → derive → implement → execute → verify → compare → falsify → record`
