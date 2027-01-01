@@ -227,6 +227,12 @@ The operator/boundary follow-up is recorded in:
 
 The block operator is `O = [[0, Bᵀ], [B, 0]]`, where `B` is an oriented graph incidence matrix. For a connected graph, `ker(O) = ker(B) ⊕ ker(Bᵀ)`: one constant vertex mode plus the cycle-flow space. This is a typed finite-graph construction, not a universal zero operator. The exploratory dynamic-boundary model shows model-specific functional sensitivity only; it does not establish spontaneous boundary emergence or a physical law.
 
+A follow-up covariance and boundary-definition sensitivity audit is recorded in:
+- `experiments/OMEGA_OPERATOR_COVARIANCE_BOUNDARY_THRESHOLD_AUDIT_002.md` — non-orthogonal similarity checks and a 100-seed boundary-threshold sweep.
+- `experiments/omega_operator_covariance_boundary_threshold_audit_002.py` — reproducible NumPy runner.
+
+The follow-up preserves the distinction between invertible coordinate changes (operator similarity) and non-injective projections (information loss). It also shows that the synthetic boundary-feedback result depends on the operational boundary threshold; no universal boundary mechanism is inferred.
+
 ## Method
 
 `define → derive → implement → execute → verify → compare → falsify → record`
